@@ -1,0 +1,27 @@
+{
+  "name": "פריטק CNC — מחולל מפרטים טכניים",
+  "short_name": "פריטק PDF",
+  "description": "כלי עצמאי להפקת מפרטים טכניים מעוצבים והצעות מחיר ב-PDF עבור מכונות פריטק CNC, Stepcraft ולייזר.",
+  "dir": "rtl",
+  "lang": "he",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#eaedf2",
+  "theme_color": "#091e42",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

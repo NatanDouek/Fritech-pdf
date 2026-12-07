@@ -1,0 +1,3798 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#091e42">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>יוצר מפרט טכני ללקוחות - פריטק CNC & Stepcraft</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <style>
+    :root {
+      --primary: #0052cc;
+      --primary-dark: #0747a6;
+      --primary-light: #e6effc;
+      --accent: #ff6b00;
+      --text: #172b4d;
+      --text-muted: #5e6c84;
+      --bg-page: #eaedf2;
+      --card-bg: #ffffff;
+      --border: #d0d5dd;
+      --orange: #c55c36;
+      --ink: #143d3a;
+      --sand: #efeee6;
+      --lime: #dbed8b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Assistant', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* APP HEADER */
+    .app-header {
+      background: linear-gradient(135deg, #091e42 0%, #0052cc 100%);
+      color: white;
+      padding: 12px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .app-header h1 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: white;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #00875a;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0,135,90,0.3);
+    }
+    .btn-primary:hover {
+      background: #006644;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.18);
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* MODE SWITCH TABS */
+    .mode-tabs {
+      display: flex;
+      background: rgba(0,0,0,0.22);
+      padding: 3px;
+      border-radius: 8px;
+      gap: 3px;
+    }
+
+    .mode-tab {
+      background: transparent;
+      border: none;
+      color: #cfd7e6;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mode-tab.active {
+      background: white;
+      color: #091e42;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: 460px 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1800px;
+      margin: 0 auto;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+      padding-left: 4px;
+    }
+
+    .panel {
+      background: var(--card-bg);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .panel h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #091e42;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--primary-light);
+      padding-bottom: 6px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(0,82,204,0.15);
+    }
+
+    select.form-control {
+      background: white;
+      cursor: pointer;
+    }
+
+    /* CONFIGURATOR TILES IN SIDEBAR */
+    .cfg-step-card {
+      background: #fafbfc;
+      border: 1px solid #dce2d8;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .cfg-step-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #ebecf0;
+      padding-bottom: 6px;
+    }
+
+    .cfg-step-header h3 {
+      font-size: 13.5px;
+      color: #091e42;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .cfg-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: #0052cc;
+      color: white;
+      border-radius: 50%;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .cfg-series-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pill-btn {
+      padding: 5px 12px;
+      border-radius: 14px;
+      border: 1px solid #c0c6d0;
+      background: white;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #334d49;
+      transition: all 0.2s;
+    }
+
+    .pill-btn.active {
+      background: #0052cc;
+      border-color: #0052cc;
+      color: white;
+    }
+
+    .cfg-tiles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cfg-tile {
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid #dce2d8;
+      border-radius: 6px;
+      padding: 8px 10px;
+      background: white;
+      cursor: pointer;
+      transition: all .2s;
+      text-align: right;
+      position: relative;
+    }
+
+    .cfg-tile:hover {
+      border-color: #0052cc;
+    }
+
+    .cfg-tile.selected {
+      border-color: var(--accent);
+      background: #fffdfa;
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .cfg-tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+
+    .cfg-tile-name {
+      font-weight: 700;
+      font-size: 12px;
+      color: #091e42;
+      line-height: 1.25;
+    }
+
+    .cfg-tile-tag {
+      font-size: 9px;
+      font-weight: 700;
+      background: #eef2f8;
+      color: #0052cc;
+      padding: 2px 5px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    .cfg-tile.selected .cfg-tile-tag {
+      background: var(--accent);
+      color: white;
+    }
+
+    .cfg-tile-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 6px;
+      flex-grow: 1;
+    }
+
+    .cfg-tile-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding-top: 5px;
+    }
+
+    .cfg-tile-price {
+      font-weight: 700;
+      color: #091e42;
+    }
+
+    .cfg-tile.selected .cfg-tile-price {
+      color: var(--accent);
+    }
+
+    .cfg-tile-indicator {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #bbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cfg-tile.selected .cfg-tile-indicator {
+      border-color: var(--accent);
+      background: var(--accent);
+    }
+
+    .cfg-tile.selected .cfg-tile-indicator:after {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+    }
+
+    .cfg-checkbox-indicator {
+      border-radius: 3px;
+    }
+
+    .cfg-tile.selected .cfg-checkbox-indicator:after {
+      border-radius: 1px;
+    }
+
+    /* PREVIEW CONTAINER */
+    .preview-wrapper {
+      background: #7a869a;
+      border-radius: 8px;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* EXACT A4 PAGE SPECIFICATIONS */
+    .a4-page {
+      background: white;
+      width: 210mm;
+      height: 296mm; /* Exactly 1 page */
+      max-height: 296mm;
+      padding: 11mm 15mm 9mm 15mm;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-sizing: border-box;
+      color: #172b4d;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    .ds-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 7px;
+      margin-bottom: 9px;
+    }
+
+    .ds-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ds-logo-mark {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ds-logo-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .ds-brand {
+      font-family: 'Rubik', sans-serif;
+      font-size: 21px;
+      font-weight: 900;
+      color: #091e42;
+      line-height: 1;
+    }
+
+    .ds-tagline {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-weight: 600;
+    }
+
+    .ds-doc-info {
+      text-align: left;
+      direction: ltr;
+    }
+
+    .ds-doc-date {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* CUSTOMER BANNER */
+    .customer-banner {
+      background: #f7f9fc;
+      border-right: 3.5px solid var(--primary);
+      padding: 5px 12px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .customer-banner strong {
+      color: #091e42;
+    }
+
+    /* HERO: IMAGE & TITLE */
+    .ds-hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 14px;
+      margin-bottom: 10px;
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+    }
+
+    .ds-img-wrap {
+      width: 160px;
+      height: 120px;
+      background: white;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 4px;
+    }
+
+    .ds-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .ds-title-area {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .ds-machine-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #091e42;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .ds-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ds-pill {
+      background: white;
+      border: 1px solid #d0d5dd;
+      padding: 2px 7px;
+      border-radius: 10px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #344563;
+    }
+
+    /* SECTION TITLE */
+    .ds-section-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #091e42;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid #e1e4e8;
+      padding-bottom: 3px;
+    }
+
+    /* SPECS TABLE COMPACT */
+    .ds-table-wrap {
+      flex: 1 1 auto;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+    }
+
+    .ds-table th {
+      padding: 4px 8px;
+      background: #091e42;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .ds-table td {
+      padding: 3.5px 8px;
+      text-align: right;
+      border-bottom: 1px solid #ebecf0;
+      line-height: 1.25;
+    }
+
+    .ds-table tr:nth-child(even) {
+      background-color: #f9fafb;
+    }
+
+    .ds-table td.label-col {
+      width: 30%;
+      font-weight: 700;
+      color: #172b4d;
+      background-color: rgba(9, 30, 66, 0.03);
+      border-left: 1px solid #ebecf0;
+      white-space: nowrap;
+    }
+
+    .ds-table td.value-col {
+      color: #253858;
+    }
+
+    .ds-table td.price-col {
+      width: 16%;
+      font-weight: 700;
+      color: #0052cc;
+      direction: ltr;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    .ds-table tr.section-row td {
+      background: #edf2fa;
+      color: #091e42;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-top: 1.5px solid #d0d8e8;
+      border-bottom: 1.5px solid #d0d8e8;
+    }
+
+    /* BADGES SECTION IN DATASHEET */
+    .ds-badges-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .ds-badge-chip {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      background: #edf3e5;
+      color: #143d3a;
+      border: 1px solid #d2dec8;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .ds-badge-chip:before {
+      content: '✓';
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    /* NOTES BOX */
+    .ds-box {
+      background: #f4f5f7;
+      border-radius: 5px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      line-height: 1.4;
+      border-right: 3px solid #ffab00;
+    }
+
+    /* WARRANTY GRID */
+    .ds-warranty-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ds-warranty-item {
+      background: white;
+      border: 1px solid #e1e4e8;
+      border-radius: 5px;
+      padding: 5px 8px;
+      text-align: center;
+    }
+
+    .ds-warranty-item .icon {
+      font-size: 14px;
+      margin-bottom: 2px;
+    }
+
+    .ds-warranty-item .title {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #091e42;
+    }
+
+    .ds-warranty-item .desc {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    /* FOOTER - ORDERED FROM RIGHT TO LEFT */
+    .ds-footer {
+      margin-top: auto;
+      border-top: 1.5px solid #dfe1e6;
+      padding-top: 6px;
+      display: flex;
+      direction: rtl;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .ds-footer-author {
+      font-weight: 700;
+      color: #091e42;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .ds-contact-list {
+      display: flex;
+      direction: rtl;
+      align-items: center;
+      gap: 14px;
+      font-weight: 600;
+    }
+
+    .ds-contact-list a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .waze-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #33ccff;
+      color: #003366 !important;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 9.5px;
+      text-decoration: none;
+      vertical-align: middle;
+    }
+
+    /* Variation Radios */
+    .catalog-variations-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #dfe1e6;
+      border-radius: 8px;
+    }
+    .catalog-variations-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #172b4d;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .variation-radios {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .variation-radios li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #dfe1e6;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .variation-radios li:hover {
+      border-color: var(--primary);
+      background: #f4f7fb;
+    }
+    .variation-radios input[type="radio"],
+    .variation-radios input[type="checkbox"] {
+      cursor: pointer;
+      margin: 0;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+    }
+    .variation-radios label {
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      color: #172b4d;
+      margin: 0;
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .variation-radios li.selected {
+      border-color: var(--primary);
+      background: #ebf2fa;
+    }
+
+        /* PRINT RULES FOR EXACT SINGLE A4 PAGE */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        overflow: hidden !important;
+      }
+      .app-header, .sidebar {
+        display: none !important;
+      }
+      .container {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+      }
+      .preview-wrapper {
+        background: white !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .a4-page {
+        box-shadow: none !important;
+        width: 210mm !important;
+        height: 296mm !important;
+        max-height: 296mm !important;
+        padding: 10mm 14mm 8mm 14mm !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        overflow: hidden !important;
+      }
+      .waze-btn {
+        background: transparent !important;
+        color: #0052cc !important;
+        border: 1px solid #0052cc;
+      }
+      .modal-overlay, .toast-banner, .mobile-view-bar {
+        display: none !important;
+      }
+      .a4-page {
+        transform: none !important;
+        margin: 0 !important;
+      }
+    }
+
+    /* SYNC STATUS & MOBILE VIEW SWITCHER */
+    .sync-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #e6effc;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .mobile-view-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .mobile-view-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #f4f5f7;
+      color: #091e42;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mobile-view-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* RESPONSIVE LAYOUT (ANDROID & TABLET) */
+    @media (max-width: 1024px) {
+      .app-header {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 14px;
+      }
+      .app-header h1 {
+        font-size: 17px;
+        justify-content: space-between;
+      }
+      .mode-tabs {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .mode-tabs::-webkit-scrollbar {
+        display: none;
+      }
+      .mode-tab {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+      .header-actions {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+      .mobile-view-bar {
+        display: flex;
+      }
+      .container {
+        grid-template-columns: 1fr;
+        padding: 10px;
+        gap: 12px;
+      }
+      .sidebar {
+        max-height: none;
+        overflow-y: visible;
+        padding-left: 0;
+      }
+      body.mobile-mode-edit .preview-wrapper {
+        display: none;
+      }
+      body.mobile-mode-preview .sidebar {
+        display: none;
+      }
+      .preview-wrapper {
+        padding: 10px 6px;
+        overflow: hidden;
+        min-height: 60vh;
+      }
+      body {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      select.form-control {
+        min-height: 40px;
+      }
+      .a4-page {
+        flex-shrink: 0;
+        min-width: 210mm;
+        transform: scale(var(--preview-scale, 1));
+        transform-origin: top center;
+        margin-bottom: calc((var(--preview-scale, 1) - 1) * 296mm);
+      }
+      .modal-overlay {
+        padding: 8px;
+      }
+      .modal-card {
+        max-height: 95dvh;
+      }
+      .form-grid-2,
+      .modal-grid-2,
+      .modal-grid-3,
+      .spec-editor-row,
+      .option-editor-grid,
+      #stepcraftEditorModal .modal-grid-2,
+      #scPriceByModelGrid {
+        grid-template-columns: 1fr !important;
+      }
+      .spec-editor-row > div,
+      .option-editor-grid > button {
+        justify-self: start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .app-header {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .cfg-tiles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* MACHINE MANAGER TOOLBAR & MODAL */
+    .catalog-actions-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #f4f5f7;
+      color: var(--text);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+    .btn-sm:hover {
+      background: #ebecf0;
+    }
+    .btn-sm-primary {
+      background: #0052cc;
+      color: white;
+      border-color: #0052cc;
+    }
+    .btn-sm-primary:hover {
+      background: #0747a6;
+    }
+    .btn-sm-danger {
+      background: #ffebe6;
+      color: #bf2600;
+      border-color: #ffbdad;
+    }
+    .btn-sm-danger:hover {
+      background: #ffbdad;
+    }
+
+    .unsaved-dot {
+      display: none;
+      background: #ffab00;
+      color: #172b4d;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 10px;
+      margin-right: 4px;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 30, 66, 0.62);
+      backdrop-filter: blur(2px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(9, 30, 66, 0.35);
+      overflow: hidden;
+    }
+    .modal-header {
+      background: linear-gradient(135deg, #091e42 0%, #0052cc 100%);
+      color: white;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .modal-header h2 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 17px;
+      margin: 0;
+    }
+    .modal-close-btn {
+      background: rgba(255,255,255,0.18);
+      border: none;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .modal-close-btn:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-footer {
+      padding: 12px 22px;
+      background: #f4f5f7;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .modal-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+    }
+    .modal-section {
+      border: 1px solid #dfe1e6;
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fafbfc;
+    }
+    .modal-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modal-section-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #091e42;
+    }
+    .spec-editor-row {
+      display: grid;
+      grid-template-columns: 190px 1fr auto;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .option-editor-card {
+      background: #ffffff;
+      border: 1px solid #dfe1e6;
+      border-radius: 6px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    .option-editor-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 110px auto;
+      gap: 6px;
+      margin-bottom: 6px;
+      align-items: center;
+    }
+    .img-upload-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .img-preview-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border: 1px solid #dfe1e6;
+      border-radius: 6px;
+      background: white;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      background: #091e42;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast-banner.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <h1>
+      <span>פריטק CNC</span>
+      <span class="badge">מחולל מפרטים טכניים ללקוחות</span>
+    </h1>
+
+    <div class="mode-tabs">
+      <button type="button" class="mode-tab active" id="tabCnc" onclick="switchAppMode('cnc')">
+        🪚 מכונות CNC (22)
+      </button>
+      <button type="button" class="mode-tab" id="tabStepcraft" onclick="switchAppMode('stepcraft')">
+        ⚙️ קונפיגורטור Stepcraft
+      </button>
+      <button type="button" class="mode-tab" id="tabCo2" onclick="switchAppMode('co2')">
+        🔥 לייזר CO₂ לחיתוך וחריטה (14)
+      </button>
+      <button type="button" class="mode-tab" id="tabFiber" onclick="switchAppMode('fiber')">
+        ⚡ לייזר פייבר / גלוו (9)
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <span id="syncStatusPill" class="sync-status-pill" title="מצב שמירת נתונים">💾 מקומי</span>
+      <button class="btn btn-secondary" id="btnInstallPwa" onclick="installPwaApp()" style="display:none;" title="התקן כאפליקציה על המכשיר">
+        📲 התקן אפליקציה
+      </button>
+      <button class="btn btn-secondary" id="btnAddMachineHeader" onclick="openMachineModal('add')" title="הוסף מכונה חדשה לקטלוג">
+        ➕ הוסף מכונה
+      </button>
+      <button class="btn btn-secondary" id="btnExportDataJs" onclick="exportDataJs()" title="שמור/הורד את קובץ data.js המעודכן">
+        💾 שמור data.js <span class="unsaved-dot" id="unsavedDataBadge">שינויים</span>
+      </button>
+      <button class="btn btn-secondary" id="btnOpenWeb" onclick="openCurrentWebLink()">
+        🔗 פתח באתר פריטק
+      </button>
+      <button class="btn btn-secondary" id="btnDownloadDirectPdf" onclick="downloadDirectPdf()" title="הורד קובץ PDF ישירות">
+        ⬇️ הורד PDF
+      </button>
+      <button class="btn btn-primary" onclick="exportToPdf()">
+        🖨️ הדפס / שמור PDF
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-view-bar" id="mobileViewBar">
+    <button type="button" class="mobile-view-btn active" id="btnMobileEdit" onclick="switchMobileView('edit')">✏️ עריכת מפרט</button>
+    <button type="button" class="mobile-view-btn" id="btnMobilePreview" onclick="switchMobileView('preview')">📄 תצוגה מקדימה A4</button>
+  </div>
+
+  <div class="container">
+    <!-- CONTROLS SIDEBAR -->
+    <aside class="sidebar">
+      
+      <!-- CATALOG PANEL (CNC, CO2, FIBER) -->
+      <div id="catalogPanel" class="panel">
+        <h2 id="catalogPanelTitle">🪚 בחירת מכונת CNC</h2>
+
+        <div class="catalog-actions-bar">
+          <button type="button" class="btn-sm btn-sm-primary" onclick="openMachineModal('add')">➕ הוסף מכונה חדשה</button>
+          <button type="button" class="btn-sm" onclick="openMachineModal('edit')">✏️ ערוך / שכפל</button>
+          <button type="button" class="btn-sm btn-sm-danger" onclick="deleteCurrentMachine()">🗑️ מחק</button>
+        </div>
+        
+        <div class="form-group">
+          <label for="searchMachine">חיפוש מהיר בדגמים:</label>
+          <input type="text" id="searchMachine" class="form-control" placeholder="הקלד שם דגם או מפרט..." oninput="filterMachines()">
+        </div>
+
+        <div class="form-group">
+          <label for="machineSelect">בחר מכונה מהרשימה (<span id="countSpan">22</span> מכונות):</label>
+          <select id="machineSelect" class="form-control" size="7" onchange="onMachineChange()">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+        <!-- Dynamic Machine Variations / Options (e.g. 4th axis) -->
+        <div id="catalogVariationsBox" class="catalog-variations-box" style="display: none;">
+          <div class="catalog-variations-title">⚙️ תוספות ושדרוגי דגם:</div>
+          <div id="catalogVariationsContent"></div>
+        </div>
+      </div>
+
+      <!-- MODE 2: STEPCRAFT CONFIGURATOR -->
+      <div id="stepcraftPanel" class="panel" style="display: none;">
+        <h2>⚙️ קונפיגורטור Stepcraft גרמניה</h2>
+        <div class="catalog-actions-bar">
+          <button type="button" class="btn-sm btn-sm-primary" onclick="openStepcraftEditor('models.' + cfgState.series)">⚙️ ערוך / הוסף דגמים ואביזרי Stepcraft</button>
+          <button type="button" class="btn-sm btn-sm-danger" id="scBtnResetInline" onclick="resetStepcraftCustomChanges()" style="display: none;">🔄 אפס לברירת מחדל</button>
+        </div>
+        
+        <!-- STEP 1: MODEL & SERIES -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">1</span> שלדה, סדרה ושטח עבודה</h3>
+          </div>
+          <div class="cfg-series-pills">
+            <button type="button" class="pill-btn active" data-cfg-series="M" onclick="onSeriesSelect('M')">סדרת M (מודולרית מקצועית)</button>
+            <button type="button" class="pill-btn" data-cfg-series="D" onclick="onSeriesSelect('D')">סדרת D (שולחנית קלאסית)</button>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-models-grid"></div>
+        </div>
+
+        <!-- STEP 2: SPINDLE -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">2</span> מנוע כרסום / ספינדל</h3>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-spindle-grid"></div>
+        </div>
+
+        <!-- STEP 3: MULTI-TOOL HEADS -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">3</span> ראשי עבודה מתחלפים (Multi-Tool)</h3>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-tools-grid"></div>
+        </div>
+
+        <!-- STEP 4: WORK TABLE -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">4</span> משטח עבודה ואופן קיבוע</h3>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-table-grid"></div>
+        </div>
+
+        <!-- STEP 5: ADDONS -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">5</span> שדרוגי דיוק, נוחות ובטיחות</h3>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-addons-grid"></div>
+        </div>
+
+        <!-- STEP 6: ASSEMBLY -->
+        <div class="cfg-step-card">
+          <div class="cfg-step-header">
+            <h3><span class="cfg-step-num">6</span> אופן אספקה, הרכבה וכיול</h3>
+          </div>
+          <div class="cfg-tiles-grid" id="cfg-assembly-grid"></div>
+        </div>
+      </div>
+
+      <!-- PROPOSAL CUSTOMIZATION -->
+      <div class="panel">
+        <h2>👤 פרטי לקוח והצעה</h2>
+        
+        <div class="form-group">
+          <label for="customerName">שם הלקוח / חברה:</label>
+          <input type="text" id="customerName" class="form-control" placeholder="לכבוד: ישראל ישראלי / חברת XYZ" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label for="docDate">תאריך:</label>
+          <input type="date" id="docDate" class="form-control" onchange="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label for="customPrice">מחיר מחירון (ללא מע"מ):</label>
+          <input type="text" id="customPrice" class="form-control" placeholder="מחיר מחירון" oninput="onPriceInput(this)" readonly style="background:#f4f5f7; cursor:default;">
+          <div style="font-size: 11px; color: #6b778c; margin-top: 3px;">מחיר מחירון מוזן אוטומטית. בקונפיגורטור Stepcraft המחיר מחושב.</div>
+        </div>
+
+        <div class="form-group">
+          <label for="discountPercent">הנחה באחוזים:</label>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="number" id="discountPercent" class="form-control" min="0" max="100" value="0" step="1" style="width: 90px;" oninput="applyDiscount()">
+            <span style="font-size: 13px; color: #5e6c84;">%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+        <div class="form-group">
+          <label for="finalPrice">מחיר מוצע ללקוח (ללא מע"מ):</label>
+          <input type="text" id="finalPrice" class="form-control" placeholder="מחיר סופי ללקוח" oninput="onFinalPriceInput()">
+          <div style="font-size: 11px; color: #6b778c; margin-top: 3px;">ניתן גם לעדכן ידנית.</div>
+        </div>
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <label for="vatPercent" style="margin: 0;">שיעור מע"מ (%):</label>
+            <span style="font-size: 11px; color: #6b778c;">ניתן לעריכה ידנית</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <input type="number" id="vatPercent" class="form-control" min="0" max="100" value="18" step="0.5" style="width: 90px;" oninput="onVatChange()">
+            <span style="font-size: 13px; color: #5e6c84;">%</span>
+            <button type="button" class="btn" style="padding: 3px 8px; font-size: 11px; background: #ebecf0; color: #172b4d;" onclick="resetVat()">איפוס ל-18%</button>
+          </div>
+        </div>
+        <div class="form-group" style="background: #f4f7fb; border: 1px solid #d2e3fc; border-radius: 6px; padding: 8px 10px;">
+          <label for="totalWithVat" style="color: #0052cc; font-weight: 700; margin-bottom: 3px;">סה"כ לתשלום כולל מע"מ:</label>
+          <input type="text" id="totalWithVat" class="form-control" placeholder="סה&quot;כ כולל מע&quot;מ" readonly style="background: #ffffff; font-weight: bold; color: #0052cc; font-size: 14px; cursor: default;">
+        </div>
+        <div class="form-group">
+          <label for="salesRep">עורך ההצעה (איש קשר פריטק):</label>
+          <input type="text" id="salesRep" class="form-control" value="נתן" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">מספר טלפון ליצירת קשר:</label>
+          <input type="text" id="contactPhone" class="form-control" value="0506679500" oninput="updatePreview()">
+        </div>
+
+        <div class="form-group">
+          <label for="customNotes">הערות / שדרוגים מומלצים:</label>
+          <textarea id="customNotes" class="form-control" rows="2" placeholder="למשל: כולל הדרכה באתר הלקוח, כרסומים ראשוניים במתנה..." oninput="updatePreview()"></textarea>
+        </div>
+      </div>
+
+      <!-- CUSTOM EXTRAS / ADD-ONS -->
+      <div class="panel" id="manualExtrasPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h2 style="margin: 0; font-size: 15px;">➕ שדרוגים ותוספות להצעה</h2>
+          <button type="button" class="btn" style="padding: 4px 10px; font-size: 12px; background: var(--primary); color: white;" onclick="addManualExtra()">+ הוסף שורה</button>
+        </div>
+        <div style="font-size: 11px; color: #6b778c; margin-bottom: 10px;">
+          הוסף שורות מותאמות אישית עם מחיר לכל פריט. שורות אלו יתווספו למפרט הטכני ויחושבו במחיר הכולל.
+        </div>
+        <div id="manualExtrasList" style="display: flex; flex-direction: column; gap: 8px;">
+          <!-- Dynamic Extra Rows -->
+        </div>
+      </div>
+
+      <!-- EXTRA SETTINGS -->
+      <div class="panel">
+        <h2>🛠️ התאמת תצוגה</h2>
+        <div class="form-group">
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px;">
+            <input type="checkbox" id="showWarrantyBox" checked onchange="updatePreview()">
+            הצג חבילת שירות (אחריות, התקנה והדרכה)
+          </label>
+        </div>
+        <div class="form-group">
+          <label style="cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 13px;">
+            <input type="checkbox" id="showContactFooter" checked onchange="updatePreview()">
+            הצג פרטי יצירת קשר וכתובת בתחתית
+          </label>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- LIVE A4 DATASHEET PREVIEW -->
+    <main class="preview-wrapper">
+      <div class="a4-page" id="datasheetPage">
+        
+        <!-- HEADER -->
+        <div class="ds-header">
+          <div class="ds-logo">
+            <div class="ds-logo-mark">
+              <img src="assets/fritech-logo-mark.png" alt="לוגו פריטק">
+            </div>
+            <div class="ds-logo-text">
+              <span class="ds-brand">פריטק</span>
+              <span class="ds-tagline">פתרונות מתקדמים במכונות CNC ולייזר</span>
+            </div>
+          </div>
+          <div class="ds-doc-info">
+            <div class="ds-doc-date" id="pDocDate">12/11/2026</div>
+          </div>
+        </div>
+
+        <!-- CUSTOMER GREETING BANNER -->
+        <div class="customer-banner" id="pCustomerBanner">
+          <div>
+            <span>הוכן עבור: </span>
+            <strong id="pCustomerName">שם הלקוח</strong>
+          </div>
+          <div id="pPriceArea" style="font-weight: 700; color: #0052cc; font-size: 13px;"></div>
+        </div>
+
+        <!-- HERO SECTION: IMAGE & TITLE -->
+        <div class="ds-hero">
+          <div class="ds-img-wrap">
+            <img id="pMachineImg" src="" alt="מכונת CNC" onerror="this.onerror=null;this.src='assets/fritech-logo-mark.png';">
+          </div>
+          <div class="ds-title-area">
+            <h2 class="ds-machine-title" id="pMachineTitle">שם המכונה</h2>
+            <div id="pShortDesc" style="display: none; font-size: 12px; color: #5e6c84; font-weight: 600; margin-bottom: 6px;"></div>
+            <div class="ds-highlights" id="pHighlights">
+              <!-- Auto generated highlights pills -->
+            </div>
+          </div>
+        </div>
+
+        <!-- FULL DESCRIPTION BOX (WHEN PRESENT) -->
+        <div class="ds-box" id="pFullDescBox" style="display: none; white-space: pre-line; line-height: 1.45; margin-bottom: 10px;">
+          <strong style="display: block; margin-bottom: 3px; color: #091e42;">📝 תיאור ומאפיינים עיקריים:</strong>
+          <div id="pFullDescText"></div>
+        </div>
+
+        <!-- TECHNICAL SPECIFICATIONS TABLE -->
+        <div class="ds-section-title">
+          <span>📋 מפרט טכני מפורט</span>
+        </div>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <tbody id="pSpecsTableBody">
+              <!-- Specs rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- STEPCRAFT ACTIVE CAPABILITIES BADGES (IF CONFIGURED) -->
+        <div id="pBadgesSection" style="display: none;">
+          <div class="ds-section-title">
+            <span>✨ יכולות וציוד נלווה בתצורה זו</span>
+          </div>
+          <div class="ds-badges-area" id="pBadgesArea"></div>
+        </div>
+
+        <!-- CUSTOM NOTES BOX -->
+        <div class="ds-box" id="pNotesBox" style="display: none;">
+          <strong>💡 הערות והתאמות מיוחדות:</strong>
+          <span id="pNotesText" style="margin-right: 4px;"></span>
+        </div>
+
+        <!-- WARRANTY & SERVICE BOX -->
+        <div id="pWarrantySection">
+          <div class="ds-section-title">
+            <span>🛡️ מעטפת שירות ואחריות פריטק</span>
+          </div>
+          <div class="ds-warranty-grid">
+            <div class="ds-warranty-item">
+              <div class="icon">🚛</div>
+              <div class="title">הובלה והתקנה</div>
+              <div class="desc">אספקה והתקנה מלאה בבית הלקוח / במפעל</div>
+            </div>
+            <div class="ds-warranty-item">
+              <div class="icon">🎓</div>
+              <div class="title">הדרכה וליווי</div>
+              <div class="desc">הדרכה אישית מקצועית על המכונה והתוכנה</div>
+            </div>
+            <div class="ds-warranty-item">
+              <div class="icon">🔧</div>
+              <div class="title">אחריות ושירות</div>
+              <div class="desc">אחריות יבואן מלאה ותמיכה ע"י מהנדסי החברה</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER: FROM RIGHT TO LEFT: עורך ההצעה -> טלפון -> אימייל -> כתובת עם WAZE -->
+        <div class="ds-footer" id="pFooter">
+          <div class="ds-footer-author" id="pAuthorArea">
+            <span>עורך ההצעה:</span>
+            <span id="pSalesRepName">נתן</span>
+          </div>
+          <div class="ds-contact-list">
+            <span id="pPhoneSpan">📞 050-6679500</span>
+            <span>✉️ info@fritech.co.il</span>
+            <span id="pAddressSpan">
+              📍 רמון 1 א.ת. צומת שילת 
+              <a href="https://waze.com/ul/hsv8vt48k9" target="_blank" class="waze-btn">🚗 Waze</a>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MACHINE MANAGER MODAL -->
+  <div id="machineModal" class="modal-overlay" onclick="if(event.target===this) closeMachineModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="machineModalTitle">
+      <div class="modal-header">
+        <h2 id="machineModalTitle">➕ הוספת מכונה חדשה לקטלוג</h2>
+        <button type="button" class="modal-close-btn" onclick="closeMachineModal()" title="סגור">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-grid-3">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmCategory">קטגוריה:</label>
+            <select id="mmCategory" class="form-control">
+              <option value="cnc">🪚 מכונות CNC</option>
+              <option value="co2">🔥 לייזר CO₂</option>
+              <option value="fiber">⚡ לייזר פייבר / גלוו</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmId">מזהה דגם (ID באנגלית):</label>
+            <input type="text" id="mmId" class="form-control" style="direction: ltr; text-align: left;" placeholder="למשל: cnc-1325-pro">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmPrice">מחיר מחירון (₪):</label>
+            <input type="number" id="mmPrice" class="form-control" style="direction: ltr; text-align: left;" placeholder="0">
+          </div>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmTitle">שם / כותרת המכונה *:</label>
+            <input type="text" id="mmTitle" class="form-control" placeholder="למשל: כרסומת CNC מדגם 1325 PRO לתעשייה">
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmUrl">קישור לדף מוצר באתר (אופציונלי):</label>
+            <input type="url" id="mmUrl" class="form-control" style="direction: ltr; text-align: left;" placeholder="https://www.fritech.co.il/product/...">
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-header">
+            <span class="modal-section-title">🖼️ תמונת מכונה</span>
+            <label class="btn-sm" style="margin: 0; cursor: pointer;">
+              📷 העלה תמונה מהמחשב
+              <input type="file" id="mmImageFile" accept="image/*" style="display: none;" onchange="handleMachineImageUpload(this)">
+            </label>
+          </div>
+          <div class="img-upload-row">
+            <img id="mmImagePreview" class="img-preview-thumb" src="assets/fritech-logo-mark.png" alt="תצוגה מקדימה" onerror="this.onerror=null;this.src='assets/fritech-logo-mark.png';">
+            <div style="flex: 1;">
+              <input type="text" id="mmImage" class="form-control" style="direction: ltr; text-align: left;" placeholder="הדבק כתובת URL לתמונה, נתיב מקומי (assets/...) או העלה קובץ" oninput="updateModalImagePreview()">
+              <div style="font-size: 11px; color: #5e6c84; margin-top: 4px;">ניתן להזין קישור מהאתר, נתיב יחסי בתיקייה, או להעלות קובץ תמונה מהמחשב (יישמר אוטומטית).</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-grid-2">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmShortDesc">תיאור קצר (אופציונלי):</label>
+            <textarea id="mmShortDesc" class="form-control" rows="2" placeholder="תיאור תמציתי של המכונה..."></textarea>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="mmFullDesc">תיאור מלא / הערות פנימיות (אופציונלי):</label>
+            <textarea id="mmFullDesc" class="form-control" rows="2" placeholder="פירוט נוסף..."></textarea>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-header">
+            <span class="modal-section-title">📊 מפרט טכני (Tech Specs)</span>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn-sm" onclick="loadSpecTemplate()">📋 טען תבנית שדות לפי קטגוריה</button>
+              <button type="button" class="btn-sm btn-sm-primary" onclick="addModalSpecRow()">+ הוסף שורת מפרט</button>
+            </div>
+          </div>
+          <div id="mmSpecsContainer"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-header">
+            <span class="modal-section-title">⚙️ תוספות ושדרוגי דגם (Options / Variations)</span>
+            <button type="button" class="btn-sm btn-sm-primary" onclick="addModalOptionRow()">+ הוסף שדרוג / תוספת</button>
+          </div>
+          <div id="mmOptionsContainer"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" onclick="saveMachineFromModal(false)">✅ שמור מכונה</button>
+          <button type="button" class="btn-sm" id="mmBtnSaveCopy" onclick="saveMachineFromModal(true)" style="display: none;">📋 שמור כדגם חדש (שכפול)</button>
+          <button type="button" class="btn-sm" onclick="copyMachineJson()">📄 העתק JSON</button>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="btn-sm btn-sm-danger" id="mmBtnResetLocal" onclick="resetCustomCatalogChanges()" title="מחק את כל השינויים המקומיים וחזור לקובץ data.js המקורי">🔄 אפס שינויים מקומיים</button>
+          <button type="button" class="btn-sm" onclick="closeMachineModal()">ביטול</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEPCRAFT CONFIGURATOR EDITOR MODAL -->
+  <div id="stepcraftEditorModal" class="modal-overlay" onclick="if(event.target===this) closeStepcraftEditor()">
+    <div class="modal-card" style="max-width: 900px;" role="dialog" aria-modal="true" aria-labelledby="scModalTitle">
+      <div class="modal-header">
+        <h2 id="scModalTitle">⚙️ עורך פריטי קונפיגורטור Stepcraft</h2>
+        <button type="button" class="modal-close-btn" onclick="closeStepcraftEditor()" title="סגור">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="scGroupTabs">
+          <button type="button" class="btn-sm" data-sc-group="models.M" onclick="selectStepcraftEditorGroup('models.M')">🏗️ דגמי M</button>
+          <button type="button" class="btn-sm" data-sc-group="models.D" onclick="selectStepcraftEditorGroup('models.D')">🖥️ דגמי D</button>
+          <button type="button" class="btn-sm" data-sc-group="spindles" onclick="selectStepcraftEditorGroup('spindles')">🌀 ספינדלים</button>
+          <button type="button" class="btn-sm" data-sc-group="tools" onclick="selectStepcraftEditorGroup('tools')">🔧 ראשים וכלים</button>
+          <button type="button" class="btn-sm" data-sc-group="tables" onclick="selectStepcraftEditorGroup('tables')">📐 שולחנות עבודה</button>
+          <button type="button" class="btn-sm" data-sc-group="addons" onclick="selectStepcraftEditorGroup('addons')">➕ תוספות</button>
+          <button type="button" class="btn-sm" data-sc-group="assembly" onclick="selectStepcraftEditorGroup('assembly')">🛠️ הרכבה</button>
+        </div>
+
+        <div class="modal-grid-2" style="grid-template-columns: 240px 1fr; align-items: start;">
+          <!-- Left: Items in selected group -->
+          <div class="modal-section" style="padding: 10px;">
+            <div class="modal-section-header" style="margin-bottom: 8px;">
+              <span class="modal-section-title" style="font-size: 12.5px;">פריטים בקבוצה</span>
+              <button type="button" class="btn-sm btn-sm-primary" style="padding: 4px 8px; font-size: 11.5px;" onclick="newStepcraftItem()">+ חדש</button>
+            </div>
+            <div id="scItemList" style="display: flex; flex-direction: column; gap: 5px; max-height: 380px; overflow-y: auto;"></div>
+          </div>
+
+          <!-- Right: Editor form for selected/new item -->
+          <div class="modal-section" style="padding: 12px;">
+            <div class="modal-section-header">
+              <span class="modal-section-title" id="scFormHeading">עריכת פריט</span>
+              <div style="display: flex; gap: 5px;">
+                <button type="button" class="btn-sm btn-sm-danger" id="scBtnDeleteItem" onclick="deleteStepcraftItem()" style="display: none; padding: 4px 8px;">🗑️ מחק פריט</button>
+              </div>
+            </div>
+
+            <div class="modal-grid-3">
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="scItemId">מזהה (ID):</label>
+                <input type="text" id="scItemId" class="form-control" style="direction: ltr; text-align: left;" placeholder="למשל: m700 / spindle_new">
+              </div>
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="scItemName">שם הפריט *:</label>
+                <input type="text" id="scItemName" class="form-control" placeholder="למשל: Stepcraft M.700">
+              </div>
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="scItemPrice">מחיר (₪):</label>
+                <input type="number" id="scItemPrice" class="form-control" style="direction: ltr; text-align: left;" placeholder="0">
+              </div>
+            </div>
+
+            <div class="modal-grid-2">
+              <div class="form-group" style="margin-bottom: 8px;">
+                <label for="scItemTag">תגית קצרה (Tag):</label>
+                <input type="text" id="scItemTag" class="form-control" placeholder="למשל: הדגם הפופולרי">
+              </div>
+              <div class="form-group" style="margin-bottom: 8px;" id="scBadgeFieldWrap">
+                <label for="scItemBadge">תג יכולת במפרט (Badge):</label>
+                <input type="text" id="scItemBadge" class="form-control" placeholder="למשל: ספינדל דיגיטלי MM-1000 DI">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 8px;">
+              <label for="scItemDesc">תיאור (מופיע בכרטיס ובטבלת המפרט):</label>
+              <textarea id="scItemDesc" class="form-control" rows="2" placeholder="תיאור הפריט..."></textarea>
+            </div>
+
+            <div id="scAddonExtraWrap" style="display: none; margin-bottom: 10px; border: 1px solid #dfe1e6; border-radius: 8px; padding: 10px; background: #ffffff;">
+              <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; margin: 0;">
+                  <input type="checkbox" id="scItemMSeriesOnly"> זמין רק לסדרת M (M-Series Only)
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 12.5px; cursor: pointer; color: #0052cc; margin: 0;">
+                  <input type="checkbox" id="scUsePriceByModel" onchange="togglePriceByModelPanel()"> 🎯 התאם לדגמים ספציפיים / מחיר שונה לכל דגם
+                </label>
+              </div>
+              <div id="scPriceByModelWrap" style="display: none; margin-top: 10px; padding-top: 8px; border-top: 1px dashed #dfe1e6;">
+                <div style="font-size: 11.5px; color: #5e6c84; margin-bottom: 8px;">
+                  סמן רק את המכונות שהפריט מתאים להן, והזן מחיר לכל דגם (לדוגמה: מארז אקוסטי לפי גודל מכונה):
+                </div>
+                <div id="scPriceByModelGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;"></div>
+              </div>
+            </div>
+
+            <!-- Model-specific fields -->
+            <div id="scModelFieldsWrap" style="display: none; border-top: 1px solid #dfe1e6; padding-top: 10px; margin-top: 6px;">
+              <div style="font-weight: 800; font-size: 12.5px; color: #091e42; margin-bottom: 8px;">📐 נתונים טכניים ותמונה לדגם</div>
+              <div class="img-upload-row" style="margin-bottom: 10px;">
+                <img id="scItemImgPreview" class="img-preview-thumb" src="assets/fritech-logo-mark.png" alt="תצוגה מקדימה" onerror="this.onerror=null;this.src='assets/fritech-logo-mark.png';">
+                <div style="flex: 1;">
+                  <div style="display: flex; gap: 6px; margin-bottom: 4px;">
+                    <input type="text" id="scItemImg" class="form-control" style="direction: ltr; text-align: left;" placeholder="assets/stepcraft-m700.jpg או URL" oninput="document.getElementById('scItemImgPreview').src = this.value.trim() || 'assets/fritech-logo-mark.png'">
+                    <label class="btn-sm" style="margin: 0; cursor: pointer; white-space: nowrap;">
+                      📷 העלה
+                      <input type="file" accept="image/*" style="display: none;" onchange="handleStepcraftImageUpload(this)">
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-grid-3">
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemArea">שטח עבודה (תצוגה):</label>
+                  <input type="text" id="scItemArea" class="form-control" placeholder="479 × 743 × 194 מ״מ">
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemFullArea">שטח X×Y במפרט:</label>
+                  <input type="text" id="scItemFullArea" class="form-control" placeholder='479x743 מ"מ'>
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemZTravel">מהלך ציר Z:</label>
+                  <input type="text" id="scItemZTravel" class="form-control" placeholder='194 מ"מ'>
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemSpeed">מהירות קידמה:</label>
+                  <input type="text" id="scItemSpeed" class="form-control" placeholder="6,000mm/min">
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemAccuracy">דיוק:</label>
+                  <input type="text" id="scItemAccuracy" class="form-control" placeholder='0.03 מ"מ'>
+                </div>
+                <div class="form-group" style="margin-bottom: 6px;">
+                  <label for="scItemDims">מידות חיצוניות:</label>
+                  <input type="text" id="scItemDims" class="form-control" placeholder='937X688X646 מ"מ'>
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom: 0; max-width: 180px;">
+                <label for="scItemWeight">משקל:</label>
+                <input type="text" id="scItemWeight" class="form-control" placeholder='36 ק"ג'>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; margin-top: 12px;">
+              <button type="button" class="btn btn-primary" onclick="saveStepcraftItem(false)">✅ שמור פריט</button>
+              <button type="button" class="btn-sm" id="scBtnSaveCopy" onclick="saveStepcraftItem(true)" style="display: none;">📋 שמור כשכפול</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-sm" onclick="copyStepcraftJson()">📄 העתק JSON של STEPCRAFT_DATA</button>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-sm btn-sm-danger" id="scBtnResetModal" onclick="resetStepcraftCustomChanges()">🔄 אפס לברירת מחדל</button>
+          <button type="button" class="btn-sm" onclick="closeStepcraftEditor()">סגור</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+
+  <!-- LOAD SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="sync-adapter.js"></script>
+  <script src="assets/vendor/html2pdf.bundle.min.js"></script>
+  <script>
+    // STEPCRAFT DATA FROM FRITECH WEBSITE V2 CONFIGURATOR
+    const STEPCRAFT_DATA = {
+      models: {
+        M: [
+          { id: 'm500', name: 'Stepcraft M.500', series: 'M', area: '348 × 543 × 194 מ״מ', tag: 'קומפקטי מקצועי', desc: 'שלדת אלומיניום קשיחה, מסילות Bosch Rexroth גרמניות, שולחן פתוח לעיבוד פלטות ארוכות.', price: 12900, img: 'assets/stepcraft-m500.jpg', fullArea: '348x543 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '737X558X646 מ"מ', weight: '29 ק"ג' },
+          { id: 'm700', name: 'Stepcraft M.700', series: 'M', area: '479 × 743 × 194 מ״מ', tag: 'הדגם הפופולרי', desc: 'איזון אידיאלי בין שטח עבודה למידות שולחן. מתאים לנגרות, עיצוב מוצר ועיבוד מתכות רכות.', price: 16900, img: 'assets/stepcraft-m500.jpg', fullArea: '479x743 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '937X688X646 מ"מ', weight: '36 ק"ג' },
+          { id: 'm1000', name: 'Stepcraft M.1000', series: 'M', area: '679 × 1044 × 194 מ״מ', tag: 'פורמט עבודה מטר', desc: 'שטח כרסום של מעל מטר אורך. מאפשר חיתוך וכרסום לוחות עץ, אלומיניום ושלטים גדולים.', price: 19900, img: 'assets/stepcraft-m1000.jpg', fullArea: '679x1044 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '1237X888X646 מ"מ', weight: '45 ק"ג' },
+          { id: 'm1400', name: 'Stepcraft M.1400 Ultimate', series: 'M', area: '979 × 1444 × 194 מ״מ', tag: 'מהדורת Ultimate ענקית', desc: 'הדגם הגדול והמתקדם: מנועי Sanyo Denki במעגל סגור, ברגי הולכה כדוריים HIWIN ושולחן אלומיניום T-Slot כלול.', price: 37900, img: 'assets/stepcraft-m1400.jpg', fullArea: '979x1444 מ"מ', zTravel: '194 מ"מ', speed: '8,000mm/min', accuracy: '0.02 מ"מ', dims: '1637X1188X646 מ"מ', weight: '65 ק"ג' }
+        ],
+        D: [
+          { id: 'd300', name: 'Stepcraft 2 D.300', series: 'D', area: '210 × 300 × 105 מ״מ', tag: 'שולחני קומפקטי נגיש', desc: 'מערכת שולחנית רב-תכליתית מושלמת לחובבים, תכשיטנים, בוני מודלים וחינוך במחיר פתיחה משתלם.', price: 5900, img: 'assets/stepcraft-d300.jpg', fullArea: '210x300 מ"מ', zTravel: '105 מ"מ', speed: '3,000mm/min', accuracy: '0.04 מ"מ', dims: '430X345X410 מ"מ', weight: '13 ק"ג' },
+          { id: 'd420', name: 'Stepcraft 3 D.420', series: 'D', area: '300 × 420 × 140 מ״מ', tag: 'שולחני קלאסי', desc: 'מערכת שולחנית מדויקת דור 3 לסדנאות ביתיות ומייקרים. מבנה קל ויציב.', price: 7900, img: 'assets/stepcraft-dseries.jpg', fullArea: '300x420 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.04 מ"מ', dims: '552X440X510 מ"מ', weight: '16.5 ק"ג' },
+          { id: 'd600', name: 'Stepcraft 3 D.600', series: 'D', area: '420 × 600 × 140 מ״מ', tag: 'פורמט בינוני מבוקש', desc: 'פורמט בינוני רב-תכליתי לחיתוך וחריטה בעץ, קלקר, עור ופלסטיק במחיר נגיש.', price: 9900, img: 'assets/stepcraft-dseries.jpg', fullArea: '420x600 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.05 מ"מ', dims: '737X558X510 מ"מ', weight: '20 ק"ג' },
+          { id: 'd840', name: 'Stepcraft 3 D.840', series: 'D', area: '600 × 840 × 140 מ״מ', tag: 'הגדול בסדרת D', desc: 'שטח עבודה רחב לסדרת D הקלאסית. עבודה נוחה עם לוחות בגודל בינוני.', price: 11900, img: 'assets/stepcraft-dseries.jpg', fullArea: '600x840 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.05 מ"מ', dims: '977X738X510 מ"מ', weight: '24 ק"ג' }
+        ]
+      },
+      spindles: [
+        { id: 'spindle_mm1000', name: 'MM-1000 DI (1000W)', tag: 'שליטה דיגיטלית', desc: 'מנוע מקצועי מבית Mafell/Stepcraft, מהירות 4,000–25,000 סל״ד הנשלטת ישירות מתוכנת ה־CNC.', price: 1990, badge: 'ספינדל דיגיטלי MM-1000 DI' },
+        { id: 'spindle_amb1400', name: 'AMB 1400 FME-P DI (1400W)', tag: 'עוצמה מרבית ודיוק', desc: 'ספינדל 1400W עוצמתי עם תפסנית ER16 (עד 10 מ״מ כלי), שליטה דיגיטלית עד 25,000 סל״ד מהתוכנה.', price: 2790, badge: 'ספינדל AMB 1400W (ER16)' },
+        { id: 'spindle_hf500', name: 'HF-500 High-Frequency (500W)', tag: 'שקט ורציף', desc: 'ספינדל תדר גבוה שקט במיוחד עם בקר ייעודי, מיסוב קרמי ואורך חיים מוארך לעבודה ממושכת.', price: 2990, badge: 'ספינדל תדר גבוה HF-500' },
+        { id: 'spindle_none', name: 'ללא מנוע כרסום', tag: 'ייעוד לייזר / 3D', desc: 'המכונה תשמש רק לחריטת לייזר, סכין ויניל או הדפסת תלת־ממד ללא צורך בכרסום.', price: 0, badge: null }
+      ],
+      tools: [
+        { id: 'tool_laser', name: 'ראש לייזר DL445 (3W)', tag: 'לייזר משולב', desc: 'חריטה עדינה על עץ ועור, וחיתוך חומרים דקים כולל שאיבה ואיפוס מובנה.', price: 2990, badge: 'חיתוך וחריטת לייזר DL445' },
+        { id: 'tool_3d', name: 'ראש הדפסת תלת־ממד (1.75 מ״מ)', tag: 'הדפסה בפורמט ענק', desc: 'ראש הדפסה לחומרי FDM (PLA/ABS/HIPS) כולל קופסת בקרה ומשטח אקרילי ייעודי.', price: 2990, badge: 'הדפסת תלת־ממד בפורמט ענק' },
+
+        { id: 'tool_knife', name: 'סכין נגררת (Drag Knife)', tag: 'ויניל ומדבקות', desc: 'מחזיק סכין עם כיוון לחץ אוטומטי לחיתוך מדויק של מדבקות ויניל ושבלונות.', price: 590, badge: 'סכין נגררת לויניל ושבלונות' },
+        { id: 'tool_hotwire', name: 'חוט חם לחיתוך קלקר (Hot Wire)', tag: 'קלקר ופוליסטירן', desc: 'זרוע חיתוך מבוקרת טמפרטורה (עד 300°C) לעיצוב אותיות תלת־ממד, מודלים ואריזות.', price: 590, badge: 'חיתוך קלקר בחוט להט' }
+      ],
+      tables: [
+        { id: 'table_tslot', name: 'שולחן אלומיניום T-Slot', tag: 'המומלץ והגמיש ביותר', desc: 'פרופילי אלומיניום מחורצים לקיבוע מכני מהיר ובטוח עם קלאמפות לכל צורת חלק.', price: 1200, badge: 'שולחן אלומיניום T-Slot' },
+        { id: 'table_vacuum', name: 'פאנל ואקום ייעודי (M-Series)', tag: 'הצמדה ללא קלאמפות', desc: 'פאנל שאיבת ואקום אינטגרלי לאחיזה אחידה של פלטות דקות וחיסכון בזמן Setup.', price: 1360, badge: 'פאנל ואקום ייעודי' },
+
+        { id: 'table_mdf', name: 'שולחן עבודה MDF מקורי', tag: 'כלול בערכה', desc: 'משטח בסיסי ונוח הניתן להחלפה עצמית מהירה במקרה של פגיעת כלי.', price: 0, badge: null }
+      ],
+      addons: [
+        { id: 'addon_probe', name: 'חיישן אורך כרסומים (Touch Probe)', tag: 'דיוק ומהירות', desc: 'חיישן מדויק לאיפוס אוטומטי של אורך הכרסום וציר Z ישירות לתוכנה.', price: 290, badge: 'חיישן אורך כרסומים אוטומטי' },
+        { id: 'addon_software', name: 'שדרוג תוכנת שליטה UCCNC OEM', tag: 'ממשק שליטה מקצועי', desc: 'תוכנת שליטה מקצועית בעלת תמיכה במסלולי 3D מורכבים וחיבור בקר USB מהיר.', price: 570, badge: 'תוכנת שליטה UCCNC' },
+        { id: 'tool_bath', name: 'אמבטיה לעיבוד בתוך מים', tag: 'חומרים מרוכבים ואבן', desc: 'אמבטית מים לעיבוד חומרים מרוכבים בצורה בטוחה תוך מניעת אבק.', price: 675, badge: 'חומרים מרוכבים ואבן' },
+        { id: 'addon_enclosure', name: 'מארז הגנה ובידוד אקוסטי', tag: 'סביבה שקטה ונקייה', desc: 'סגירה מלאה שקופה המפחיתה רעש, מונעת פיזור שבבים ומבטיחה בטיחות (לסדרת M).', price: 12900, priceByModel: { m500: 12900, m700: 14900, m1000: 16900 }, badge: 'מארז הגנה אקוסטי שקוף', mSeriesOnly: true },
+        { id: 'addon_lubrication', name: 'מערכת שימון וקירור שבבים (MQL)', tag: 'אידיאלי לאלומיניום', desc: 'ערפול אוויר ונוזל קירור ממוקד למניעת הידבקות שבבים באלומיניום.', price: 1250, badge: 'קירור שבבים MQL לאלומיניום' }
+      ],
+      assembly: [
+        { id: 'asm_assembled', name: 'מורכבת ומכוילת + הדרכה אישית', tag: 'מוכנה לעבודה (Plug & Play)', desc: 'טכנאי פריטק מרכיבים ומכוילים ב־100%, כולל בדיקת דיוק והדרכת הפעלה אישית.', price: 3000, badge: 'כיול מעבדה והדרכת פריטק' },
+        { id: 'asm_kit', name: 'קיט מקורי להרכבה עצמית', tag: 'חוויית בניה ועצמאות', desc: 'ערכת חלקים מלאה תוצרת גרמניה עם חוברת הדרכה מפורטת.', price: 0, badge: 'קיט הרכבה עצמית' }
+      ]
+    };
+
+    // CURRENT STATE
+    let currentAppMode = 'cnc'; // 'cnc', 'stepcraft', 'co2', or 'fiber'
+    let currentFilteredList = [...CNC_MACHINES_DATA];
+    let selectedCatalogIndex = 0;
+
+    let cfgState = {
+      series: 'M',
+      modelId: 'm700',
+      spindleId: 'spindle_mm1000',
+      tools: ['tool_laser'],
+      tableId: 'table_tslot',
+      addons: ['addon_probe', 'addon_software'],
+      assemblyId: 'asm_assembled'
+    };
+
+    // Date init
+    document.getElementById('docDate').valueAsDate = new Date();
+
+    function getActiveCategoryList() {
+      if (currentAppMode === 'co2') return CO2_LASER_DATA;
+      if (currentAppMode === 'fiber') return FIBER_LASER_DATA;
+      return CNC_MACHINES_DATA;
+    }
+
+    function init() {
+      loadCustomCatalogChanges();
+      loadCustomStepcraftChanges();
+      updateCategoryTabCounts();
+      switchAppMode('cnc');
+      renderStepcraftGrids();
+      renderManualExtrasUI();
+    }
+
+    function switchAppMode(mode) {
+      currentAppMode = mode;
+      document.getElementById('tabCnc').classList.toggle('active', mode === 'cnc');
+      document.getElementById('tabStepcraft').classList.toggle('active', mode === 'stepcraft');
+      document.getElementById('tabCo2').classList.toggle('active', mode === 'co2');
+      document.getElementById('tabFiber').classList.toggle('active', mode === 'fiber');
+
+      const isCatalog = mode !== 'stepcraft';
+      document.getElementById('catalogPanel').style.display = isCatalog ? 'block' : 'none';
+      document.getElementById('stepcraftPanel').style.display = mode === 'stepcraft' ? 'block' : 'none';
+
+      // Update Catalog Panel Title
+      const titleEl = document.getElementById('catalogPanelTitle');
+      if (mode === 'cnc') titleEl.textContent = '🪚 בחירת מכונת CNC';
+      else if (mode === 'co2') titleEl.textContent = '🔥 בחירת מכונת לייזר CO₂';
+      else if (mode === 'fiber') titleEl.textContent = '⚡ בחירת לייזר פייבר / גלוו';
+
+      if (isCatalog) {
+        document.getElementById('searchMachine').value = '';
+        currentFilteredList = [...getActiveCategoryList()];
+        renderCatalogSelectOptions(currentFilteredList);
+        selectedCatalogIndex = 0;
+        
+        // Auto-fill price from defaultPrice
+        const currentM = currentFilteredList[0];
+        selectedCatalogOptions = [];
+        renderCatalogVariations(currentM);
+        setDefaultPrice(currentM);
+      } else {
+        setStepcraftPrice();
+      }
+
+      updatePreview();
+    }
+
+    function renderCatalogSelectOptions(list) {
+      const select = document.getElementById('machineSelect');
+      select.innerHTML = '';
+      list.forEach((m, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = m.title;
+        if (idx === 0) opt.selected = true;
+        select.appendChild(opt);
+      });
+      document.getElementById('countSpan').textContent = list.length;
+    }
+
+    function filterMachines() {
+      const q = document.getElementById('searchMachine').value.toLowerCase().trim();
+      const baseList = getActiveCategoryList();
+      currentFilteredList = baseList.filter(m => {
+        return m.title.toLowerCase().includes(q) || 
+               m.id.toLowerCase().includes(q) ||
+               (m.specs && m.specs.some(s => (s.value && s.value.toLowerCase().includes(q)) || (s.label && s.label.toLowerCase().includes(q))));
+      });
+      renderCatalogSelectOptions(currentFilteredList);
+      if (currentFilteredList.length > 0) {
+        selectedCatalogIndex = 0;
+        selectedCatalogOptions = [];
+        renderCatalogVariations(currentFilteredList[0]);
+        setDefaultPrice(currentFilteredList[0]);
+      } else {
+        renderCatalogVariations(null);
+      }
+      updatePreview();
+    }
+
+    // CATALOG MACHINE VARIATIONS / OPTIONS
+    let selectedCatalogOptions = [];
+
+    function renderCatalogVariations(machine) {
+      const box = document.getElementById("catalogVariationsBox");
+      const content = document.getElementById("catalogVariationsContent");
+      if (!box || !content) return;
+
+      if (!machine || !machine.options || machine.options.length === 0) {
+        box.style.display = "none";
+        content.innerHTML = "";
+        selectedCatalogOptions = [];
+        return;
+      }
+
+      box.style.display = "block";
+      let html = '<ul class="variation-radios">';
+
+      machine.options.forEach(opt => {
+        const isChecked = selectedCatalogOptions.includes(opt.id);
+        const priceStr = opt.price > 0 ? ` (בתוספת של ₪${opt.price.toLocaleString("he-IL")})` : "";
+        html += `
+          <li class="${isChecked ? "selected" : ""}" onclick="toggleCatalogOption('${opt.id}', event)">
+            <input type="checkbox" id="opt_${opt.id}" ${isChecked ? 'checked="checked"' : ""} onclick="event.stopPropagation(); toggleCatalogOption('${opt.id}')">
+            <label for="opt_${opt.id}">
+              <span>${escapeHtml(opt.label)}${priceStr}</span>
+              <span style="font-size: 11.5px; color: var(--primary); font-weight: 700;">+₪${opt.price.toLocaleString("he-IL")}</span>
+            </label>
+          </li>
+        `;
+      });
+
+      html += "</ul>";
+      content.innerHTML = html;
+    }
+
+    function toggleCatalogOption(optId, event) {
+      if (event && event.target && event.target.tagName === "INPUT") return;
+      const idx = selectedCatalogOptions.indexOf(optId);
+      if (idx >= 0) {
+        selectedCatalogOptions.splice(idx, 1);
+      } else {
+        selectedCatalogOptions.push(optId);
+      }
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      renderCatalogVariations(m);
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function getSelectedCatalogOptionData() {
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      if (!m || !m.options || selectedCatalogOptions.length === 0) return [];
+      return m.options.filter(opt => selectedCatalogOptions.includes(opt.id));
+    }
+
+    function onMachineChange() {
+      const select = document.getElementById('machineSelect');
+      selectedCatalogIndex = parseInt(select.value, 10);
+      const m = currentFilteredList[selectedCatalogIndex];
+      selectedCatalogOptions = [];
+      renderCatalogVariations(m);
+      setDefaultPrice(m);
+      updatePreview();
+    }
+
+    /* STEPCRAFT CONFIGURATOR LOGIC */
+    function onSeriesSelect(s) {
+      cfgState.series = s;
+      document.querySelectorAll('[data-cfg-series]').forEach(b => {
+        b.classList.toggle('active', b.dataset.cfgSeries === s);
+      });
+      cfgState.modelId = STEPCRAFT_DATA.models[s][0].id;
+      if (s === 'D' && cfgState.tableId === 'table_vacuum') {
+        cfgState.tableId = 'table_tslot';
+      }
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function renderTilesGrid(containerId, items, selectedIds, isMulti, onSelect) {
+      const cont = document.getElementById(containerId);
+      if (!cont) return;
+      cont.innerHTML = items.map(item => {
+        const isSelected = isMulti ? selectedIds.includes(item.id) : selectedIds === item.id;
+        const isBase = item.series !== undefined;
+        const priceLabel = item.price === 0 ? (isBase ? '' : 'כלול') : (isBase ? '₪' + item.price.toLocaleString() : '+₪' + item.price.toLocaleString());
+        return `<div class="cfg-tile ${isSelected ? 'selected' : ''}" data-item-id="${item.id}" onclick="${onSelect}('${item.id}')">
+          <div class="cfg-tile-top">
+            <span class="cfg-tile-name">${item.name}</span>
+            ${item.tag ? `<span class="cfg-tile-tag">${item.tag}</span>` : ''}
+          </div>
+          <div class="cfg-tile-desc">${item.desc}</div>
+          <div class="cfg-tile-bottom">
+            <span class="cfg-tile-price">${priceLabel}</span>
+            <span class="cfg-tile-indicator ${isMulti ? 'cfg-checkbox-indicator' : ''}"></span>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function isStepcraftItemCompatible(item, series, modelId) {
+      if (!item) return false;
+      if (item.mSeriesOnly && series !== 'M') return false;
+      if (item.priceByModel && typeof item.priceByModel === 'object') {
+        return item.priceByModel[modelId] !== undefined;
+      }
+      return true;
+    }
+
+    function getStepcraftItemEffectivePrice(item, modelId) {
+      if (!item) return 0;
+      if (item.priceByModel && item.priceByModel[modelId] !== undefined) {
+        return item.priceByModel[modelId];
+      }
+      return item.price || 0;
+    }
+
+    function filterAndPriceStepcraftList(items, series, modelId) {
+      return items
+        .filter(item => isStepcraftItemCompatible(item, series, modelId))
+        .map(item => {
+          if (item.priceByModel && item.priceByModel[modelId] !== undefined) {
+            return Object.assign({}, item, { price: item.priceByModel[modelId] });
+          }
+          return item;
+        });
+    }
+
+    function renderStepcraftGrids() {
+      renderTilesGrid('cfg-models-grid', STEPCRAFT_DATA.models[cfgState.series], cfgState.modelId, false, 'onModelSelect');
+      renderTilesGrid('cfg-spindle-grid', STEPCRAFT_DATA.spindles, cfgState.spindleId, false, 'onSpindleSelect');
+      renderTilesGrid('cfg-tools-grid', filterAndPriceStepcraftList(STEPCRAFT_DATA.tools, cfgState.series, cfgState.modelId), cfgState.tools, true, 'onToolToggle');
+
+      const isUltimate = cfgState.modelId === 'm1400';
+      const availableTables = filterAndPriceStepcraftList(
+        STEPCRAFT_DATA.tables.filter(t => cfgState.series === 'M' || t.id !== 'table_vacuum'),
+        cfgState.series,
+        cfgState.modelId
+      ).map(t => {
+        if (isUltimate && t.id === 'table_tslot') {
+          return Object.assign({}, t, { price: 0, tag: 'כלול ב-Ultimate' });
+        }
+        return t;
+      });
+      renderTilesGrid('cfg-table-grid', availableTables, cfgState.tableId, false, 'onTableSelect');
+
+      const availableAddons = filterAndPriceStepcraftList(STEPCRAFT_DATA.addons, cfgState.series, cfgState.modelId);
+      renderTilesGrid('cfg-addons-grid', availableAddons, cfgState.addons, true, 'onAddonToggle');
+      renderTilesGrid('cfg-assembly-grid', STEPCRAFT_DATA.assembly, cfgState.assemblyId, false, 'onAssemblySelect');
+    }
+
+    function onModelSelect(id) {
+      cfgState.modelId = id;
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function onSpindleSelect(id) {
+      cfgState.spindleId = id;
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function onToolToggle(id) {
+      const idx = cfgState.tools.indexOf(id);
+      if (idx >= 0) cfgState.tools.splice(idx, 1);
+      else cfgState.tools.push(id);
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function onTableSelect(id) {
+      cfgState.tableId = id;
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function onAddonToggle(id) {
+      const idx = cfgState.addons.indexOf(id);
+      if (idx >= 0) cfgState.addons.splice(idx, 1);
+      else cfgState.addons.push(id);
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function onAssemblySelect(id) {
+      cfgState.assemblyId = id;
+      renderStepcraftGrids();
+      setStepcraftPrice();
+      updatePreview();
+    }
+
+    function calculateStepcraftTotal() {
+      const modelList = STEPCRAFT_DATA.models[cfgState.series];
+      const curModel = modelList.find(m => m.id === cfgState.modelId) || modelList[0];
+      const spindle = STEPCRAFT_DATA.spindles.find(s => s.id === cfgState.spindleId) || STEPCRAFT_DATA.spindles[0];
+      const table = STEPCRAFT_DATA.tables.find(t => t.id === cfgState.tableId) || STEPCRAFT_DATA.tables[0];
+      const assembly = STEPCRAFT_DATA.assembly.find(a => a.id === cfgState.assemblyId) || STEPCRAFT_DATA.assembly[0];
+      const selectedTools = STEPCRAFT_DATA.tools.filter(t => cfgState.tools.includes(t.id) && isStepcraftItemCompatible(t, cfgState.series, curModel.id));
+      const selectedAddons = STEPCRAFT_DATA.addons.filter(a => cfgState.addons.includes(a.id) && isStepcraftItemCompatible(a, cfgState.series, curModel.id));
+
+      const tablePrice = (curModel.id === 'm1400' && table.id === 'table_tslot') ? 0 : getStepcraftItemEffectivePrice(table, curModel.id);
+      let total = curModel.price + spindle.price + tablePrice + assembly.price;
+      selectedTools.forEach(t => total += getStepcraftItemEffectivePrice(t, curModel.id));
+      selectedAddons.forEach(a => total += getStepcraftItemEffectivePrice(a, curModel.id));
+      return total;
+    }
+
+    function setStepcraftPrice() {
+      const stepcraftTotal = calculateStepcraftTotal();
+      const extrasTotal = calculateManualExtrasTotal();
+      const total = stepcraftTotal + extrasTotal;
+      const formatted = total.toLocaleString('he-IL');
+      document.getElementById('customPrice').value = formatted;
+      const pct = parseInt(document.getElementById('discountPercent').value) || 0;
+      const final = Math.round(total * (1 - pct / 100));
+      document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+    }
+
+    /* MANUAL EXTRAS MANAGEMENT */
+    let manualExtras = [];
+
+    function addManualExtra() {
+      const newId = 'extra_' + Date.now();
+      manualExtras.push({
+        id: newId,
+        label: 'תוספת ושדרוג',
+        desc: '',
+        price: 0
+      });
+      renderManualExtrasUI();
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function removeManualExtra(id) {
+      manualExtras = manualExtras.filter(e => e.id !== id);
+      renderManualExtrasUI();
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function updateManualExtra(id, field, value) {
+      const item = manualExtras.find(e => e.id === id);
+      if (item) {
+        if (field === 'price') {
+          item.price = parseFloat(value.toString().replace(/[^0-9.]/g, '')) || 0;
+        } else {
+          item[field] = value;
+        }
+      }
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function calculateManualExtrasTotal() {
+      return manualExtras.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+    }
+
+    function renderManualExtrasUI() {
+      const container = document.getElementById('manualExtrasList');
+      if (!container) return;
+      if (manualExtras.length === 0) {
+        container.innerHTML = '<div style="font-size: 12px; color: #8993a4; text-align: center; padding: 10px; border: 1px dashed #dfe1e6; border-radius: 4px;">אין תוספות מותאמות כרגע. לחץ על "+ הוסף שורה" כדי להוסיף.</div>';
+        return;
+      }
+      container.innerHTML = manualExtras.map((item, idx) => `
+        <div style="background: #fafbfc; border: 1px solid #dfe1e6; border-radius: 6px; padding: 8px; position: relative;">
+          <div style="display: flex; gap: 6px; margin-bottom: 6px; align-items: center;">
+            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; width: 40%; font-weight: 600;" value="${escapeHtml(item.label)}" placeholder="כותרת (למשל: ציר רביעי)" oninput="updateManualExtra('${item.id}', 'label', this.value)">
+            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; flex: 1;" value="${escapeHtml(item.desc)}" placeholder="תיאור מפורט" oninput="updateManualExtra('${item.id}', 'desc', this.value)">
+            <button type="button" onclick="removeManualExtra('${item.id}')" style="background: #ffebe6; color: #de350b; border: 1px solid #ffbdad; border-radius: 4px; padding: 3px 7px; cursor: pointer; font-size: 12px; font-weight: bold;" title="מחק שורה">✕</button>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">מחיר (₪):</label>
+            <input type="number" class="form-control" style="font-size: 12px; padding: 3px 6px; width: 110px; text-align: left; direction: ltr;" value="${item.price || ''}" placeholder="0" oninput="updateManualExtra('${item.id}', 'price', this.value)">
+            <span style="font-size: 11px; color: #0052cc; font-weight: 600;">${item.price > 0 ? '+ ₪ ' + item.price.toLocaleString('he-IL') : 'ללא עלות'}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function recalcPricesWithExtras() {
+      const extrasTotal = calculateManualExtrasTotal();
+      if (currentAppMode === 'stepcraft') {
+        setStepcraftPrice();
+      } else {
+        const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+        const basePrice = (m && m.defaultPrice) ? m.defaultPrice : 0;
+        const optList = getSelectedCatalogOptionData();
+        const optPrice = Array.isArray(optList) ? optList.reduce((sum, o) => sum + (o.price || 0), 0) : ((optList && optList.price) || 0);
+        const total = basePrice + optPrice + extrasTotal;
+        if (total > 0) {
+          document.getElementById('customPrice').value = total.toLocaleString('he-IL');
+          const pct = parseInt(document.getElementById('discountPercent').value) || 0;
+          const final = Math.round(total * (1 - pct / 100));
+          document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+        } else if (basePrice === 0 && optPrice === 0 && extrasTotal === 0) {
+          document.getElementById('customPrice').value = '';
+          document.getElementById('finalPrice').value = '';
+        }
+      }
+    }
+
+    function formatCurrency(val) {
+      if (!val) return '';
+      const cleaned = val.toString().replace(/[^0-9.]/g, '');
+      if (!cleaned) return val;
+      const num = parseFloat(cleaned);
+      if (isNaN(num)) return val;
+      return '₪ ' + num.toLocaleString('he-IL');
+    }
+
+    function onPriceInput(input) {
+      updatePreview();
+    }
+
+    function applyDiscount() {
+      const baseStr = document.getElementById('customPrice').value.trim();
+      const base = parseFloat(baseStr.replace(/[^0-9.]/g, '')) || 0;
+      const pct = parseInt(document.getElementById('discountPercent').value) || 0;
+      if (base > 0) {
+        const final = Math.round(base * (1 - pct / 100));
+        document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+      }
+      updatePreview();
+    }
+
+    function onFinalPriceInput() {
+      // When user edits final price manually, clear discount (do not recalculate)
+      updatePreview();
+    }
+
+    function onVatChange() {
+      updatePreview();
+    }
+
+    function resetVat() {
+      const vatInput = document.getElementById("vatPercent");
+      if (vatInput) {
+        vatInput.value = "18";
+        updatePreview();
+      }
+    }
+
+    function setDefaultPrice(machine) {
+      const extrasTotal = calculateManualExtrasTotal();
+      const basePrice = (machine && machine.defaultPrice) ? machine.defaultPrice : 0;
+      const optList = getSelectedCatalogOptionData();
+      const optPrice = Array.isArray(optList) ? optList.reduce((sum, o) => sum + (o.price || 0), 0) : ((optList && optList.price) || 0);
+      const total = basePrice + optPrice + extrasTotal;
+      if (total > 0) {
+        document.getElementById('customPrice').value = total.toLocaleString('he-IL');
+        document.getElementById('discountPercent').value = '0';
+        document.getElementById('finalPrice').value = total.toLocaleString('he-IL');
+      } else {
+        document.getElementById('customPrice').value = '';
+        document.getElementById('discountPercent').value = '0';
+        document.getElementById('finalPrice').value = '';
+      }
+    }
+
+    function formatPhoneNumber(phone) {
+      const clean = phone.replace(/[^0-9]/g, '');
+      if (clean.length === 10 && clean.startsWith('05')) {
+        return clean.substring(0, 3) + '-' + clean.substring(3);
+      }
+      return phone;
+    }
+
+    function openCurrentWebLink() {
+//      if (currentAppMode !== 'stepcraft') {
+        const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+//        if (m && m.url) {
+	if (m?.url) {
+          window.open(m.url, '_blank');
+          return;
+//        }
+      }
+      window.open('https://www.fritech.co.il/product-category/cnc/', '_blank');
+    }
+
+    function updatePreview() {
+      // Date
+      const dateVal = document.getElementById('docDate').value;
+      if (dateVal) {
+        const parts = dateVal.split('-');
+        document.getElementById('pDocDate').textContent = `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      // Customer Info
+      const custName = document.getElementById('customerName').value.trim();
+      document.getElementById('pCustomerName').textContent = custName || 'לקוח נכבד';
+
+      // Price Formatting with NIS ₪ and commas + Discount display + VAT calculation
+      const rawListPrice = document.getElementById("customPrice").value.trim();
+      const rawFinalPrice = document.getElementById("finalPrice").value.trim();
+      const discountPct = parseInt(document.getElementById("discountPercent").value) || 0;
+      const vatInput = document.getElementById("vatPercent");
+      const vatPct = vatInput ? (parseFloat(vatInput.value) || 0) : 18;
+      const priceArea = document.getElementById("pPriceArea");
+      const totalWithVatInput = document.getElementById("totalWithVat");
+      
+      if (rawFinalPrice || rawListPrice) {
+        const displayPrice = rawFinalPrice || rawListPrice;
+        const numVal = parseFloat(displayPrice.replace(/[^0-9.]/g, "")) || 0;
+        const totalAfterVat = Math.round(numVal * (1 + vatPct / 100));
+        
+        if (totalWithVatInput) {
+          totalWithVatInput.value = numVal > 0 ? ("₪ " + totalAfterVat.toLocaleString("he-IL")) : "";
+        }
+
+        const formattedFinal = formatCurrency(displayPrice);
+        const formattedAfterVat = "₪ " + totalAfterVat.toLocaleString("he-IL");
+        const vatLabel = vatPct > 0 ? ` + ${vatPct}% מע״מ` : " (ללא מע״מ)";
+        
+        let priceHtml = "";
+        if (discountPct > 0 && rawListPrice) {
+          const formattedList = formatCurrency(rawListPrice);
+          priceHtml += `<span style="text-decoration: line-through; color: #999; font-size: 0.82em; margin-left: 6px;">${formattedList}</span>`;
+          priceHtml += `<span>מחיר: <strong>${formattedFinal}</strong> <span style="font-size: 0.88em; color: #d93535; font-weight: 600;">(-${discountPct}%)</span></span>`;
+        } else {
+          priceHtml += `<span>מחיר: <strong>${formattedFinal}</strong></span>`;
+        }
+        priceHtml += `<span style="font-size: 0.85em; color: #5e6c84; margin-right: 4px;">${vatLabel}</span>`;
+        if (vatPct > 0 && numVal > 0) {
+          priceHtml += `<span style="margin-right: 8px; padding-right: 8px; border-right: 1.5px solid #dfe1e6; color: #091e42; font-weight: 800;">סה״כ כולל מע״מ: ${formattedAfterVat}</span>`;
+        }
+        
+        priceArea.innerHTML = priceHtml;
+        priceArea.style.display = "block";
+      } else {
+        if (totalWithVatInput) totalWithVatInput.value = "";
+        priceArea.style.display = "none";
+      }
+      // Sales Rep / Editor
+      const authorVal = document.getElementById('salesRep').value.trim() || 'נתן';
+      document.getElementById('pSalesRepName').textContent = authorVal;
+
+      // Phone
+      const phoneVal = document.getElementById('contactPhone').value.trim() || '050-6679500';
+      document.getElementById('pPhoneSpan').textContent = `📞 ${formatPhoneNumber(phoneVal)}`;
+
+      const imgEl = document.getElementById('pMachineImg');
+      const titleEl = document.getElementById('pMachineTitle');
+      const highlightsEl = document.getElementById('pHighlights');
+      const tableBody = document.getElementById('pSpecsTableBody');
+      const badgesSection = document.getElementById('pBadgesSection');
+      const badgesArea = document.getElementById('pBadgesArea');
+      const shortDescEl = document.getElementById('pShortDesc');
+      const fullDescBox = document.getElementById('pFullDescBox');
+      const fullDescText = document.getElementById('pFullDescText');
+      highlightsEl.innerHTML = '';
+      tableBody.innerHTML = '';
+      badgesArea.innerHTML = '';
+
+      if (currentAppMode !== 'stepcraft') {
+        badgesSection.style.display = 'none';
+        const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+        if (!m) return;
+        titleEl.textContent = m.title;
+        imgEl.src = m.image || 'assets/fritech-logo-mark.png';
+
+        const shortDesc = (m.shortDescription || '').trim();
+        if (shortDesc) {
+          shortDescEl.textContent = shortDesc;
+          shortDescEl.style.display = 'block';
+        } else {
+          shortDescEl.style.display = 'none';
+        }
+
+        const fullDesc = (m.fullDescription || '').trim();
+        if (fullDesc) {
+          fullDescText.textContent = fullDesc;
+          fullDescBox.style.display = 'block';
+        } else {
+          fullDescBox.style.display = 'none';
+        }
+
+        if (m.specs && m.specs.length) {
+          const keysToHighlight = ['שטח כרסום', 'שטח עבודה', 'הספק לייזר', 'הספק ספינדל', 'עומק כרסום', 'דיוק', 'מהירות'];
+          let count = 0;
+          m.specs.forEach(s => {
+            if (count < 4 && keysToHighlight.some(k => s.label && s.label.includes(k))) {
+              const pill = document.createElement('span');
+              pill.className = 'ds-pill';
+              pill.textContent = `${s.label}: ${s.value}`;
+              highlightsEl.appendChild(pill);
+              count++;
+            }
+          });
+
+          m.specs.forEach(s => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="label-col">${escapeHtml(s.label)}</td><td class="value-col" colspan="2">${escapeHtml(s.value)}</td>`;
+            tableBody.appendChild(tr);
+          });
+        }
+
+// Selected Catalog Options / Variations (multiple selections support)
+        const selectedOpts = getSelectedCatalogOptionData();
+        const optArray = Array.isArray(selectedOpts) ? selectedOpts : (selectedOpts ? [selectedOpts] : []);
+        optArray.forEach(optItem => {
+          const tr = document.createElement('tr');
+          const priceLabel = optItem.price > 0 ? '+ ₪ ' + optItem.price.toLocaleString('he-IL') : 'כלול';
+          tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(optItem.name || optItem.label)}</td><td class="value-col">${escapeHtml(optItem.desc || "")}</td><td class="price-col">${priceLabel}</td>`;
+          tableBody.appendChild(tr);
+        });
+
+        // Render manual extras for catalog machines (with itemized price column)
+        if (manualExtras.length) {
+          manualExtras.forEach(extra => {
+            const tr = document.createElement('tr');
+            const priceLabel = extra.price > 0 ? '+ ₪ ' + parseFloat(extra.price).toLocaleString('he-IL') : 'כלול';
+            tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(extra.label || 'שדרוג / תוספת')}</td><td class="value-col">${escapeHtml(extra.desc || '')}</td><td class="price-col">${priceLabel}</td>`;
+            tableBody.appendChild(tr);
+          });
+        }
+      } else {
+        // STEPCRAFT MODE - ITEMIZED CONFIGURATION WITH SEPARATE PRICE FOR EACH ADDITION
+        fullDescBox.style.display = 'none';
+        badgesSection.style.display = 'block';
+        const modelList = STEPCRAFT_DATA.models[cfgState.series];
+        const curModel = modelList.find(m => m.id === cfgState.modelId) || modelList[0];
+        const spindle = STEPCRAFT_DATA.spindles.find(s => s.id === cfgState.spindleId) || STEPCRAFT_DATA.spindles[0];
+        const table = STEPCRAFT_DATA.tables.find(t => t.id === cfgState.tableId) || STEPCRAFT_DATA.tables[0];
+        const assembly = STEPCRAFT_DATA.assembly.find(a => a.id === cfgState.assemblyId) || STEPCRAFT_DATA.assembly[0];
+        const selectedTools = STEPCRAFT_DATA.tools.filter(t => cfgState.tools.includes(t.id) && isStepcraftItemCompatible(t, cfgState.series, curModel.id));
+        const selectedAddons = STEPCRAFT_DATA.addons.filter(a => cfgState.addons.includes(a.id) && isStepcraftItemCompatible(a, cfgState.series, curModel.id));
+
+        titleEl.textContent = `${curModel.name} · מערכת CNC מודולרית תוצרת גרמניה`;
+        imgEl.src = curModel.img;
+
+        const modelDesc = (curModel.desc || '').trim();
+        if (modelDesc) {
+          shortDescEl.textContent = modelDesc;
+          shortDescEl.style.display = 'block';
+        } else {
+          shortDescEl.style.display = 'none';
+        }
+
+        // Highlights
+        const p1 = document.createElement('span'); p1.className = 'ds-pill'; p1.textContent = `שטח עבודה: ${curModel.area}`;
+        const p2 = document.createElement('span'); p2.className = 'ds-pill'; p2.textContent = `ספינדל: ${spindle.name}`;
+        const p3 = document.createElement('span'); p3.className = 'ds-pill'; p3.textContent = `סדרה: Stepcraft ${curModel.series}-Series`;
+        highlightsEl.appendChild(p1);
+        highlightsEl.appendChild(p2);
+        highlightsEl.appendChild(p3);
+
+        const items = [];
+        const formatWithDesc = (name, desc, suffix = '') => {
+          const cleanDesc = (desc || '').trim();
+          return name + suffix + (cleanDesc ? ' - ' + cleanDesc : '');
+        };
+
+        // 1. Base Machine
+        items.push({
+          label: 'שלדת בסיס ומבנה מכני',
+          val: `${curModel.name} (שטח נטו: ${curModel.area}, מהלך Z: ${curModel.zTravel})`,
+          price: '₪ ' + curModel.price.toLocaleString('he-IL')
+        });
+
+        // 2. Spindle
+        const spindleDesc = (spindle.desc || '').trim();
+        items.push({
+          label: 'מנוע כרסום / ספינדל',
+          val: spindleDesc
+            ? `${spindle.name} - ${spindleDesc}`
+            : spindle.name + (spindle.price === 0 ? ' (ללא כרסום)' : ' (מהירות מבוקרת עד 25,000 סל"ד)'),
+          price: spindle.price === 0 ? 'כלול' : '+ ₪ ' + spindle.price.toLocaleString('he-IL')
+        });
+
+        // 3. Multi-tool heads (each on its own line)
+        if (selectedTools.length) {
+          selectedTools.forEach((tool, tIdx) => {
+            const toolPrice = getStepcraftItemEffectivePrice(tool, curModel.id);
+            items.push({
+              label: tIdx === 0 ? 'ראש עבודה מתחלף' : 'ראש עבודה נוסף',
+              val: formatWithDesc(tool.name, tool.desc),
+              price: toolPrice === 0 ? 'כלול' : '+ ₪ ' + toolPrice.toLocaleString('he-IL')
+            });
+          });
+        }
+
+        // 4. Table
+        const isTslotIncluded = (curModel.id === 'm1400' && table.id === 'table_tslot');
+        const tableEffectivePrice = isTslotIncluded ? 0 : getStepcraftItemEffectivePrice(table, curModel.id);
+        items.push({
+          label: 'משטח עבודה וקיבוע',
+          val: formatWithDesc(table.name, table.desc, isTslotIncluded ? ' (כלול ב-Ultimate)' : ''),
+          price: tableEffectivePrice === 0 ? 'כלול' : '+ ₪ ' + tableEffectivePrice.toLocaleString('he-IL')
+        });
+
+        // 5. Addons (each on its own line)
+        if (selectedAddons.length) {
+          selectedAddons.forEach(addon => {
+            const addonPrice = getStepcraftItemEffectivePrice(addon, curModel.id);
+            items.push({
+              label: 'שדרוג מערכת',
+              val: formatWithDesc(addon.name, addon.desc),
+              price: addonPrice === 0 ? 'כלול' : '+ ₪ ' + addonPrice.toLocaleString('he-IL')
+            });
+          });
+        }
+
+        // 6. Assembly & calibration
+        items.push({
+          label: 'שירות ואספקה',
+          val: formatWithDesc(assembly.name, assembly.desc),
+          price: assembly.price === 0 ? 'כלול (קיט)' : '+ ₪ ' + assembly.price.toLocaleString('he-IL')
+        });
+
+        // 7. Manual Extras
+        if (manualExtras.length) {
+          manualExtras.forEach(extra => {
+            const priceLabel = extra.price > 0 ? '+ ₪ ' + parseFloat(extra.price).toLocaleString('he-IL') : 'כלול';
+            items.push({
+              label: '⭐ ' + (extra.label || 'שדרוג מיוחד'),
+              val: extra.desc || '',
+              price: priceLabel
+            });
+          });
+        }
+
+        // Render rows
+        items.forEach(it => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td class="label-col">${escapeHtml(it.label)}</td><td class="value-col">${escapeHtml(it.val)}</td><td class="price-col">${escapeHtml(it.price)}</td>`;
+          tableBody.appendChild(tr);
+        });
+
+        // Add Mechanical Specs Row
+        const trMech = document.createElement('tr');
+        trMech.innerHTML = `<td class="label-col">נתונים מכניים נוספים</td><td class="value-col" colspan="2">מהירות קידמה: ${curModel.speed} | דיוק: ${curModel.accuracy} | מידות: ${curModel.dims} | משקל כ-${curModel.weight} | מתח 220V</td>`;
+        tableBody.appendChild(trMech);
+
+        // Badges for Active capabilities
+        const badges = [];
+        if (curModel.id === 'm1400') badges.push('ברגי HIWIN + מנועי סרוו סגורים');
+        if (spindle.id !== 'spindle_none') badges.push('כרסום וחיתוך CNC מדויק');
+        if (spindle.badge) badges.push(spindle.badge);
+        selectedTools.forEach(t => badges.push(t.badge));
+        if (table.badge) badges.push(table.badge);
+        selectedAddons.forEach(a => badges.push(a.badge));
+        if (assembly.badge) badges.push(assembly.badge);
+
+        badges.forEach(b => {
+          const chip = document.createElement('span');
+          chip.className = 'ds-badge-chip';
+          chip.textContent = b;
+          badgesArea.appendChild(chip);
+        });
+      }
+
+      // Notes
+      const notes = document.getElementById('customNotes').value.trim();
+      const notesBox = document.getElementById('pNotesBox');
+      if (notes) {
+        document.getElementById('pNotesText').textContent = notes;
+        notesBox.style.display = 'block';
+      } else {
+        notesBox.style.display = 'none';
+      }
+
+      // Warranty Toggle
+      document.getElementById('pWarrantySection').style.display = 
+        document.getElementById('showWarrantyBox').checked ? 'block' : 'none';
+
+      // Footer Toggle
+      document.getElementById('pFooter').style.display = 
+        document.getElementById('showContactFooter').checked ? 'flex' : 'none';
+    }
+
+    function exportToPdf() {
+      window.print();
+    }
+
+    /* =====================================================================
+       MACHINE MANAGER (ADD / EDIT / DUPLICATE / DELETE / EXPORT data.js)
+       ===================================================================== */
+    const CATALOG_STORAGE_KEY = 'fritech_custom_catalog_v1';
+    const SPEC_TEMPLATES = {
+      cnc: [
+        'שטח כרסום', 'עומק כרסום', 'ניתן לכרסם', 'מהירות ספינדל',
+        'הספק ספינדל', 'דיוק', 'מספר צירים', 'תוכנה', 'מידות', 'משקל', 'מתח'
+      ],
+      co2: [
+        'גודל חיתוך', 'עוצמת לייזר', 'ניתן לחרוט', 'ניתן לחתוך',
+        'מהירות מקסימלית', 'דיוק צירים', 'מידות', 'משקל', 'מתח'
+      ],
+      fiber: [
+        'גודל סימון', 'עוצמת לייזר', 'ניתן לסמן ולחרוט', 'מהירות מקסימלית',
+        'דיוק', 'עובי קו מינימלי', 'אורך גל', 'תוכנה', 'מתח'
+      ]
+    };
+
+    let modalEditState = {
+      mode: 'add', // 'add' | 'edit'
+      originalCategory: 'cnc',
+      originalId: null,
+      specs: [],
+      options: []
+    };
+
+    function getCategoryArrayByKey(cat) {
+      if (cat === 'co2') return CO2_LASER_DATA;
+      if (cat === 'fiber') return FIBER_LASER_DATA;
+      return CNC_MACHINES_DATA;
+    }
+
+    function getStoredCatalogDelta() {
+      try {
+        const parsed = FritechDataStore.loadCatalogDelta();
+        if (!parsed) return { added: [], edited: {}, deleted: [] };
+        return {
+          added: Array.isArray(parsed.added) ? parsed.added : [],
+          edited: parsed.edited && typeof parsed.edited === 'object' ? parsed.edited : {},
+          deleted: Array.isArray(parsed.deleted) ? parsed.deleted : []
+        };
+      } catch (e) {
+        return { added: [], edited: {}, deleted: [] };
+      }
+    }
+
+    function saveStoredCatalogDelta(delta) {
+      FritechDataStore.saveCatalogDelta(delta);
+      updateUnsavedBadge(delta);
+    }
+
+    function updateUnsavedBadge(delta) {
+      const d = delta || getStoredCatalogDelta();
+      const hasChanges = d.added.length > 0 || Object.keys(d.edited).length > 0 || d.deleted.length > 0;
+      const badge = document.getElementById('unsavedDataBadge');
+      if (badge) badge.style.display = hasChanges ? 'inline-block' : 'none';
+      const resetBtn = document.getElementById('mmBtnResetLocal');
+      if (resetBtn) resetBtn.style.display = hasChanges ? 'inline-flex' : 'none';
+    }
+
+    function loadCustomCatalogChanges() {
+      const delta = getStoredCatalogDelta();
+      // 1. Apply deletions
+      delta.deleted.forEach(item => {
+        const arr = getCategoryArrayByKey(item.category);
+        const idx = arr.findIndex(m => m.id === item.id);
+        if (idx !== -1) arr.splice(idx, 1);
+      });
+      // 2. Apply edits
+      Object.keys(delta.edited).forEach(key => {
+        const entry = delta.edited[key];
+        const arr = getCategoryArrayByKey(entry.category);
+        const idx = arr.findIndex(m => m.id === entry.originalId);
+        if (idx !== -1) {
+          arr[idx] = entry.machine;
+        }
+      });
+      // 3. Apply additions
+      delta.added.forEach(entry => {
+        const arr = getCategoryArrayByKey(entry.category);
+        if (!arr.some(m => m.id === entry.machine.id)) {
+          arr.push(entry.machine);
+        }
+      });
+      updateUnsavedBadge(delta);
+    }
+
+    function updateCategoryTabCounts() {
+      const tabCnc = document.getElementById('tabCnc');
+      const tabCo2 = document.getElementById('tabCo2');
+      const tabFiber = document.getElementById('tabFiber');
+      if (tabCnc) tabCnc.textContent = `🪚 מכונות CNC (${CNC_MACHINES_DATA.length})`;
+      if (tabCo2) tabCo2.textContent = `🔥 לייזר CO₂ לחיתוך וחריטה (${CO2_LASER_DATA.length})`;
+      if (tabFiber) tabFiber.textContent = `⚡ לייזר פייבר / גלוו (${FIBER_LASER_DATA.length})`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+
+    function slugifyMachineId(text) {
+      const clean = (text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+      return clean || ('machine-' + Date.now().toString().slice(-6));
+    }
+
+    function openMachineModal(mode) {
+      const defaultCat = currentAppMode === 'stepcraft' ? 'cnc' : currentAppMode;
+      const modal = document.getElementById('machineModal');
+      const titleEl = document.getElementById('machineModalTitle');
+      const copyBtn = document.getElementById('mmBtnSaveCopy');
+
+      if (mode === 'edit') {
+        const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+        if (!m) {
+          openMachineModal('add');
+          return;
+        }
+        modalEditState = {
+          mode: 'edit',
+          originalCategory: defaultCat,
+          originalId: m.id,
+          specs: Array.isArray(m.specs) ? m.specs.map(s => ({ label: s.label || '', value: s.value || '' })) : [],
+          options: Array.isArray(m.options) ? m.options.map(o => ({
+            id: o.id || '',
+            label: o.label || '',
+            name: o.name || '',
+            desc: o.desc || '',
+            price: o.price || 0
+          })) : []
+        };
+        titleEl.textContent = `✏️ עריכת מכונה: ${m.id}`;
+        copyBtn.style.display = 'inline-flex';
+        document.getElementById('mmCategory').value = defaultCat;
+        document.getElementById('mmCategory').disabled = true;
+        document.getElementById('mmId').value = m.id || '';
+        document.getElementById('mmPrice').value = m.defaultPrice || '';
+        document.getElementById('mmTitle').value = m.title || '';
+        document.getElementById('mmUrl').value = m.url || '';
+        document.getElementById('mmImage').value = m.image || '';
+        document.getElementById('mmShortDesc').value = m.shortDescription || '';
+        document.getElementById('mmFullDesc').value = m.fullDescription || '';
+      } else {
+        modalEditState = {
+          mode: 'add',
+          originalCategory: defaultCat,
+          originalId: null,
+          specs: SPEC_TEMPLATES[defaultCat].map(label => ({ label, value: '' })),
+          options: []
+        };
+        titleEl.textContent = '➕ הוספת מכונה חדשה לקטלוג';
+        copyBtn.style.display = 'none';
+        document.getElementById('mmCategory').value = defaultCat;
+        document.getElementById('mmCategory').disabled = false;
+        document.getElementById('mmId').value = '';
+        document.getElementById('mmPrice').value = '';
+        document.getElementById('mmTitle').value = '';
+        document.getElementById('mmUrl').value = '';
+        document.getElementById('mmImage').value = '';
+        document.getElementById('mmShortDesc').value = '';
+        document.getElementById('mmFullDesc').value = '';
+      }
+
+      updateModalImagePreview();
+      renderModalSpecs();
+      renderModalOptions();
+      updateUnsavedBadge();
+      modal.classList.add('open');
+    }
+
+    function closeMachineModal() {
+      document.getElementById('machineModal').classList.remove('open');
+    }
+
+    function updateModalImagePreview() {
+      const val = document.getElementById('mmImage').value.trim();
+      const preview = document.getElementById('mmImagePreview');
+      preview.src = val || 'assets/fritech-logo-mark.png';
+    }
+
+    function handleMachineImageUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 800;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round(h * (maxDim / w));
+              w = maxDim;
+            } else {
+              w = Math.round(w * (maxDim / h));
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          document.getElementById('mmImage').value = dataUrl;
+          updateModalImagePreview();
+          showToast('📷 התמונה נטענה והותאמה בהצלחה');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function syncSpecsFromDom() {
+      const rows = document.querySelectorAll('#mmSpecsContainer .spec-editor-row');
+      modalEditState.specs = Array.from(rows).map(row => ({
+        label: row.querySelector('.spec-label-input').value,
+        value: row.querySelector('.spec-value-input').value
+      }));
+    }
+
+    function renderModalSpecs() {
+      const container = document.getElementById('mmSpecsContainer');
+      if (!modalEditState.specs.length) {
+        container.innerHTML = '<div style="font-size: 12px; color: #6b778c;">אין שורות מפרט עדיין. לחץ "+ הוסף שורת מפרט" או טען תבנית.</div>';
+        return;
+      }
+      container.innerHTML = modalEditState.specs.map((s, idx) => `
+        <div class="spec-editor-row">
+          <input type="text" class="form-control spec-label-input" style="font-size: 12px; padding: 5px 8px; font-weight: 600;" value="${escapeHtml(s.label)}" placeholder="שם מאפיין (למשל: שטח כרסום)">
+          <input type="text" class="form-control spec-value-input" style="font-size: 12px; padding: 5px 8px;" value="${escapeHtml(s.value)}" placeholder="ערך (למשל: 600x900 מ&quot;מ)">
+          <div style="display: flex; gap: 3px;">
+            <button type="button" class="btn-sm" style="padding: 4px 7px;" onclick="moveModalSpecRow(${idx}, -1)" title="הזז למעלה">▲</button>
+            <button type="button" class="btn-sm" style="padding: 4px 7px;" onclick="moveModalSpecRow(${idx}, 1)" title="הזז למטה">▼</button>
+            <button type="button" class="btn-sm btn-sm-danger" style="padding: 4px 7px;" onclick="removeModalSpecRow(${idx})" title="מחק שורה">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addModalSpecRow() {
+      syncSpecsFromDom();
+      modalEditState.specs.push({ label: '', value: '' });
+      renderModalSpecs();
+    }
+
+    function moveModalSpecRow(idx, dir) {
+      syncSpecsFromDom();
+      const target = idx + dir;
+      if (target < 0 || target >= modalEditState.specs.length) return;
+      const tmp = modalEditState.specs[idx];
+      modalEditState.specs[idx] = modalEditState.specs[target];
+      modalEditState.specs[target] = tmp;
+      renderModalSpecs();
+    }
+
+    function removeModalSpecRow(idx) {
+      syncSpecsFromDom();
+      modalEditState.specs.splice(idx, 1);
+      renderModalSpecs();
+    }
+
+    function loadSpecTemplate() {
+      syncSpecsFromDom();
+      const cat = document.getElementById('mmCategory').value;
+      const template = SPEC_TEMPLATES[cat] || SPEC_TEMPLATES.cnc;
+      const existingLabels = new Set(modalEditState.specs.map(s => s.label.trim()).filter(Boolean));
+      template.forEach(label => {
+        if (!existingLabels.has(label)) {
+          modalEditState.specs.push({ label, value: '' });
+        }
+      });
+      renderModalSpecs();
+    }
+
+    function syncOptionsFromDom() {
+      const cards = document.querySelectorAll('#mmOptionsContainer .option-editor-card');
+      modalEditState.options = Array.from(cards).map((card, i) => {
+        const label = card.querySelector('.opt-label-input').value.trim();
+        const name = card.querySelector('.opt-name-input').value.trim();
+        const price = parseFloat(card.querySelector('.opt-price-input').value) || 0;
+        const desc = card.querySelector('.opt-desc-input').value.trim();
+        const existingId = card.getAttribute('data-opt-id') || '';
+        return {
+          id: existingId || ('opt_' + (i + 1) + '_' + Date.now().toString().slice(-4)),
+          label,
+          name: name || label,
+          desc,
+          price
+        };
+      });
+    }
+
+    function renderModalOptions() {
+      const container = document.getElementById('mmOptionsContainer');
+      if (!modalEditState.options.length) {
+        container.innerHTML = '<div style="font-size: 12px; color: #6b778c;">אין תוספות או שדרוגים מוגדרים לדגם זה.</div>';
+        return;
+      }
+      container.innerHTML = modalEditState.options.map((o, idx) => `
+        <div class="option-editor-card" data-opt-id="${escapeHtml(o.id)}">
+          <div class="option-editor-grid">
+            <input type="text" class="form-control opt-label-input" style="font-size: 12px; padding: 5px 8px;" value="${escapeHtml(o.label)}" placeholder="שם קצר (למשל: ציר רביעי)">
+            <input type="text" class="form-control opt-name-input" style="font-size: 12px; padding: 5px 8px;" value="${escapeHtml(o.name)}" placeholder="שם מלא במפרט (אופציונלי)">
+            <input type="number" class="form-control opt-price-input" style="font-size: 12px; padding: 5px 8px; direction: ltr; text-align: left;" value="${o.price || ''}" placeholder="תוספת ₪">
+            <button type="button" class="btn-sm btn-sm-danger" style="padding: 4px 8px;" onclick="removeModalOptionRow(${idx})" title="מחק שדרוג">✕</button>
+          </div>
+          <input type="text" class="form-control opt-desc-input" style="font-size: 11.5px; padding: 4px 8px;" value="${escapeHtml(o.desc)}" placeholder="תיאור התוספת בטבלת המפרט (אופציונלי)">
+        </div>
+      `).join('');
+    }
+
+    function addModalOptionRow() {
+      syncOptionsFromDom();
+      modalEditState.options.push({
+        id: 'opt_' + Date.now().toString().slice(-5),
+        label: '',
+        name: '',
+        desc: '',
+        price: 0
+      });
+      renderModalOptions();
+    }
+
+    function removeModalOptionRow(idx) {
+      syncOptionsFromDom();
+      modalEditState.options.splice(idx, 1);
+      renderModalOptions();
+    }
+
+    function buildMachineFromModal(forceNewId) {
+      syncSpecsFromDom();
+      syncOptionsFromDom();
+
+      const cat = document.getElementById('mmCategory').value;
+      const title = document.getElementById('mmTitle').value.trim();
+      if (!title) {
+        alert('נא להזין שם / כותרת למכונה.');
+        document.getElementById('mmTitle').focus();
+        return null;
+      }
+
+      let id = document.getElementById('mmId').value.trim();
+      if (!id) {
+        id = slugifyMachineId(title);
+      }
+      if (forceNewId && modalEditState.originalId && id === modalEditState.originalId) {
+        id = id + '-copy-' + Date.now().toString().slice(-4);
+      }
+
+      const defaultPrice = parseFloat(document.getElementById('mmPrice').value) || 0;
+      const url = document.getElementById('mmUrl').value.trim();
+      const image = document.getElementById('mmImage').value.trim();
+      const shortDescription = document.getElementById('mmShortDesc').value.trim();
+      const fullDescription = document.getElementById('mmFullDesc').value.trim();
+
+      const specs = modalEditState.specs
+        .map(s => ({ label: s.label.trim(), value: s.value.trim() }))
+        .filter(s => s.label && s.value);
+
+      const options = modalEditState.options
+        .filter(o => o.label || o.name)
+        .map(o => ({
+          id: o.id,
+          label: o.label || o.name,
+          name: o.name || o.label,
+          desc: o.desc || '',
+          price: o.price || 0
+        }));
+
+      const machine = {
+        id,
+        defaultPrice,
+        title,
+        ...(cat !== 'cnc' ? { category: cat } : {}),
+        url,
+        image,
+        shortDescription,
+        fullDescription,
+        ...(options.length > 0 ? { options } : {}),
+        specs
+      };
+
+      return { cat, machine };
+    }
+
+    function saveMachineFromModal(asDuplicate) {
+      const built = buildMachineFromModal(asDuplicate);
+      if (!built) return;
+      const { cat, machine } = built;
+      const arr = getCategoryArrayByKey(cat);
+      const delta = getStoredCatalogDelta();
+
+      const isCreatingNew = modalEditState.mode === 'add' || asDuplicate;
+      if (isCreatingNew) {
+        if (arr.some(m => m.id === machine.id)) {
+          machine.id = machine.id + '-' + Date.now().toString().slice(-4);
+        }
+        arr.push(machine);
+        delta.added.push({ category: cat, machine });
+        saveStoredCatalogDelta(delta);
+        closeMachineModal();
+        updateCategoryTabCounts();
+        switchAppMode(cat);
+        const newIdx = currentFilteredList.findIndex(m => m.id === machine.id);
+        if (newIdx !== -1) {
+          document.getElementById('machineSelect').value = newIdx;
+          onMachineChange();
+        }
+        showToast(`✅ המכונה "${machine.id}" נוספה לקטלוג!`);
+      } else {
+        const idx = arr.findIndex(m => m.id === modalEditState.originalId);
+        if (idx !== -1) {
+          arr[idx] = machine;
+        }
+        const addedEntry = delta.added.find(a => a.category === cat && a.machine.id === modalEditState.originalId);
+        if (addedEntry) {
+          addedEntry.machine = machine;
+        } else {
+          delta.edited[`${cat}:${modalEditState.originalId}`] = {
+            category: cat,
+            originalId: modalEditState.originalId,
+            machine
+          };
+        }
+        saveStoredCatalogDelta(delta);
+        closeMachineModal();
+        updateCategoryTabCounts();
+        switchAppMode(cat);
+        const editedIdx = currentFilteredList.findIndex(m => m.id === machine.id);
+        if (editedIdx !== -1) {
+          document.getElementById('machineSelect').value = editedIdx;
+          onMachineChange();
+        }
+        showToast(`✅ המכונה "${machine.id}" עודכנה בהצלחה!`);
+      }
+    }
+
+    function deleteCurrentMachine() {
+      if (currentAppMode === 'stepcraft') return;
+      const m = currentFilteredList[selectedCatalogIndex];
+      if (!m) return;
+      if (!confirm(`האם למחוק את המכונה "${m.title}" מהקטלוג?`)) return;
+
+      const cat = currentAppMode;
+      const arr = getCategoryArrayByKey(cat);
+      const idx = arr.findIndex(item => item.id === m.id);
+      if (idx !== -1) arr.splice(idx, 1);
+
+      const delta = getStoredCatalogDelta();
+      const addedIdx = delta.added.findIndex(a => a.category === cat && a.machine.id === m.id);
+      if (addedIdx !== -1) {
+        delta.added.splice(addedIdx, 1);
+      } else {
+        delete delta.edited[`${cat}:${m.id}`];
+        if (!delta.deleted.some(d => d.category === cat && d.id === m.id)) {
+          delta.deleted.push({ category: cat, id: m.id });
+        }
+      }
+      saveStoredCatalogDelta(delta);
+      updateCategoryTabCounts();
+      filterMachines();
+      showToast(`🗑️ המכונה "${m.id}" הוסרה מהקטלוג`);
+    }
+
+    function copyMachineJson() {
+      const built = buildMachineFromModal(false);
+      if (!built) return;
+      const jsonText = JSON.stringify(built.machine, null, 4);
+      navigator.clipboard.writeText(jsonText).then(() => {
+        showToast('📋 קוד ה-JSON הועתק ללוח!');
+      }).catch(() => {
+        prompt('העתק את קוד ה-JSON:', jsonText);
+      });
+    }
+
+    async function exportDataJs() {
+      const content =
+        '// FRITECH CNC MACHINES (Without Stepcraft)\n' +
+        'const CNC_MACHINES_DATA = ' + JSON.stringify(CNC_MACHINES_DATA, null, 4) + ';\n\n' +
+        '// FRITECH CO2 LASER MACHINES\n' +
+        'const CO2_LASER_DATA = ' + JSON.stringify(CO2_LASER_DATA, null, 4) + ';\n\n' +
+        '// FRITECH FIBER & GALVO LASER MACHINES\n' +
+        'const FIBER_LASER_DATA = ' + JSON.stringify(FIBER_LASER_DATA, null, 4) + ';\n\n' +
+        'const MACHINES_DATA = CNC_MACHINES_DATA;\n';
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'data.js',
+            types: [{
+              description: 'JavaScript File',
+              accept: { 'text/javascript': ['.js'] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          FritechDataStore.clearCatalogDelta();
+          updateUnsavedBadge();
+          showToast('💾 הקובץ data.js נשמר בהצלחה!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾 הקובץ data.js ירד! החלף את data.js בתיקיית הכלי כדי לשמור קבוע.');
+    }
+
+    function resetCustomCatalogChanges() {
+      if (!confirm('האם לאפס את כל המכונות שנוספו או נערכו בדפדפן ולחזור לקובץ data.js המקורי?')) return;
+      FritechDataStore.clearCatalogDelta();
+      location.reload();
+    }
+
+    /* =====================================================================
+       STEPCRAFT CONFIGURATOR EDITOR
+       ===================================================================== */
+    const STEPCRAFT_STORAGE_KEY = 'fritech_custom_stepcraft_v1';
+    let scEditorState = {
+      group: 'models.M',
+      selectedId: null
+    };
+
+    function getStepcraftGroupArray(groupKey) {
+      if (groupKey === 'models.M') return STEPCRAFT_DATA.models.M;
+      if (groupKey === 'models.D') return STEPCRAFT_DATA.models.D;
+      return STEPCRAFT_DATA[groupKey] || [];
+    }
+
+    function updateStepcraftResetButtons() {
+      const hasCustom = FritechDataStore.hasStepcraftData();
+      const inlineBtn = document.getElementById('scBtnResetInline');
+      const modalBtn = document.getElementById('scBtnResetModal');
+      if (inlineBtn) inlineBtn.style.display = hasCustom ? 'inline-flex' : 'none';
+      if (modalBtn) modalBtn.style.display = hasCustom ? 'inline-flex' : 'none';
+    }
+
+    function loadCustomStepcraftChanges() {
+      try {
+        const parsed = FritechDataStore.loadStepcraftData();
+        if (parsed) {
+          if (parsed && parsed.models && Array.isArray(parsed.models.M) && Array.isArray(parsed.models.D)) {
+            STEPCRAFT_DATA.models.M = parsed.models.M;
+            STEPCRAFT_DATA.models.D = parsed.models.D;
+          }
+          ['spindles', 'tools', 'tables', 'addons', 'assembly'].forEach(k => {
+            if (Array.isArray(parsed[k])) STEPCRAFT_DATA[k] = parsed[k];
+          });
+        }
+      } catch (e) {
+        // Ignore corrupt storage
+      }
+      updateStepcraftResetButtons();
+    }
+
+    function saveCustomStepcraftChanges() {
+      FritechDataStore.saveStepcraftData(STEPCRAFT_DATA);
+      updateStepcraftResetButtons();
+    }
+
+    function openStepcraftEditor(groupKey) {
+      scEditorState.group = groupKey || ('models.' + cfgState.series);
+      scEditorState.selectedId = null;
+      selectStepcraftEditorGroup(scEditorState.group);
+      document.getElementById('stepcraftEditorModal').classList.add('open');
+    }
+
+    function closeStepcraftEditor() {
+      document.getElementById('stepcraftEditorModal').classList.remove('open');
+    }
+
+    function selectStepcraftEditorGroup(groupKey) {
+      scEditorState.group = groupKey;
+      document.querySelectorAll('#scGroupTabs button').forEach(btn => {
+        const active = btn.getAttribute('data-sc-group') === groupKey;
+        btn.classList.toggle('btn-sm-primary', active);
+      });
+      const list = getStepcraftGroupArray(groupKey);
+      scEditorState.selectedId = list.length > 0 ? list[0].id : null;
+      renderStepcraftItemList();
+      if (scEditorState.selectedId) {
+        loadStepcraftItemIntoForm(scEditorState.selectedId);
+      } else {
+        newStepcraftItem();
+      }
+    }
+
+    function renderStepcraftItemList() {
+      const list = getStepcraftGroupArray(scEditorState.group);
+      const container = document.getElementById('scItemList');
+      if (!list.length) {
+        container.innerHTML = '<div style="font-size:12px;color:#6b778c;">אין פריטים בקבוצה זו.</div>';
+        return;
+      }
+      container.innerHTML = list.map(item => {
+        const isSelected = item.id === scEditorState.selectedId;
+        const priceTxt = item.price > 0 ? `₪${item.price.toLocaleString('he-IL')}` : 'כלול';
+        return `
+          <button type="button" class="btn-sm ${isSelected ? 'btn-sm-primary' : ''}" style="justify-content: space-between; width: 100%; text-align: right;" onclick="loadStepcraftItemIntoForm('${escapeHtml(item.id)}')">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.name)}</span>
+            <span style="font-size:11px;opacity:0.85;flex-shrink:0;">${priceTxt}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleStepcraftGroupFields() {
+      const isModel = scEditorState.group.startsWith('models.');
+      const supportsCompatibility = ['addons', 'tools', 'tables'].includes(scEditorState.group);
+      document.getElementById('scModelFieldsWrap').style.display = isModel ? 'block' : 'none';
+      document.getElementById('scBadgeFieldWrap').style.display = isModel ? 'none' : 'block';
+      document.getElementById('scAddonExtraWrap').style.display = supportsCompatibility ? 'block' : 'none';
+    }
+
+    function togglePriceByModelPanel() {
+      const enabled = document.getElementById('scUsePriceByModel').checked;
+      document.getElementById('scPriceByModelWrap').style.display = enabled ? 'block' : 'none';
+    }
+
+    function renderPriceByModelGrid(priceByModel) {
+      const grid = document.getElementById('scPriceByModelGrid');
+      const allModels = [...STEPCRAFT_DATA.models.M, ...STEPCRAFT_DATA.models.D];
+      const basePrice = parseFloat(document.getElementById('scItemPrice').value) || 0;
+      const map = (priceByModel && typeof priceByModel === 'object') ? priceByModel : {};
+
+      grid.innerHTML = allModels.map(m => {
+        const isChecked = map[m.id] !== undefined;
+        const val = isChecked ? map[m.id] : basePrice;
+        return `
+          <div style="display: flex; align-items: center; gap: 6px; background: #fafbfc; border: 1px solid #dfe1e6; border-radius: 6px; padding: 5px 8px;">
+            <input type="checkbox" class="sc-pbm-check" data-model-id="${escapeHtml(m.id)}" ${isChecked ? 'checked' : ''} onchange="const inp=this.parentElement.querySelector('.sc-pbm-price'); inp.disabled=!this.checked; if(this.checked && inp.value==='') inp.value=document.getElementById('scItemPrice').value||'0';">
+            <span style="font-size: 12px; font-weight: 600; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${escapeHtml(m.name)}">${escapeHtml(m.name)}</span>
+            <input type="number" class="form-control sc-pbm-price" data-model-id="${escapeHtml(m.id)}" style="width: 82px; font-size: 12px; padding: 3px 6px; direction: ltr; text-align: left;" value="${isChecked ? val : ''}" placeholder="₪" ${isChecked ? '' : 'disabled'}>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function collectPriceByModelFromDom() {
+      if (!document.getElementById('scUsePriceByModel').checked) return null;
+      const result = {};
+      const checks = document.querySelectorAll('#scPriceByModelGrid .sc-pbm-check');
+      checks.forEach(chk => {
+        if (chk.checked) {
+          const modelId = chk.getAttribute('data-model-id');
+          const priceInput = chk.parentElement.querySelector('.sc-pbm-price');
+          result[modelId] = parseFloat(priceInput.value) || 0;
+        }
+      });
+      return result;
+    }
+
+    function loadStepcraftItemIntoForm(itemId) {
+      scEditorState.selectedId = itemId;
+      renderStepcraftItemList();
+      toggleStepcraftGroupFields();
+
+      const list = getStepcraftGroupArray(scEditorState.group);
+      const item = list.find(i => i.id === itemId);
+      if (!item) return;
+
+      document.getElementById('scFormHeading').textContent = `עריכת פריט: ${item.name}`;
+      document.getElementById('scBtnDeleteItem').style.display = list.length > 1 ? 'inline-flex' : 'none';
+      document.getElementById('scBtnSaveCopy').style.display = 'inline-flex';
+
+      document.getElementById('scItemId').value = item.id || '';
+      document.getElementById('scItemName').value = item.name || '';
+      document.getElementById('scItemPrice').value = item.price !== undefined ? item.price : '';
+      document.getElementById('scItemTag').value = item.tag || '';
+      document.getElementById('scItemBadge').value = item.badge || '';
+      document.getElementById('scItemDesc').value = item.desc || '';
+      document.getElementById('scItemMSeriesOnly').checked = !!item.mSeriesOnly;
+
+      const hasPriceByModel = !!(item.priceByModel && Object.keys(item.priceByModel).length > 0);
+      document.getElementById('scUsePriceByModel').checked = hasPriceByModel;
+      renderPriceByModelGrid(item.priceByModel);
+      togglePriceByModelPanel();
+
+      if (scEditorState.group.startsWith('models.')) {
+        document.getElementById('scItemImg').value = item.img || '';
+        document.getElementById('scItemImgPreview').src = item.img || 'assets/fritech-logo-mark.png';
+        document.getElementById('scItemArea').value = item.area || '';
+        document.getElementById('scItemFullArea').value = item.fullArea || '';
+        document.getElementById('scItemZTravel').value = item.zTravel || '';
+        document.getElementById('scItemSpeed').value = item.speed || '';
+        document.getElementById('scItemAccuracy').value = item.accuracy || '';
+        document.getElementById('scItemDims').value = item.dims || '';
+        document.getElementById('scItemWeight').value = item.weight || '';
+      }
+    }
+
+    function newStepcraftItem() {
+      scEditorState.selectedId = null;
+      renderStepcraftItemList();
+      toggleStepcraftGroupFields();
+
+      document.getElementById('scFormHeading').textContent = '➕ הוספת פריט Stepcraft חדש';
+      document.getElementById('scBtnDeleteItem').style.display = 'none';
+      document.getElementById('scBtnSaveCopy').style.display = 'none';
+
+      document.getElementById('scItemId').value = '';
+      document.getElementById('scItemName').value = '';
+      document.getElementById('scItemPrice').value = '';
+      document.getElementById('scItemTag').value = '';
+      document.getElementById('scItemBadge').value = '';
+      document.getElementById('scItemDesc').value = '';
+      document.getElementById('scItemMSeriesOnly').checked = false;
+      document.getElementById('scUsePriceByModel').checked = false;
+      renderPriceByModelGrid(null);
+      togglePriceByModelPanel();
+      document.getElementById('scItemImg').value = '';
+      document.getElementById('scItemImgPreview').src = 'assets/fritech-logo-mark.png';
+      document.getElementById('scItemArea').value = '';
+      document.getElementById('scItemFullArea').value = '';
+      document.getElementById('scItemZTravel').value = '';
+      document.getElementById('scItemSpeed').value = '';
+      document.getElementById('scItemAccuracy').value = '';
+      document.getElementById('scItemDims').value = '';
+      document.getElementById('scItemWeight').value = '';
+    }
+
+    function handleStepcraftImageUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 800;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+            else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          document.getElementById('scItemImg').value = dataUrl;
+          document.getElementById('scItemImgPreview').src = dataUrl;
+          showToast('📷 התמונה נטענה בהצלחה');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function saveStepcraftItem(asDuplicate) {
+      const name = document.getElementById('scItemName').value.trim();
+      if (!name) {
+        alert('נא להזין שם לפריט.');
+        document.getElementById('scItemName').focus();
+        return;
+      }
+
+      const list = getStepcraftGroupArray(scEditorState.group);
+      const isModel = scEditorState.group.startsWith('models.');
+      const series = scEditorState.group === 'models.D' ? 'D' : 'M';
+
+      let id = document.getElementById('scItemId').value.trim();
+      if (!id) id = slugifyMachineId(name);
+      if (asDuplicate && scEditorState.selectedId && id === scEditorState.selectedId) {
+        id = id + '_copy_' + Date.now().toString().slice(-4);
+      }
+
+      const price = parseFloat(document.getElementById('scItemPrice').value) || 0;
+      const tag = document.getElementById('scItemTag').value.trim();
+      const desc = document.getElementById('scItemDesc').value.trim();
+
+      let itemObj;
+      if (isModel) {
+        itemObj = {
+          id,
+          name,
+          series,
+          area: document.getElementById('scItemArea').value.trim(),
+          tag,
+          desc,
+          price,
+          img: document.getElementById('scItemImg').value.trim(),
+          fullArea: document.getElementById('scItemFullArea').value.trim(),
+          zTravel: document.getElementById('scItemZTravel').value.trim(),
+          speed: document.getElementById('scItemSpeed').value.trim(),
+          accuracy: document.getElementById('scItemAccuracy').value.trim(),
+          dims: document.getElementById('scItemDims').value.trim(),
+          weight: document.getElementById('scItemWeight').value.trim()
+        };
+      } else {
+        const badge = document.getElementById('scItemBadge').value.trim();
+        itemObj = {
+          id,
+          name,
+          tag,
+          desc,
+          price,
+          badge: badge || null
+        };
+        if (['addons', 'tools', 'tables'].includes(scEditorState.group)) {
+          if (document.getElementById('scItemMSeriesOnly').checked) {
+            itemObj.mSeriesOnly = true;
+          }
+          const priceByModel = collectPriceByModelFromDom();
+          if (priceByModel !== null) {
+            if (Object.keys(priceByModel).length === 0) {
+              alert('בחרת התאמה לדגמים ספציפיים — נא לסמן לפחות דגם מכונה אחד.');
+              return;
+            }
+            itemObj.priceByModel = priceByModel;
+          }
+        }
+      }
+
+      const isNew = !scEditorState.selectedId || asDuplicate;
+      if (isNew) {
+        if (list.some(i => i.id === itemObj.id)) {
+          itemObj.id = itemObj.id + '_' + Date.now().toString().slice(-4);
+        }
+        list.push(itemObj);
+      } else {
+        const idx = list.findIndex(i => i.id === scEditorState.selectedId);
+        if (idx !== -1) {
+          list[idx] = itemObj;
+        }
+      }
+
+      saveCustomStepcraftChanges();
+      renderStepcraftGrids();
+      if (currentAppMode === 'stepcraft') {
+        setStepcraftPrice();
+        updatePreview();
+      }
+      loadStepcraftItemIntoForm(itemObj.id);
+      showToast(`✅ פריט Stepcraft "${itemObj.name}" נשמר!`);
+    }
+
+    function deleteStepcraftItem() {
+      if (!scEditorState.selectedId) return;
+      const list = getStepcraftGroupArray(scEditorState.group);
+      if (list.length <= 1) {
+        alert('לא ניתן למחוק את הפריט האחרון בקבוצה.');
+        return;
+      }
+      const item = list.find(i => i.id === scEditorState.selectedId);
+      if (!item || !confirm(`למחוק את "${item.name}"?`)) return;
+
+      const idx = list.findIndex(i => i.id === scEditorState.selectedId);
+      if (idx !== -1) list.splice(idx, 1);
+
+      // Reset cfgState selection if the deleted item was active
+      if (scEditorState.group.startsWith('models.') && cfgState.modelId === item.id) {
+        cfgState.modelId = list[0].id;
+      } else if (scEditorState.group === 'spindles' && cfgState.spindleId === item.id) {
+        cfgState.spindleId = list[0].id;
+      } else if (scEditorState.group === 'tables' && cfgState.tableId === item.id) {
+        cfgState.tableId = list[0].id;
+      } else if (scEditorState.group === 'assembly' && cfgState.assemblyId === item.id) {
+        cfgState.assemblyId = list[0].id;
+      } else if (scEditorState.group === 'tools') {
+        cfgState.tools = cfgState.tools.filter(id => id !== item.id);
+      } else if (scEditorState.group === 'addons') {
+        cfgState.addons = cfgState.addons.filter(id => id !== item.id);
+      }
+
+      saveCustomStepcraftChanges();
+      renderStepcraftGrids();
+      if (currentAppMode === 'stepcraft') {
+        setStepcraftPrice();
+        updatePreview();
+      }
+      scEditorState.selectedId = list[0].id;
+      loadStepcraftItemIntoForm(scEditorState.selectedId);
+      showToast(`🗑️ "${item.name}" נמחק`);
+    }
+
+    function copyStepcraftJson() {
+      const jsonText = JSON.stringify(STEPCRAFT_DATA, null, 2);
+      navigator.clipboard.writeText(jsonText).then(() => {
+        showToast('📋 ה-JSON של STEPCRAFT_DATA הועתק ללוח!');
+      }).catch(() => {
+        prompt('העתק את ה-JSON:', jsonText);
+      });
+    }
+
+    function resetStepcraftCustomChanges() {
+      if (!confirm('האם לאפס את כל השינויים והתוספות ב-Stepcraft ולחזור לברירת המחדל?')) return;
+      FritechDataStore.clearStepcraftData();
+      location.reload();
+    }
+
+    /* =====================================================================
+       PWA, RESPONSIVE PREVIEW SCALING, DIRECT PDF & SYNC STATUS (v2)
+       ===================================================================== */
+    let deferredInstallPrompt = null;
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'inline-flex';
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      const btn = document.getElementById('btnInstallPwa');
+      if (btn) btn.style.display = 'none';
+      showToast('📲 האפליקציה הותקנה בהצלחה!');
+    });
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        deferredInstallPrompt = null;
+        const btn = document.getElementById('btnInstallPwa');
+        if (btn) btn.style.display = 'none';
+      }
+    }
+
+    function switchMobileView(view) {
+      const isPreview = view === 'preview';
+      document.body.classList.toggle('mobile-mode-edit', !isPreview);
+      document.body.classList.toggle('mobile-mode-preview', isPreview);
+      const btnEdit = document.getElementById('btnMobileEdit');
+      const btnPrev = document.getElementById('btnMobilePreview');
+      if (btnEdit) btnEdit.classList.toggle('active', !isPreview);
+      if (btnPrev) btnPrev.classList.toggle('active', isPreview);
+      if (isPreview) updatePreviewScale();
+    }
+
+    function updatePreviewScale() {
+      const wrapper = document.querySelector('.preview-wrapper');
+      const page = document.getElementById('datasheetPage');
+      if (!wrapper || !page) return;
+      if (window.innerWidth > 1024) {
+        page.style.removeProperty('--preview-scale');
+        return;
+      }
+      const rawWidth = wrapper.clientWidth || (window.innerWidth - 12);
+      const availWidth = Math.max(260, rawWidth - 16);
+      const a4WidthPx = 794; // 210mm at 96dpi
+      const scale = Math.min(1, availWidth / a4WidthPx);
+      page.style.setProperty('--preview-scale', scale.toFixed(4));
+    }
+
+    async function downloadDirectPdf() {
+      if (typeof html2pdf === 'undefined') {
+        showToast('⚠️ ספריית ה-PDF לא נטענה. השתמש בכפתור הדפס / שמור PDF.');
+        return;
+      }
+      const btn = document.getElementById('btnDownloadDirectPdf');
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '⏳ מייצר PDF...';
+      }
+
+      let offscreenHost = null;
+      try {
+        const source = document.getElementById('datasheetPage');
+        const clone = source.cloneNode(true);
+        clone.style.transform = 'none';
+        clone.style.margin = '0';
+        clone.style.boxShadow = 'none';
+        clone.style.width = '210mm';
+        clone.style.minWidth = '210mm';
+        clone.style.height = '296mm';
+        clone.style.maxHeight = '296mm';
+        clone.style.flexShrink = '0';
+
+        offscreenHost = document.createElement('div');
+        offscreenHost.style.cssText = 'position:fixed;left:-99999px;top:0;width:210mm;height:296mm;background:#ffffff;overflow:hidden;pointer-events:none;z-index:-1;';
+        offscreenHost.appendChild(clone);
+        document.body.appendChild(offscreenHost);
+
+        // Handle cross-origin images safely for canvas capture
+        let hadCorsFallback = false;
+        const imgs = Array.from(clone.querySelectorAll('img'));
+        await Promise.all(imgs.map(async (img) => {
+          const src = img.getAttribute('src') || '';
+          if (!src || src.startsWith('data:') || !/^https?:\/\//i.test(src)) return;
+          try {
+            const resp = await fetch(src, { mode: 'cors' });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const blob = await resp.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            img.src = dataUrl;
+          } catch (_) {
+            hadCorsFallback = true;
+            img.src = 'assets/fritech-logo-mark.png';
+          }
+        }));
+
+        const titleEl = document.getElementById('pMachineTitle');
+        const customerEl = document.getElementById('customerName');
+        const rawName = ((titleEl ? titleEl.textContent : 'fritech') + (customerEl && customerEl.value ? '_' + customerEl.value : ''))
+          .replace(/[^\u0590-\u05FFa-zA-Z0-9_-]+/g, '_')
+          .slice(0, 60);
+
+        const opt = {
+          margin: 0,
+          filename: (rawName || 'fritech_datasheet') + '.pdf',
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        await html2pdf().set(opt).from(clone).save();
+        if (hadCorsFallback) {
+          showToast('📄 ה-PDF ירד (תמונות חיצוניות הוחלפו בלוגו עקב CORS — להדפסה מלאה לחץ הדפס / שמור PDF)');
+        } else {
+          showToast('📄 קובץ ה-PDF ירד בהצלחה!');
+        }
+      } catch (err) {
+        console.error('Direct PDF export failed:', err);
+        showToast('⚠️ שגיאה ביצירת PDF ישיר — נסה כפתור הדפס / שמור PDF');
+      } finally {
+        if (offscreenHost && offscreenHost.parentNode) {
+          offscreenHost.parentNode.removeChild(offscreenHost);
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = originalText;
+        }
+      }
+    }
+
+    function initPwaAndResponsive() {
+      // Mobile default mode
+      if (window.innerWidth <= 1024) {
+        switchMobileView('edit');
+      }
+      window.addEventListener('resize', updatePreviewScale);
+      window.addEventListener('orientationchange', () => setTimeout(updatePreviewScale, 150));
+
+      // Sync status badge subscription
+      if (window.FritechDataStore) {
+        FritechDataStore.subscribe((status) => {
+          const pill = document.getElementById('syncStatusPill');
+          if (!pill) return;
+          if (status.mode === 'local') {
+            pill.textContent = navigator.onLine ? '💾 שמור מקומית' : '📴 אופליין (מקומי)';
+          } else if (status.state === 'syncing') {
+            pill.textContent = '🔄 מסנכרן...';
+          } else if (status.state === 'offline') {
+            pill.textContent = '📴 אופליין (' + status.pendingCount + ' ממתינים)';
+          } else if (status.state === 'error') {
+            pill.textContent = '⚠️ שגיאת סנכרון';
+          } else {
+            pill.textContent = '☁️ מסונכרן';
+          }
+        });
+      }
+
+      // Register Service Worker (requires http://localhost or https://)
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW registration skipped:', err);
+        });
+      }
+    }
+
+    // Run init
+    init();
+    initPwaAndResponsive();
+  </script>
+</body>
+</html>
