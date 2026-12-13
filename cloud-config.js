@@ -23,8 +23,8 @@
   'use strict';
 
   global.FRITECH_CLOUD_CONFIG = {
-    supabaseUrl: '',
-    supabaseAnonKey: '',
+    supabaseUrl: 'https://cknjigznahcugkvfdwcs.supabase.co',
+    supabaseAnonKey: 'sb_publishable_mOP8Ygoj5ZjKyohPUucK_g_WM9qfD2d',
     table: 'fritech_store',
     pollIntervalMs: 20000
   };
