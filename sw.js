@@ -1,11 +1,14 @@
-const APP_CACHE = 'fritech-pdf-app-v2-2';
+const APP_CACHE = 'fritech-pdf-app-v2-7';
 const IMG_CACHE = 'fritech-pdf-images-v1';
 
 const PRECACHE_URLS = [
   './',
   './index.html',
   './data.js',
+  './stepcraft-data.js',
   './sync-adapter.js',
+  './cloud-config.js',
+  './supabase-adapter.js',
   './manifest.webmanifest',
   './assets/fritech-logo-mark.png',
   './assets/icon-192.png',

@@ -93,6 +93,27 @@
   let remoteUnsubscribe = null;
   let currentState = navigator.onLine ? 'idle' : 'offline';
 
+  function applyRemotePayload(entityKey, remotePayload) {
+    if (remotePayload === undefined) return false;
+    const prevRaw = localStorage.getItem(entityKey);
+    if (remotePayload === null) {
+      if (prevRaw === null) return false;
+      localStorage.removeItem(entityKey);
+      return true;
+    }
+    const nextRaw = JSON.stringify(remotePayload);
+    if (prevRaw === nextRaw) return false;
+    localStorage.setItem(entityKey, nextRaw);
+    return true;
+  }
+
+  function emitDataUpdated(keys) {
+    if (!keys || keys.length === 0) return;
+    try {
+      global.dispatchEvent(new CustomEvent('fritech:data-updated', { detail: { keys } }));
+    } catch (_) {}
+  }
+
   function notify() {
     const status = FritechDataStore.getStatus();
     listeners.forEach((fn) => {
@@ -187,12 +208,10 @@
       if (typeof adapter.subscribe === 'function') {
         remoteUnsubscribe = adapter.subscribe((entityKey, remotePayload) => {
           if (entityKey === KEYS.catalog || entityKey === KEYS.stepcraft) {
-            if (remotePayload === null) {
-              localStorage.removeItem(entityKey);
-            } else {
-              localStorage.setItem(entityKey, JSON.stringify(remotePayload));
-            }
+            const changed = applyRemotePayload(entityKey, remotePayload);
+            writeMeta({ lastSyncedAt: new Date().toISOString() });
             notify();
+            if (changed) emitDataUpdated([entityKey]);
           }
         });
       }
@@ -208,6 +227,7 @@
       }
       currentState = 'syncing';
       notify();
+      const changedKeys = [];
       try {
         const pending = OfflineSyncQueue.getAll();
         for (const item of pending) {
@@ -220,15 +240,13 @@
         OfflineSyncQueue.clear();
 
         const remoteCatalog = await remoteAdapter.pull(KEYS.catalog);
-        if (remoteCatalog !== undefined) {
-          if (remoteCatalog === null) localStorage.removeItem(KEYS.catalog);
-          else localStorage.setItem(KEYS.catalog, JSON.stringify(remoteCatalog));
+        if (applyRemotePayload(KEYS.catalog, remoteCatalog)) {
+          changedKeys.push(KEYS.catalog);
         }
 
         const remoteStepcraft = await remoteAdapter.pull(KEYS.stepcraft);
-        if (remoteStepcraft !== undefined) {
-          if (remoteStepcraft === null) localStorage.removeItem(KEYS.stepcraft);
-          else localStorage.setItem(KEYS.stepcraft, JSON.stringify(remoteStepcraft));
+        if (applyRemotePayload(KEYS.stepcraft, remoteStepcraft)) {
+          changedKeys.push(KEYS.stepcraft);
         }
 
         writeMeta({ lastSyncedAt: new Date().toISOString() });
@@ -238,6 +256,7 @@
         currentState = 'error';
       }
       notify();
+      emitDataUpdated(changedKeys);
       return this.getStatus();
     }
   };

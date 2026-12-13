@@ -1,0 +1,11 @@
+# OS & Google Drive metadata
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Legacy / archived files
+Old data/
+
+# Logs & temporary files
+*.log
+*.tmp

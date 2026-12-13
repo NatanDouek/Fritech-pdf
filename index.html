@@ -406,6 +406,36 @@
       box-shadow: inset 0 2px 6px rgba(0,0,0,0.2);
     }
 
+    .datasheet-pages {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .ds-page2-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: #5e6c84;
+      font-weight: 700;
+    }
+
+    .ds-page2-footer {
+      margin-top: auto;
+      border-top: 1px solid #dfe1e6;
+      padding-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
     /* EXACT A4 PAGE SPECIFICATIONS */
     .a4-page {
       background: white;
@@ -498,19 +528,21 @@
 
     /* HERO: IMAGE & TITLE */
     .ds-hero {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 14px;
-      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      margin-bottom: 8px;
       background: #fafbfc;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 8px 12px;
     }
 
     .ds-img-wrap {
-      width: 160px;
-      height: 120px;
+      width: 100%;
+      height: 92mm;
       background: white;
       border-radius: 4px;
       border: 1px solid var(--border);
@@ -518,33 +550,41 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 4px;
+      padding: 6px;
+      box-sizing: border-box;
     }
 
     .ds-img-wrap img {
       max-width: 100%;
       max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
     }
 
     .ds-title-area {
       display: flex;
       flex-direction: column;
+      align-items: center;
       justify-content: center;
+      width: 100%;
     }
 
     .ds-machine-title {
       font-family: 'Rubik', sans-serif;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       color: #091e42;
       line-height: 1.25;
-      margin-bottom: 6px;
+      margin: 0;
+      text-align: center;
+      width: 100%;
     }
 
     .ds-highlights {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 5px;
     }
 
@@ -553,7 +593,7 @@
       border: 1px solid #d0d5dd;
       padding: 2px 7px;
       border-radius: 10px;
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       color: #344563;
     }
@@ -561,7 +601,7 @@
     /* SECTION TITLE */
     .ds-section-title {
       font-family: 'Rubik', sans-serif;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 700;
       color: #091e42;
       margin-bottom: 5px;
@@ -582,23 +622,23 @@
     .ds-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.5px;
+      font-size: 14px;
     }
 
     .ds-table th {
-      padding: 4px 8px;
+      padding: 3px 8px;
       background: #091e42;
       color: white;
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 700;
       text-align: right;
     }
 
     .ds-table td {
-      padding: 3.5px 8px;
+      padding: 2.5px 8px;
       text-align: right;
       border-bottom: 1px solid #ebecf0;
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .ds-table tr:nth-child(even) {
@@ -631,10 +671,25 @@
       background: #edf2fa;
       color: #091e42;
       font-weight: 800;
-      font-size: 11px;
-      padding: 4px 8px;
+      font-size: 14px;
+      padding: 3px 8px;
       border-top: 1.5px solid #d0d8e8;
       border-bottom: 1.5px solid #d0d8e8;
+    }
+
+    .ds-table tr.final-price-row td {
+      background: #ebf2fa;
+      color: #091e42;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 8px;
+      border-top: 2px solid var(--primary);
+      border-bottom: 2px solid var(--primary);
+    }
+
+    .ds-table tr.final-price-row td.label-col {
+      background: #dce8f7;
+      color: #0052cc;
     }
 
     /* BADGES SECTION IN DATASHEET */
@@ -646,7 +701,7 @@
     }
 
     .ds-badge-chip {
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 600;
       padding: 2px 8px;
       border-radius: 10px;
@@ -660,7 +715,7 @@
 
     .ds-badge-chip:before {
       content: '✓';
-      font-size: 10px;
+      font-size: 12px;
       color: var(--accent);
       font-weight: 900;
     }
@@ -671,8 +726,8 @@
       border-radius: 5px;
       padding: 6px 10px;
       margin-bottom: 8px;
-      font-size: 11px;
-      line-height: 1.4;
+      font-size: 14px;
+      line-height: 1.35;
       border-right: 3px solid #ffab00;
     }
 
@@ -831,13 +886,13 @@
     @media print {
       html, body {
         width: 210mm !important;
-        height: 297mm !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
         background: white !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
-        overflow: hidden !important;
+        overflow: visible !important;
       }
       .app-header, .sidebar {
         display: none !important;
@@ -854,7 +909,14 @@
         margin: 0 !important;
         box-shadow: none !important;
         width: 100% !important;
-        height: 100% !important;
+        height: auto !important;
+        display: block !important;
+      }
+      .datasheet-pages {
+        display: block !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
       }
       .a4-page {
         box-shadow: none !important;
@@ -862,9 +924,14 @@
         height: 296mm !important;
         max-height: 296mm !important;
         padding: 10mm 14mm 8mm 14mm !important;
-        page-break-after: avoid !important;
+        page-break-after: always !important;
+        break-after: page !important;
         page-break-inside: avoid !important;
         overflow: hidden !important;
+      }
+      .a4-page:last-child {
+        page-break-after: avoid !important;
+        break-after: auto !important;
       }
       .waze-btn {
         background: transparent !important;
@@ -987,15 +1054,7 @@
         overflow: hidden;
         min-height: 60vh;
       }
-      body {
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      select.form-control {
-        min-height: 40px;
-      }
       .a4-page {
-        flex-shrink: 0;
-        min-width: 210mm;
         transform: scale(var(--preview-scale, 1));
         transform-origin: top center;
         margin-bottom: calc((var(--preview-scale, 1) - 1) * 296mm);
@@ -1006,28 +1065,8 @@
       .modal-card {
         max-height: 95dvh;
       }
-      .form-grid-2,
-      .modal-grid-2,
-      .modal-grid-3,
-      .spec-editor-row,
-      .option-editor-grid,
-      #stepcraftEditorModal .modal-grid-2,
-      #scPriceByModelGrid {
+      .form-grid-2 {
         grid-template-columns: 1fr !important;
-      }
-      .spec-editor-row > div,
-      .option-editor-grid > button {
-        justify-self: start;
-      }
-    }
-
-    @media (max-width: 560px) {
-      .app-header {
-        padding: 10px 12px;
-        gap: 8px;
-      }
-      .cfg-tiles-grid {
-        grid-template-columns: 1fr;
       }
     }
 
@@ -1264,7 +1303,7 @@
     </div>
 
     <div class="header-actions">
-      <span id="syncStatusPill" class="sync-status-pill" title="מצב שמירת נתונים">💾 מקומי</span>
+      <span id="syncStatusPill" class="sync-status-pill" onclick="onSyncPillClick()" style="cursor:pointer;" title="מצב סנכרון - לחץ לסנכרון מיידי">💾 מקומי</span>
       <button class="btn btn-secondary" id="btnInstallPwa" onclick="installPwaApp()" style="display:none;" title="התקן כאפליקציה על המכשיר">
         📲 התקן אפליקציה
       </button>
@@ -1484,6 +1523,7 @@
 
     <!-- LIVE A4 DATASHEET PREVIEW -->
     <main class="preview-wrapper">
+      <div class="datasheet-pages" id="datasheetPages">
       <div class="a4-page" id="datasheetPage">
         
         <!-- HEADER -->
@@ -1513,12 +1553,12 @@
 
         <!-- HERO SECTION: IMAGE & TITLE -->
         <div class="ds-hero">
+          <h2 class="ds-machine-title" id="pMachineTitle">שם המכונה</h2>
           <div class="ds-img-wrap">
             <img id="pMachineImg" src="" alt="מכונת CNC" onerror="this.onerror=null;this.src='assets/fritech-logo-mark.png';">
           </div>
           <div class="ds-title-area">
-            <h2 class="ds-machine-title" id="pMachineTitle">שם המכונה</h2>
-            <div id="pShortDesc" style="display: none; font-size: 12px; color: #5e6c84; font-weight: 600; margin-bottom: 6px;"></div>
+            <div id="pShortDesc" style="display: none; font-size: 14px; color: #5e6c84; font-weight: 600; margin-bottom: 4px; text-align: center;"></div>
             <div class="ds-highlights" id="pHighlights">
               <!-- Auto generated highlights pills -->
             </div>
@@ -1529,18 +1569,6 @@
         <div class="ds-box" id="pFullDescBox" style="display: none; white-space: pre-line; line-height: 1.45; margin-bottom: 10px;">
           <strong style="display: block; margin-bottom: 3px; color: #091e42;">📝 תיאור ומאפיינים עיקריים:</strong>
           <div id="pFullDescText"></div>
-        </div>
-
-        <!-- TECHNICAL SPECIFICATIONS TABLE -->
-        <div class="ds-section-title">
-          <span>📋 מפרט טכני מפורט</span>
-        </div>
-        <div class="ds-table-wrap">
-          <table class="ds-table">
-            <tbody id="pSpecsTableBody">
-              <!-- Specs rows -->
-            </tbody>
-          </table>
         </div>
 
         <!-- STEPCRAFT ACTIVE CAPABILITIES BADGES (IF CONFIGURED) -->
@@ -1597,6 +1625,32 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- PAGE 2: TECHNICAL SPECIFICATIONS -->
+      <div class="a4-page" id="datasheetPage2">
+        <div class="ds-page2-header">
+          <span>פריטק · פתרונות מתקדמים במכונות CNC ולייזר</span>
+          <span>עמוד 2 מתוך 2</span>
+        </div>
+
+        <!-- TECHNICAL SPECIFICATIONS TABLE -->
+        <div class="ds-section-title">
+          <span>📋 מפרט טכני מפורט</span>
+        </div>
+        <div class="ds-table-wrap">
+          <table class="ds-table">
+            <tbody id="pSpecsTableBody">
+              <!-- Specs rows -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="ds-page2-footer">
+          <span>מפרט טכני</span>
+          <span>www.fritech.co.il</span>
+        </div>
+      </div>
       </div>
     </main>
   </div>
@@ -1841,6 +1895,7 @@
       </div>
       <div class="modal-footer">
         <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-sm btn-sm-primary" onclick="exportStepcraftDataJs()">💾 שמור stepcraft-data.js</button>
           <button type="button" class="btn-sm" onclick="copyStepcraftJson()">📄 העתק JSON של STEPCRAFT_DATA</button>
         </div>
         <div style="display: flex; gap: 8px;">
@@ -1855,56 +1910,17 @@
 
   <!-- LOAD SCRIPTS -->
   <script src="data.js"></script>
+  <script src="stepcraft-data.js"></script>
   <script src="sync-adapter.js"></script>
+  <script src="cloud-config.js"></script>
+  <script src="supabase-adapter.js"></script>
   <script src="assets/vendor/html2pdf.bundle.min.js"></script>
   <script>
-    // STEPCRAFT DATA FROM FRITECH WEBSITE V2 CONFIGURATOR
-    const STEPCRAFT_DATA = {
-      models: {
-        M: [
-          { id: 'm500', name: 'Stepcraft M.500', series: 'M', area: '348 × 543 × 194 מ״מ', tag: 'קומפקטי מקצועי', desc: 'שלדת אלומיניום קשיחה, מסילות Bosch Rexroth גרמניות, שולחן פתוח לעיבוד פלטות ארוכות.', price: 12900, img: 'assets/stepcraft-m500.jpg', fullArea: '348x543 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '737X558X646 מ"מ', weight: '29 ק"ג' },
-          { id: 'm700', name: 'Stepcraft M.700', series: 'M', area: '479 × 743 × 194 מ״מ', tag: 'הדגם הפופולרי', desc: 'איזון אידיאלי בין שטח עבודה למידות שולחן. מתאים לנגרות, עיצוב מוצר ועיבוד מתכות רכות.', price: 16900, img: 'assets/stepcraft-m500.jpg', fullArea: '479x743 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '937X688X646 מ"מ', weight: '36 ק"ג' },
-          { id: 'm1000', name: 'Stepcraft M.1000', series: 'M', area: '679 × 1044 × 194 מ״מ', tag: 'פורמט עבודה מטר', desc: 'שטח כרסום של מעל מטר אורך. מאפשר חיתוך וכרסום לוחות עץ, אלומיניום ושלטים גדולים.', price: 19900, img: 'assets/stepcraft-m1000.jpg', fullArea: '679x1044 מ"מ', zTravel: '194 מ"מ', speed: '6,000mm/min', accuracy: '0.03 מ"מ', dims: '1237X888X646 מ"מ', weight: '45 ק"ג' },
-          { id: 'm1400', name: 'Stepcraft M.1400 Ultimate', series: 'M', area: '979 × 1444 × 194 מ״מ', tag: 'מהדורת Ultimate ענקית', desc: 'הדגם הגדול והמתקדם: מנועי Sanyo Denki במעגל סגור, ברגי הולכה כדוריים HIWIN ושולחן אלומיניום T-Slot כלול.', price: 37900, img: 'assets/stepcraft-m1400.jpg', fullArea: '979x1444 מ"מ', zTravel: '194 מ"מ', speed: '8,000mm/min', accuracy: '0.02 מ"מ', dims: '1637X1188X646 מ"מ', weight: '65 ק"ג' }
-        ],
-        D: [
-          { id: 'd300', name: 'Stepcraft 2 D.300', series: 'D', area: '210 × 300 × 105 מ״מ', tag: 'שולחני קומפקטי נגיש', desc: 'מערכת שולחנית רב-תכליתית מושלמת לחובבים, תכשיטנים, בוני מודלים וחינוך במחיר פתיחה משתלם.', price: 5900, img: 'assets/stepcraft-d300.jpg', fullArea: '210x300 מ"מ', zTravel: '105 מ"מ', speed: '3,000mm/min', accuracy: '0.04 מ"מ', dims: '430X345X410 מ"מ', weight: '13 ק"ג' },
-          { id: 'd420', name: 'Stepcraft 3 D.420', series: 'D', area: '300 × 420 × 140 מ״מ', tag: 'שולחני קלאסי', desc: 'מערכת שולחנית מדויקת דור 3 לסדנאות ביתיות ומייקרים. מבנה קל ויציב.', price: 7900, img: 'assets/stepcraft-dseries.jpg', fullArea: '300x420 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.04 מ"מ', dims: '552X440X510 מ"מ', weight: '16.5 ק"ג' },
-          { id: 'd600', name: 'Stepcraft 3 D.600', series: 'D', area: '420 × 600 × 140 מ״מ', tag: 'פורמט בינוני מבוקש', desc: 'פורמט בינוני רב-תכליתי לחיתוך וחריטה בעץ, קלקר, עור ופלסטיק במחיר נגיש.', price: 9900, img: 'assets/stepcraft-dseries.jpg', fullArea: '420x600 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.05 מ"מ', dims: '737X558X510 מ"מ', weight: '20 ק"ג' },
-          { id: 'd840', name: 'Stepcraft 3 D.840', series: 'D', area: '600 × 840 × 140 מ״מ', tag: 'הגדול בסדרת D', desc: 'שטח עבודה רחב לסדרת D הקלאסית. עבודה נוחה עם לוחות בגודל בינוני.', price: 11900, img: 'assets/stepcraft-dseries.jpg', fullArea: '600x840 מ"מ', zTravel: '140 מ"מ', speed: '6,000mm/min', accuracy: '0.05 מ"מ', dims: '977X738X510 מ"מ', weight: '24 ק"ג' }
-        ]
-      },
-      spindles: [
-        { id: 'spindle_mm1000', name: 'MM-1000 DI (1000W)', tag: 'שליטה דיגיטלית', desc: 'מנוע מקצועי מבית Mafell/Stepcraft, מהירות 4,000–25,000 סל״ד הנשלטת ישירות מתוכנת ה־CNC.', price: 1990, badge: 'ספינדל דיגיטלי MM-1000 DI' },
-        { id: 'spindle_amb1400', name: 'AMB 1400 FME-P DI (1400W)', tag: 'עוצמה מרבית ודיוק', desc: 'ספינדל 1400W עוצמתי עם תפסנית ER16 (עד 10 מ״מ כלי), שליטה דיגיטלית עד 25,000 סל״ד מהתוכנה.', price: 2790, badge: 'ספינדל AMB 1400W (ER16)' },
-        { id: 'spindle_hf500', name: 'HF-500 High-Frequency (500W)', tag: 'שקט ורציף', desc: 'ספינדל תדר גבוה שקט במיוחד עם בקר ייעודי, מיסוב קרמי ואורך חיים מוארך לעבודה ממושכת.', price: 2990, badge: 'ספינדל תדר גבוה HF-500' },
-        { id: 'spindle_none', name: 'ללא מנוע כרסום', tag: 'ייעוד לייזר / 3D', desc: 'המכונה תשמש רק לחריטת לייזר, סכין ויניל או הדפסת תלת־ממד ללא צורך בכרסום.', price: 0, badge: null }
-      ],
-      tools: [
-        { id: 'tool_laser', name: 'ראש לייזר DL445 (3W)', tag: 'לייזר משולב', desc: 'חריטה עדינה על עץ ועור, וחיתוך חומרים דקים כולל שאיבה ואיפוס מובנה.', price: 2990, badge: 'חיתוך וחריטת לייזר DL445' },
-        { id: 'tool_3d', name: 'ראש הדפסת תלת־ממד (1.75 מ״מ)', tag: 'הדפסה בפורמט ענק', desc: 'ראש הדפסה לחומרי FDM (PLA/ABS/HIPS) כולל קופסת בקרה ומשטח אקרילי ייעודי.', price: 2990, badge: 'הדפסת תלת־ממד בפורמט ענק' },
-
-        { id: 'tool_knife', name: 'סכין נגררת (Drag Knife)', tag: 'ויניל ומדבקות', desc: 'מחזיק סכין עם כיוון לחץ אוטומטי לחיתוך מדויק של מדבקות ויניל ושבלונות.', price: 590, badge: 'סכין נגררת לויניל ושבלונות' },
-        { id: 'tool_hotwire', name: 'חוט חם לחיתוך קלקר (Hot Wire)', tag: 'קלקר ופוליסטירן', desc: 'זרוע חיתוך מבוקרת טמפרטורה (עד 300°C) לעיצוב אותיות תלת־ממד, מודלים ואריזות.', price: 590, badge: 'חיתוך קלקר בחוט להט' }
-      ],
-      tables: [
-        { id: 'table_tslot', name: 'שולחן אלומיניום T-Slot', tag: 'המומלץ והגמיש ביותר', desc: 'פרופילי אלומיניום מחורצים לקיבוע מכני מהיר ובטוח עם קלאמפות לכל צורת חלק.', price: 1200, badge: 'שולחן אלומיניום T-Slot' },
-        { id: 'table_vacuum', name: 'פאנל ואקום ייעודי (M-Series)', tag: 'הצמדה ללא קלאמפות', desc: 'פאנל שאיבת ואקום אינטגרלי לאחיזה אחידה של פלטות דקות וחיסכון בזמן Setup.', price: 1360, badge: 'פאנל ואקום ייעודי' },
-
-        { id: 'table_mdf', name: 'שולחן עבודה MDF מקורי', tag: 'כלול בערכה', desc: 'משטח בסיסי ונוח הניתן להחלפה עצמית מהירה במקרה של פגיעת כלי.', price: 0, badge: null }
-      ],
-      addons: [
-        { id: 'addon_probe', name: 'חיישן אורך כרסומים (Touch Probe)', tag: 'דיוק ומהירות', desc: 'חיישן מדויק לאיפוס אוטומטי של אורך הכרסום וציר Z ישירות לתוכנה.', price: 290, badge: 'חיישן אורך כרסומים אוטומטי' },
-        { id: 'addon_software', name: 'שדרוג תוכנת שליטה UCCNC OEM', tag: 'ממשק שליטה מקצועי', desc: 'תוכנת שליטה מקצועית בעלת תמיכה במסלולי 3D מורכבים וחיבור בקר USB מהיר.', price: 570, badge: 'תוכנת שליטה UCCNC' },
-        { id: 'tool_bath', name: 'אמבטיה לעיבוד בתוך מים', tag: 'חומרים מרוכבים ואבן', desc: 'אמבטית מים לעיבוד חומרים מרוכבים בצורה בטוחה תוך מניעת אבק.', price: 675, badge: 'חומרים מרוכבים ואבן' },
-        { id: 'addon_enclosure', name: 'מארז הגנה ובידוד אקוסטי', tag: 'סביבה שקטה ונקייה', desc: 'סגירה מלאה שקופה המפחיתה רעש, מונעת פיזור שבבים ומבטיחה בטיחות (לסדרת M).', price: 12900, priceByModel: { m500: 12900, m700: 14900, m1000: 16900 }, badge: 'מארז הגנה אקוסטי שקוף', mSeriesOnly: true },
-        { id: 'addon_lubrication', name: 'מערכת שימון וקירור שבבים (MQL)', tag: 'אידיאלי לאלומיניום', desc: 'ערפול אוויר ונוזל קירור ממוקד למניעת הידבקות שבבים באלומיניום.', price: 1250, badge: 'קירור שבבים MQL לאלומיניום' }
-      ],
-      assembly: [
-        { id: 'asm_assembled', name: 'מורכבת ומכוילת + הדרכה אישית', tag: 'מוכנה לעבודה (Plug & Play)', desc: 'טכנאי פריטק מרכיבים ומכוילים ב־100%, כולל בדיקת דיוק והדרכת הפעלה אישית.', price: 3000, badge: 'כיול מעבדה והדרכת פריטק' },
-        { id: 'asm_kit', name: 'קיט מקורי להרכבה עצמית', tag: 'חוויית בניה ועצמאות', desc: 'ערכת חלקים מלאה תוצרת גרמניה עם חוברת הדרכה מפורטת.', price: 0, badge: 'קיט הרכבה עצמית' }
-      ]
-    };
+    // BASE SNAPSHOTS FOR CLEAN CLOUD RELOADS
+    const BASE_CNC_DATA = JSON.parse(JSON.stringify(CNC_MACHINES_DATA));
+    const BASE_CO2_DATA = JSON.parse(JSON.stringify(CO2_LASER_DATA));
+    const BASE_FIBER_DATA = JSON.parse(JSON.stringify(FIBER_LASER_DATA));
+    const BASE_STEPCRAFT_DATA = JSON.parse(JSON.stringify(STEPCRAFT_DATA));
 
     // CURRENT STATE
     let currentAppMode = 'cnc'; // 'cnc', 'stepcraft', 'co2', or 'fiber'
@@ -1918,7 +1934,7 @@
       tools: ['tool_laser'],
       tableId: 'table_tslot',
       addons: ['addon_probe', 'addon_software'],
-      assemblyId: 'asm_assembled'
+      assemblyId: 'asm_assembled_M'
     };
 
     // Date init
@@ -1928,6 +1944,48 @@
       if (currentAppMode === 'co2') return CO2_LASER_DATA;
       if (currentAppMode === 'fiber') return FIBER_LASER_DATA;
       return CNC_MACHINES_DATA;
+    }
+
+    function reloadAllFromStore() {
+      const prevSelected = currentFilteredList[selectedCatalogIndex] || null;
+      const prevSelectedId = prevSelected ? prevSelected.id : null;
+      const searchVal = (document.getElementById('searchMachine')?.value || '').trim().toLowerCase();
+
+      // Restore base arrays in-place before re-applying store deltas
+      CNC_MACHINES_DATA.splice(0, CNC_MACHINES_DATA.length, ...JSON.parse(JSON.stringify(BASE_CNC_DATA)));
+      CO2_LASER_DATA.splice(0, CO2_LASER_DATA.length, ...JSON.parse(JSON.stringify(BASE_CO2_DATA)));
+      FIBER_LASER_DATA.splice(0, FIBER_LASER_DATA.length, ...JSON.parse(JSON.stringify(BASE_FIBER_DATA)));
+
+      const freshSc = JSON.parse(JSON.stringify(BASE_STEPCRAFT_DATA));
+      STEPCRAFT_DATA.models = freshSc.models;
+      ['spindles', 'tools', 'tables', 'addons', 'assembly'].forEach(k => {
+        STEPCRAFT_DATA[k] = freshSc[k];
+      });
+
+      loadCustomCatalogChanges();
+      loadCustomStepcraftChanges();
+      updateCategoryTabCounts();
+
+      if (currentAppMode !== 'stepcraft') {
+        const list = getActiveCategoryList();
+        currentFilteredList = searchVal
+          ? list.filter(m =>
+              (m.title || '').toLowerCase().includes(searchVal) ||
+              (m.subtitle || '').toLowerCase().includes(searchVal) ||
+              (m.id || '').toLowerCase().includes(searchVal)
+            )
+          : [...list];
+        renderCatalogSelectOptions(currentFilteredList);
+        const restoredIdx = prevSelectedId ? currentFilteredList.findIndex(m => m.id === prevSelectedId) : -1;
+        selectedCatalogIndex = restoredIdx >= 0 ? restoredIdx : 0;
+        const selectEl = document.getElementById('machineSelect');
+        if (selectEl && currentFilteredList.length > 0) selectEl.value = String(selectedCatalogIndex);
+        renderCatalogVariations(currentFilteredList[selectedCatalogIndex]);
+      } else {
+        renderStepcraftGrids();
+        setStepcraftPrice();
+      }
+      updatePreview();
     }
 
     function init() {
@@ -2421,6 +2479,7 @@
       const vatPct = vatInput ? (parseFloat(vatInput.value) || 0) : 18;
       const priceArea = document.getElementById("pPriceArea");
       const totalWithVatInput = document.getElementById("totalWithVat");
+      let specsFinalPriceHtml = "";
       
       if (rawFinalPrice || rawListPrice) {
         const displayPrice = rawFinalPrice || rawListPrice;
@@ -2450,6 +2509,7 @@
         
         priceArea.innerHTML = priceHtml;
         priceArea.style.display = "block";
+        specsFinalPriceHtml = priceHtml;
       } else {
         if (totalWithVatInput) totalWithVatInput.value = "";
         priceArea.style.display = "none";
@@ -2673,6 +2733,13 @@
         });
       }
 
+      if (specsFinalPriceHtml) {
+        const trPrice = document.createElement('tr');
+        trPrice.className = 'final-price-row';
+        trPrice.innerHTML = `<td class="label-col">💰 מחיר סופי</td><td class="value-col" colspan="2">${specsFinalPriceHtml}</td>`;
+        tableBody.appendChild(trPrice);
+      }
+
       // Notes
       const notes = document.getElementById('customNotes').value.trim();
       const notesBox = document.getElementById('pNotesBox');
@@ -2693,7 +2760,21 @@
     }
 
     function exportToPdf() {
+      const originalTitle = document.title;
+      const machineTitle = (document.getElementById('pMachineTitle')?.textContent || '').trim();
+      const customerName = (document.getElementById('customerName')?.value || '').trim();
+      const parts = [];
+      if (machineTitle) parts.push(machineTitle);
+      if (customerName) parts.push(customerName);
+      document.title = (parts.length ? parts.join(' - ') + ' | ' : '') + 'פריטק';
+
+      const restoreTitle = () => {
+        document.title = originalTitle;
+        window.removeEventListener('afterprint', restoreTitle);
+      };
+      window.addEventListener('afterprint', restoreTitle);
       window.print();
+      setTimeout(restoreTitle, 1000);
     }
 
     /* =====================================================================
@@ -3606,6 +3687,44 @@
       });
     }
 
+    async function exportStepcraftDataJs() {
+      const content =
+        '// STEPCRAFT DATA FROM FRITECH WEBSITE V2 CONFIGURATOR\n' +
+        'const STEPCRAFT_DATA = ' + JSON.stringify(STEPCRAFT_DATA, null, 2) + ';\n';
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: 'stepcraft-data.js',
+            types: [{
+              description: 'JavaScript File',
+              accept: { 'text/javascript': ['.js'] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(content);
+          await writable.close();
+          FritechDataStore.clearStepcraftData();
+          updateStepcraftResetButtons();
+          showToast('💾 הקובץ stepcraft-data.js נשמר בהצלחה!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      const blob = new Blob([content], { type: 'text/javascript;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'stepcraft-data.js';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('💾 הקובץ stepcraft-data.js ירד! החלף את stepcraft-data.js בתיקיית הכלי כדי לשמור קבוע.');
+    }
+
     function resetStepcraftCustomChanges() {
       if (!confirm('האם לאפס את כל השינויים והתוספות ב-Stepcraft ולחזור לברירת המחדל?')) return;
       FritechDataStore.clearStepcraftData();
@@ -3655,17 +3774,16 @@
 
     function updatePreviewScale() {
       const wrapper = document.querySelector('.preview-wrapper');
-      const page = document.getElementById('datasheetPage');
-      if (!wrapper || !page) return;
+      const pagesContainer = document.getElementById('datasheetPages');
+      if (!wrapper || !pagesContainer) return;
       if (window.innerWidth > 1024) {
-        page.style.removeProperty('--preview-scale');
+        pagesContainer.style.removeProperty('--preview-scale');
         return;
       }
-      const rawWidth = wrapper.clientWidth || (window.innerWidth - 12);
-      const availWidth = Math.max(260, rawWidth - 16);
+      const availWidth = Math.max(260, wrapper.clientWidth - 16);
       const a4WidthPx = 794; // 210mm at 96dpi
       const scale = Math.min(1, availWidth / a4WidthPx);
-      page.style.setProperty('--preview-scale', scale.toFixed(4));
+      pagesContainer.style.setProperty('--preview-scale', scale.toFixed(4));
     }
 
     async function downloadDirectPdf() {
@@ -3680,23 +3798,22 @@
         btn.innerHTML = '⏳ מייצר PDF...';
       }
 
-      let offscreenHost = null;
       try {
-        const source = document.getElementById('datasheetPage');
+        const source = document.getElementById('datasheetPages');
         const clone = source.cloneNode(true);
-        clone.style.transform = 'none';
+        clone.style.display = 'block';
+        clone.style.gap = '0';
         clone.style.margin = '0';
-        clone.style.boxShadow = 'none';
-        clone.style.width = '210mm';
-        clone.style.minWidth = '210mm';
-        clone.style.height = '296mm';
-        clone.style.maxHeight = '296mm';
-        clone.style.flexShrink = '0';
-
-        offscreenHost = document.createElement('div');
-        offscreenHost.style.cssText = 'position:fixed;left:-99999px;top:0;width:210mm;height:296mm;background:#ffffff;overflow:hidden;pointer-events:none;z-index:-1;';
-        offscreenHost.appendChild(clone);
-        document.body.appendChild(offscreenHost);
+        clone.style.padding = '0';
+        const clonePages = Array.from(clone.querySelectorAll('.a4-page'));
+        clonePages.forEach((p, idx) => {
+          p.style.transform = 'none';
+          p.style.margin = '0';
+          p.style.boxShadow = 'none';
+          p.style.width = '210mm';
+          p.style.height = '296mm';
+          p.style.pageBreakAfter = idx < clonePages.length - 1 ? 'always' : 'auto';
+        });
 
         // Handle cross-origin images safely for canvas capture
         let hadCorsFallback = false;
@@ -3732,7 +3849,8 @@
           filename: (rawName || 'fritech_datasheet') + '.pdf',
           image: { type: 'jpeg', quality: 0.96 },
           html2canvas: { scale: 2, useCORS: true, allowTaint: false, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+          pagebreak: { mode: ['css', 'legacy'] }
         };
 
         await html2pdf().set(opt).from(clone).save();
@@ -3745,9 +3863,6 @@
         console.error('Direct PDF export failed:', err);
         showToast('⚠️ שגיאה ביצירת PDF ישיר — נסה כפתור הדפס / שמור PDF');
       } finally {
-        if (offscreenHost && offscreenHost.parentNode) {
-          offscreenHost.parentNode.removeChild(offscreenHost);
-        }
         if (btn) {
           btn.disabled = false;
           btn.innerHTML = originalText;
@@ -3761,7 +3876,6 @@
         switchMobileView('edit');
       }
       window.addEventListener('resize', updatePreviewScale);
-      window.addEventListener('orientationchange', () => setTimeout(updatePreviewScale, 150));
 
       // Sync status badge subscription
       if (window.FritechDataStore) {
@@ -3780,6 +3894,19 @@
             pill.textContent = '☁️ מסונכרן';
           }
         });
+
+        window.addEventListener('fritech:data-updated', () => {
+          reloadAllFromStore();
+          showToast('☁️ הנתונים עודכנו מהענן');
+        });
+
+        // Auto-connect Supabase cloud sync if configured in cloud-config.js
+        const cloudCfg = window.FRITECH_CLOUD_CONFIG;
+        if (cloudCfg && cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey && window.SupabaseSyncAdapter) {
+          FritechDataStore.setRemoteAdapter(new window.SupabaseSyncAdapter(), cloudCfg).catch((err) => {
+            console.warn('Cloud sync init failed:', err);
+          });
+        }
       }
 
       // Register Service Worker (requires http://localhost or https://)
@@ -3788,6 +3915,21 @@
           console.warn('SW registration skipped:', err);
         });
       }
+    }
+
+    function onSyncPillClick() {
+      if (!window.FritechDataStore) return;
+      const status = FritechDataStore.getStatus();
+      if (status.mode === 'local') {
+        showToast('💡 לסנכרון צוותי בענן, הזן פרטי Supabase בקובץ cloud-config.js');
+        return;
+      }
+      showToast('🔄 מסנכרן מול הענן...');
+      FritechDataStore.syncNow().then((next) => {
+        if (next.state === 'idle') showToast('☁️ הנתונים מסונכרנים');
+        else if (next.state === 'offline') showToast('📴 אין חיבור לאינטרנט - השינויים יסונכרנו כשתחזור לרשת');
+        else if (next.state === 'error') showToast('⚠️ שגיאת סנכרון מול Supabase');
+      });
     }
 
     // Run init
