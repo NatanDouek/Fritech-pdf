@@ -692,6 +692,78 @@
       color: #0052cc;
     }
 
+    .ds-table tr.machine-price-row td {
+      background: #f4f7fb;
+      color: #091e42;
+      font-weight: 700;
+      border-top: 1.5px solid #c1d3ee;
+      border-bottom: 1.5px solid #c1d3ee;
+    }
+
+    .ds-table tr.machine-price-row td.label-col {
+      background: #eaf0fa;
+      color: #0052cc;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .qty-stepper-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid #c1c7d0;
+      background: #f4f5f7;
+      color: #172b4d;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .qty-stepper-btn:hover {
+      background: #ebecf0;
+    }
+
+    .qty-input-inline {
+      width: 48px;
+      padding: 2px 4px;
+      border: 1px solid #c1c7d0;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+    }
+
+    .cfg-tile-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      color: #172b4d;
+      font-weight: 700;
+    }
+
+    .cfg-tile-qty input {
+      width: 38px;
+      padding: 1px 3px;
+      border: 1px solid #a5b4cc;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+    }
+
     /* BADGES SECTION IN DATASHEET */
     .ds-badges-area {
       display: flex;
@@ -1355,6 +1427,14 @@
             <!-- Populated via JS -->
           </select>
         </div>
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; background: #f4f5f7; padding: 6px 10px; border-radius: 6px; border: 1px solid #dfe1e6;">
+          <label for="catalogMachineQty" style="margin: 0; font-size: 12.5px; font-weight: 600;">כמות מכונות:</label>
+          <div class="qty-stepper">
+            <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(-1)" title="הפחת כמות">-</button>
+            <input type="number" id="catalogMachineQty" class="qty-input-inline" min="1" value="1" oninput="setCatalogMachineQty(this.value)">
+            <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(1)" title="הוסף כמות">+</button>
+          </div>
+        </div>
         <!-- Dynamic Machine Variations / Options (e.g. 4th axis) -->
         <div id="catalogVariationsBox" class="catalog-variations-box" style="display: none;">
           <div class="catalog-variations-title">⚙️ תוספות ושדרוגי דגם:</div>
@@ -1934,8 +2014,86 @@
       tools: ['tool_laser'],
       tableId: 'table_tslot',
       addons: ['addon_probe', 'addon_software'],
-      assemblyId: 'asm_assembled_M'
+      assemblyId: 'asm_assembled_M',
+      qtys: {}
     };
+
+    let catalogMachineQty = 1;
+    let selectedCatalogOptionQtys = {};
+
+    function resetCatalogMachineQty() {
+      catalogMachineQty = 1;
+      const qtyEl = document.getElementById('catalogMachineQty');
+      if (qtyEl) qtyEl.value = '1';
+    }
+
+    function setCatalogMachineQty(val) {
+      catalogMachineQty = Math.max(1, parseInt(val, 10) || 1);
+      const qtyEl = document.getElementById('catalogMachineQty');
+      if (qtyEl && parseInt(qtyEl.value, 10) !== catalogMachineQty) {
+        qtyEl.value = String(catalogMachineQty);
+      }
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function stepCatalogMachineQty(delta) {
+      setCatalogMachineQty(catalogMachineQty + delta);
+    }
+
+    function getCatalogOptionQty(optId) {
+      return Math.max(1, parseInt(selectedCatalogOptionQtys[optId], 10) || 1);
+    }
+
+    function setCatalogOptionQty(optId, val) {
+      const qty = Math.max(1, parseInt(val, 10) || 1);
+      selectedCatalogOptionQtys[optId] = qty;
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
+      const totalEl = document.getElementById('optTotal_' + optId);
+      if (totalEl && opt) {
+        totalEl.textContent = opt.price > 0 ? `+₪${(opt.price * qty).toLocaleString("he-IL")}` : "כלול";
+      }
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function getStepcraftItemQty(itemId) {
+      return Math.max(1, parseInt((cfgState.qtys && cfgState.qtys[itemId]) || 1, 10) || 1);
+    }
+
+    function setStepcraftItemQty(itemId, val) {
+      if (!cfgState.qtys) cfgState.qtys = {};
+      const qty = Math.max(1, parseInt(val, 10) || 1);
+      cfgState.qtys[itemId] = qty;
+      const tile = document.querySelector(`.cfg-tile[data-item-id="${itemId}"]`);
+      if (tile) {
+        const priceEl = tile.querySelector('.cfg-tile-price');
+        if (priceEl) {
+          const allItems = [
+            ...(STEPCRAFT_DATA.models[cfgState.series] || []),
+            ...STEPCRAFT_DATA.spindles,
+            ...STEPCRAFT_DATA.tools,
+            ...STEPCRAFT_DATA.tables,
+            ...STEPCRAFT_DATA.addons,
+            ...STEPCRAFT_DATA.assembly
+          ];
+          const found = allItems.find(x => x.id === itemId);
+          if (found) {
+            const isBase = found.series !== undefined;
+            const unit = (cfgState.modelId === 'm1400' && found.id === 'table_tslot')
+              ? 0
+              : getStepcraftItemEffectivePrice(found, cfgState.modelId);
+            const linePrice = unit * qty;
+            priceEl.textContent = unit === 0
+              ? (isBase ? '' : 'כלול')
+              : (isBase ? '₪' + linePrice.toLocaleString() : '+₪' + linePrice.toLocaleString());
+          }
+        }
+      }
+      setStepcraftPrice();
+      updatePreview();
+    }
 
     // Date init
     document.getElementById('docDate').valueAsDate = new Date();
@@ -2023,6 +2181,8 @@
         // Auto-fill price from defaultPrice
         const currentM = currentFilteredList[0];
         selectedCatalogOptions = [];
+        selectedCatalogOptionQtys = {};
+        resetCatalogMachineQty();
         renderCatalogVariations(currentM);
         setDefaultPrice(currentM);
       } else {
@@ -2057,6 +2217,8 @@
       if (currentFilteredList.length > 0) {
         selectedCatalogIndex = 0;
         selectedCatalogOptions = [];
+        selectedCatalogOptionQtys = {};
+        resetCatalogMachineQty();
         renderCatalogVariations(currentFilteredList[0]);
         setDefaultPrice(currentFilteredList[0]);
       } else {
@@ -2077,6 +2239,7 @@
         box.style.display = "none";
         content.innerHTML = "";
         selectedCatalogOptions = [];
+        selectedCatalogOptionQtys = {};
         return;
       }
 
@@ -2085,13 +2248,24 @@
 
       machine.options.forEach(opt => {
         const isChecked = selectedCatalogOptions.includes(opt.id);
+        const qty = getCatalogOptionQty(opt.id);
+        const lineTotal = (opt.price || 0) * qty;
         const priceStr = opt.price > 0 ? ` (בתוספת של ₪${opt.price.toLocaleString("he-IL")})` : "";
+        const qtyControl = isChecked ? `
+          <span onclick="event.stopPropagation()" style="display: inline-flex; align-items: center; gap: 3px; margin-right: 6px;">
+            <span style="font-size: 11px; color: #5e6c84;">×</span>
+            <input type="number" class="qty-input-inline" style="width: 42px; padding: 1px 3px; font-size: 11px;" min="1" value="${qty}" oninput="setCatalogOptionQty('${opt.id}', this.value)">
+          </span>` : "";
+        const displayTotal = opt.price > 0 ? `+₪${lineTotal.toLocaleString("he-IL")}` : "כלול";
         html += `
           <li class="${isChecked ? "selected" : ""}" onclick="toggleCatalogOption('${opt.id}', event)">
             <input type="checkbox" id="opt_${opt.id}" ${isChecked ? 'checked="checked"' : ""} onclick="event.stopPropagation(); toggleCatalogOption('${opt.id}')">
             <label for="opt_${opt.id}">
               <span>${escapeHtml(opt.label)}${priceStr}</span>
-              <span style="font-size: 11.5px; color: var(--primary); font-weight: 700;">+₪${opt.price.toLocaleString("he-IL")}</span>
+              <span style="display: inline-flex; align-items: center; gap: 4px;">
+                ${qtyControl}
+                <span id="optTotal_${opt.id}" style="font-size: 11.5px; color: var(--primary); font-weight: 700;">${displayTotal}</span>
+              </span>
             </label>
           </li>
         `;
@@ -2126,6 +2300,8 @@
       selectedCatalogIndex = parseInt(select.value, 10);
       const m = currentFilteredList[selectedCatalogIndex];
       selectedCatalogOptions = [];
+      selectedCatalogOptionQtys = {};
+      resetCatalogMachineQty();
       renderCatalogVariations(m);
       setDefaultPrice(m);
       updatePreview();
@@ -2152,7 +2328,12 @@
       cont.innerHTML = items.map(item => {
         const isSelected = isMulti ? selectedIds.includes(item.id) : selectedIds === item.id;
         const isBase = item.series !== undefined;
-        const priceLabel = item.price === 0 ? (isBase ? '' : 'כלול') : (isBase ? '₪' + item.price.toLocaleString() : '+₪' + item.price.toLocaleString());
+        const qty = isSelected ? getStepcraftItemQty(item.id) : 1;
+        const linePrice = item.price * qty;
+        const priceLabel = item.price === 0 ? (isBase ? '' : 'כלול') : (isBase ? '₪' + linePrice.toLocaleString() : '+₪' + linePrice.toLocaleString());
+        const qtyControl = (isSelected && (item.price > 0 || isBase))
+          ? `<span class="cfg-tile-qty" onclick="event.stopPropagation()">×<input type="number" min="1" value="${qty}" oninput="setStepcraftItemQty('${item.id}', this.value)"></span>`
+          : '';
         return `<div class="cfg-tile ${isSelected ? 'selected' : ''}" data-item-id="${item.id}" onclick="${onSelect}('${item.id}')">
           <div class="cfg-tile-top">
             <span class="cfg-tile-name">${item.name}</span>
@@ -2161,7 +2342,10 @@
           <div class="cfg-tile-desc">${item.desc}</div>
           <div class="cfg-tile-bottom">
             <span class="cfg-tile-price">${priceLabel}</span>
-            <span class="cfg-tile-indicator ${isMulti ? 'cfg-checkbox-indicator' : ''}"></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              ${qtyControl}
+              <span class="cfg-tile-indicator ${isMulti ? 'cfg-checkbox-indicator' : ''}"></span>
+            </span>
           </div>
         </div>`;
       }).join('');
@@ -2274,9 +2458,12 @@
       const selectedAddons = STEPCRAFT_DATA.addons.filter(a => cfgState.addons.includes(a.id) && isStepcraftItemCompatible(a, cfgState.series, curModel.id));
 
       const tablePrice = (curModel.id === 'm1400' && table.id === 'table_tslot') ? 0 : getStepcraftItemEffectivePrice(table, curModel.id);
-      let total = curModel.price + spindle.price + tablePrice + assembly.price;
-      selectedTools.forEach(t => total += getStepcraftItemEffectivePrice(t, curModel.id));
-      selectedAddons.forEach(a => total += getStepcraftItemEffectivePrice(a, curModel.id));
+      let total = (curModel.price * getStepcraftItemQty(curModel.id))
+        + (spindle.price * getStepcraftItemQty(spindle.id))
+        + (tablePrice * getStepcraftItemQty(table.id))
+        + (assembly.price * getStepcraftItemQty(assembly.id));
+      selectedTools.forEach(t => total += getStepcraftItemEffectivePrice(t, curModel.id) * getStepcraftItemQty(t.id));
+      selectedAddons.forEach(a => total += getStepcraftItemEffectivePrice(a, curModel.id) * getStepcraftItemQty(a.id));
       return total;
     }
 
@@ -2300,7 +2487,8 @@
         id: newId,
         label: 'תוספת ושדרוג',
         desc: '',
-        price: 0
+        price: 0,
+        qty: 1
       });
       renderManualExtrasUI();
       recalcPricesWithExtras();
@@ -2319,8 +2507,18 @@
       if (item) {
         if (field === 'price') {
           item.price = parseFloat(value.toString().replace(/[^0-9.]/g, '')) || 0;
+        } else if (field === 'qty') {
+          item.qty = Math.max(1, parseInt(value, 10) || 1);
         } else {
           item[field] = value;
+        }
+        const totalEl = document.getElementById('extraTotal_' + id);
+        if (totalEl) {
+          const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+          const lineTotal = (parseFloat(item.price) || 0) * qty;
+          totalEl.textContent = item.price > 0
+            ? (qty > 1 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') + ' (' + qty + '×)' : '+ ₪ ' + lineTotal.toLocaleString('he-IL'))
+            : 'ללא עלות';
         }
       }
       recalcPricesWithExtras();
@@ -2328,7 +2526,11 @@
     }
 
     function calculateManualExtrasTotal() {
-      return manualExtras.reduce((sum, item) => sum + (parseFloat(item.price) || 0), 0);
+      return manualExtras.reduce((sum, item) => {
+        const unit = parseFloat(item.price) || 0;
+        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+        return sum + (unit * qty);
+      }, 0);
     }
 
     function renderManualExtrasUI() {
@@ -2338,20 +2540,29 @@
         container.innerHTML = '<div style="font-size: 12px; color: #8993a4; text-align: center; padding: 10px; border: 1px dashed #dfe1e6; border-radius: 4px;">אין תוספות מותאמות כרגע. לחץ על "+ הוסף שורה" כדי להוסיף.</div>';
         return;
       }
-      container.innerHTML = manualExtras.map((item, idx) => `
+      container.innerHTML = manualExtras.map((item, idx) => {
+        const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+        const lineTotal = (parseFloat(item.price) || 0) * qty;
+        const totalLabel = item.price > 0
+          ? (qty > 1 ? `+ ₪ ${lineTotal.toLocaleString('he-IL')} (${qty}×)` : `+ ₪ ${lineTotal.toLocaleString('he-IL')}`)
+          : 'ללא עלות';
+        return `
         <div style="background: #fafbfc; border: 1px solid #dfe1e6; border-radius: 6px; padding: 8px; position: relative;">
           <div style="display: flex; gap: 6px; margin-bottom: 6px; align-items: center;">
             <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; width: 40%; font-weight: 600;" value="${escapeHtml(item.label)}" placeholder="כותרת (למשל: ציר רביעי)" oninput="updateManualExtra('${item.id}', 'label', this.value)">
             <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; flex: 1;" value="${escapeHtml(item.desc)}" placeholder="תיאור מפורט" oninput="updateManualExtra('${item.id}', 'desc', this.value)">
             <button type="button" onclick="removeManualExtra('${item.id}')" style="background: #ffebe6; color: #de350b; border: 1px solid #ffbdad; border-radius: 4px; padding: 3px 7px; cursor: pointer; font-size: 12px; font-weight: bold;" title="מחק שורה">✕</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
             <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">מחיר (₪):</label>
-            <input type="number" class="form-control" style="font-size: 12px; padding: 3px 6px; width: 110px; text-align: left; direction: ltr;" value="${item.price || ''}" placeholder="0" oninput="updateManualExtra('${item.id}', 'price', this.value)">
-            <span style="font-size: 11px; color: #0052cc; font-weight: 600;">${item.price > 0 ? '+ ₪ ' + item.price.toLocaleString('he-IL') : 'ללא עלות'}</span>
+            <input type="number" class="form-control" style="font-size: 12px; padding: 3px 6px; width: 95px; text-align: left; direction: ltr;" value="${item.price || ''}" placeholder="0" oninput="updateManualExtra('${item.id}', 'price', this.value)">
+            <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">כמות:</label>
+            <input type="number" class="form-control" min="1" style="font-size: 12px; padding: 3px 6px; width: 58px; text-align: center; direction: ltr;" value="${qty}" oninput="updateManualExtra('${item.id}', 'qty', this.value)">
+            <span id="extraTotal_${item.id}" style="font-size: 11px; color: #0052cc; font-weight: 600;">${totalLabel}</span>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function escapeHtml(str) {
@@ -2366,9 +2577,12 @@
       } else {
         const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
         const basePrice = (m && m.defaultPrice) ? m.defaultPrice : 0;
+        const machineTotal = basePrice * catalogMachineQty;
         const optList = getSelectedCatalogOptionData();
-        const optPrice = Array.isArray(optList) ? optList.reduce((sum, o) => sum + (o.price || 0), 0) : ((optList && optList.price) || 0);
-        const total = basePrice + optPrice + extrasTotal;
+        const optPrice = Array.isArray(optList)
+          ? optList.reduce((sum, o) => sum + (o.price || 0) * getCatalogOptionQty(o.id), 0)
+          : ((optList && optList.price) || 0);
+        const total = machineTotal + optPrice + extrasTotal;
         if (total > 0) {
           document.getElementById('customPrice').value = total.toLocaleString('he-IL');
           const pct = parseInt(document.getElementById('discountPercent').value) || 0;
@@ -2425,9 +2639,12 @@
     function setDefaultPrice(machine) {
       const extrasTotal = calculateManualExtrasTotal();
       const basePrice = (machine && machine.defaultPrice) ? machine.defaultPrice : 0;
+      const machineTotal = basePrice * catalogMachineQty;
       const optList = getSelectedCatalogOptionData();
-      const optPrice = Array.isArray(optList) ? optList.reduce((sum, o) => sum + (o.price || 0), 0) : ((optList && optList.price) || 0);
-      const total = basePrice + optPrice + extrasTotal;
+      const optPrice = Array.isArray(optList)
+        ? optList.reduce((sum, o) => sum + (o.price || 0) * getCatalogOptionQty(o.id), 0)
+        : ((optList && optList.price) || 0);
+      const total = machineTotal + optPrice + extrasTotal;
       if (total > 0) {
         document.getElementById('customPrice').value = total.toLocaleString('he-IL');
         document.getElementById('discountPercent').value = '0';
@@ -2539,7 +2756,7 @@
         badgesSection.style.display = 'none';
         const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
         if (!m) return;
-        titleEl.textContent = m.title;
+        titleEl.textContent = catalogMachineQty > 1 ? `${m.title} (×${catalogMachineQty})` : m.title;
         imgEl.src = m.image || 'assets/fritech-logo-mark.png';
 
         const shortDesc = (m.shortDescription || '').trim();
@@ -2578,13 +2795,32 @@
           });
         }
 
+        // Machine base price row at the bottom of tech specs, before upgrades
+        const machineUnitPrice = (m && m.defaultPrice) ? m.defaultPrice : 0;
+        if (machineUnitPrice > 0) {
+          const machineLineTotal = machineUnitPrice * catalogMachineQty;
+          const qtyDetail = catalogMachineQty > 1
+            ? ` (×${catalogMachineQty} · ₪ ${machineUnitPrice.toLocaleString('he-IL')} ליח')`
+            : '';
+          const trMachinePrice = document.createElement('tr');
+          trMachinePrice.className = 'machine-price-row';
+          trMachinePrice.innerHTML = `<td class="label-col">מחיר המכונה</td><td class="value-col">${escapeHtml(m.title)}${escapeHtml(qtyDetail)}</td><td class="price-col">₪ ${machineLineTotal.toLocaleString('he-IL')}</td>`;
+          tableBody.appendChild(trMachinePrice);
+        }
+
 // Selected Catalog Options / Variations (multiple selections support)
         const selectedOpts = getSelectedCatalogOptionData();
         const optArray = Array.isArray(selectedOpts) ? selectedOpts : (selectedOpts ? [selectedOpts] : []);
         optArray.forEach(optItem => {
           const tr = document.createElement('tr');
-          const priceLabel = optItem.price > 0 ? '+ ₪ ' + optItem.price.toLocaleString('he-IL') : 'כלול';
-          tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(optItem.name || optItem.label)}</td><td class="value-col">${escapeHtml(optItem.desc || "")}</td><td class="price-col">${priceLabel}</td>`;
+          const qty = getCatalogOptionQty(optItem.id);
+          const unitPrice = optItem.price || 0;
+          const lineTotal = unitPrice * qty;
+          const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+          const qtyBadge = qty > 1 ? ` (×${qty})` : '';
+          const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
+          const descText = [optItem.desc || '', unitNote].filter(Boolean).join('').trim();
+          tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(optItem.name || optItem.label)}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceLabel}</td>`;
           tableBody.appendChild(tr);
         });
 
@@ -2592,8 +2828,14 @@
         if (manualExtras.length) {
           manualExtras.forEach(extra => {
             const tr = document.createElement('tr');
-            const priceLabel = extra.price > 0 ? '+ ₪ ' + parseFloat(extra.price).toLocaleString('he-IL') : 'כלול';
-            tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(extra.label || 'שדרוג / תוספת')}</td><td class="value-col">${escapeHtml(extra.desc || '')}</td><td class="price-col">${priceLabel}</td>`;
+            const qty = Math.max(1, parseInt(extra.qty, 10) || 1);
+            const unitPrice = parseFloat(extra.price) || 0;
+            const lineTotal = unitPrice * qty;
+            const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+            const qtyBadge = qty > 1 ? ` (×${qty})` : '';
+            const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
+            const descText = [extra.desc || '', unitNote].filter(Boolean).join('').trim();
+            tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(extra.label || 'שדרוג / תוספת')}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceLabel}</td>`;
             tableBody.appendChild(tr);
           });
         }
@@ -2609,7 +2851,8 @@
         const selectedTools = STEPCRAFT_DATA.tools.filter(t => cfgState.tools.includes(t.id) && isStepcraftItemCompatible(t, cfgState.series, curModel.id));
         const selectedAddons = STEPCRAFT_DATA.addons.filter(a => cfgState.addons.includes(a.id) && isStepcraftItemCompatible(a, cfgState.series, curModel.id));
 
-        titleEl.textContent = `${curModel.name} · מערכת CNC מודולרית תוצרת גרמניה`;
+        const modelQty = getStepcraftItemQty(curModel.id);
+        titleEl.textContent = `${curModel.name}${modelQty > 1 ? ` (×${modelQty})` : ''} · מערכת CNC מודולרית תוצרת גרמניה`;
         imgEl.src = curModel.img;
 
         const modelDesc = (curModel.desc || '').trim();
@@ -2636,29 +2879,32 @@
 
         // 1. Base Machine
         items.push({
-          label: 'שלדת בסיס ומבנה מכני',
-          val: `${curModel.name} (שטח נטו: ${curModel.area}, מהלך Z: ${curModel.zTravel})`,
-          price: '₪ ' + curModel.price.toLocaleString('he-IL')
+          label: 'שלדת בסיס ומבנה מכני' + (modelQty > 1 ? ` (×${modelQty})` : ''),
+          val: `${curModel.name} (שטח נטו: ${curModel.area}, מהלך Z: ${curModel.zTravel})${modelQty > 1 ? ` [₪ ${curModel.price.toLocaleString('he-IL')} ליח']` : ''}`,
+          price: '₪ ' + (curModel.price * modelQty).toLocaleString('he-IL')
         });
 
         // 2. Spindle
         const spindleDesc = (spindle.desc || '').trim();
+        const spindleQty = getStepcraftItemQty(spindle.id);
         items.push({
-          label: 'מנוע כרסום / ספינדל',
-          val: spindleDesc
+          label: 'מנוע כרסום / ספינדל' + (spindleQty > 1 ? ` (×${spindleQty})` : ''),
+          val: (spindleDesc
             ? `${spindle.name} - ${spindleDesc}`
-            : spindle.name + (spindle.price === 0 ? ' (ללא כרסום)' : ' (מהירות מבוקרת עד 25,000 סל"ד)'),
-          price: spindle.price === 0 ? 'כלול' : '+ ₪ ' + spindle.price.toLocaleString('he-IL')
+            : spindle.name + (spindle.price === 0 ? ' (ללא כרסום)' : ' (מהירות מבוקרת עד 25,000 סל"ד)'))
+            + (spindleQty > 1 && spindle.price > 0 ? ` [₪ ${spindle.price.toLocaleString('he-IL')} ליח']` : ''),
+          price: spindle.price === 0 ? 'כלול' : '+ ₪ ' + (spindle.price * spindleQty).toLocaleString('he-IL')
         });
 
         // 3. Multi-tool heads (each on its own line)
         if (selectedTools.length) {
           selectedTools.forEach((tool, tIdx) => {
             const toolPrice = getStepcraftItemEffectivePrice(tool, curModel.id);
+            const toolQty = getStepcraftItemQty(tool.id);
             items.push({
-              label: tIdx === 0 ? 'ראש עבודה מתחלף' : 'ראש עבודה נוסף',
-              val: formatWithDesc(tool.name, tool.desc),
-              price: toolPrice === 0 ? 'כלול' : '+ ₪ ' + toolPrice.toLocaleString('he-IL')
+              label: (tIdx === 0 ? 'ראש עבודה מתחלף' : 'ראש עבודה נוסף') + (toolQty > 1 ? ` (×${toolQty})` : ''),
+              val: formatWithDesc(tool.name, tool.desc) + (toolQty > 1 && toolPrice > 0 ? ` [₪ ${toolPrice.toLocaleString('he-IL')} ליח']` : ''),
+              price: toolPrice === 0 ? 'כלול' : '+ ₪ ' + (toolPrice * toolQty).toLocaleString('he-IL')
             });
           });
         }
@@ -2666,38 +2912,45 @@
         // 4. Table
         const isTslotIncluded = (curModel.id === 'm1400' && table.id === 'table_tslot');
         const tableEffectivePrice = isTslotIncluded ? 0 : getStepcraftItemEffectivePrice(table, curModel.id);
+        const tableQty = getStepcraftItemQty(table.id);
         items.push({
-          label: 'משטח עבודה וקיבוע',
-          val: formatWithDesc(table.name, table.desc, isTslotIncluded ? ' (כלול ב-Ultimate)' : ''),
-          price: tableEffectivePrice === 0 ? 'כלול' : '+ ₪ ' + tableEffectivePrice.toLocaleString('he-IL')
+          label: 'משטח עבודה וקיבוע' + (tableQty > 1 ? ` (×${tableQty})` : ''),
+          val: formatWithDesc(table.name, table.desc, isTslotIncluded ? ' (כלול ב-Ultimate)' : '') + (tableQty > 1 && tableEffectivePrice > 0 ? ` [₪ ${tableEffectivePrice.toLocaleString('he-IL')} ליח']` : ''),
+          price: tableEffectivePrice === 0 ? 'כלול' : '+ ₪ ' + (tableEffectivePrice * tableQty).toLocaleString('he-IL')
         });
 
         // 5. Addons (each on its own line)
         if (selectedAddons.length) {
           selectedAddons.forEach(addon => {
             const addonPrice = getStepcraftItemEffectivePrice(addon, curModel.id);
+            const addonQty = getStepcraftItemQty(addon.id);
             items.push({
-              label: 'שדרוג מערכת',
-              val: formatWithDesc(addon.name, addon.desc),
-              price: addonPrice === 0 ? 'כלול' : '+ ₪ ' + addonPrice.toLocaleString('he-IL')
+              label: 'שדרוג מערכת' + (addonQty > 1 ? ` (×${addonQty})` : ''),
+              val: formatWithDesc(addon.name, addon.desc) + (addonQty > 1 && addonPrice > 0 ? ` [₪ ${addonPrice.toLocaleString('he-IL')} ליח']` : ''),
+              price: addonPrice === 0 ? 'כלול' : '+ ₪ ' + (addonPrice * addonQty).toLocaleString('he-IL')
             });
           });
         }
 
         // 6. Assembly & calibration
+        const asmQty = getStepcraftItemQty(assembly.id);
         items.push({
-          label: 'שירות ואספקה',
-          val: formatWithDesc(assembly.name, assembly.desc),
-          price: assembly.price === 0 ? 'כלול (קיט)' : '+ ₪ ' + assembly.price.toLocaleString('he-IL')
+          label: 'שירות ואספקה' + (asmQty > 1 ? ` (×${asmQty})` : ''),
+          val: formatWithDesc(assembly.name, assembly.desc) + (asmQty > 1 && assembly.price > 0 ? ` [₪ ${assembly.price.toLocaleString('he-IL')} ליח']` : ''),
+          price: assembly.price === 0 ? 'כלול (קיט)' : '+ ₪ ' + (assembly.price * asmQty).toLocaleString('he-IL')
         });
 
         // 7. Manual Extras
         if (manualExtras.length) {
           manualExtras.forEach(extra => {
-            const priceLabel = extra.price > 0 ? '+ ₪ ' + parseFloat(extra.price).toLocaleString('he-IL') : 'כלול';
+            const qty = Math.max(1, parseInt(extra.qty, 10) || 1);
+            const unitPrice = parseFloat(extra.price) || 0;
+            const lineTotal = unitPrice * qty;
+            const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+            const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
             items.push({
-              label: '⭐ ' + (extra.label || 'שדרוג מיוחד'),
-              val: extra.desc || '',
+              label: '⭐ ' + (extra.label || 'שדרוג מיוחד') + (qty > 1 ? ` (×${qty})` : ''),
+              val: [(extra.desc || ''), unitNote].filter(Boolean).join('').trim(),
               price: priceLabel
             });
           });
