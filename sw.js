@@ -1,4 +1,4 @@
-const APP_CACHE = 'fritech-pdf-app-v2-8';
+const APP_CACHE = 'fritech-pdf-app-v2-9';
 const IMG_CACHE = 'fritech-pdf-images-v1';
 
 const PRECACHE_URLS = [
@@ -58,8 +58,24 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
 
-  // Same-origin: cache-first for fast offline app shell
+  // Same-origin: network-first for HTML navigations so updates apply immediately on refresh,
+  // cache-first for static assets/fonts/scripts for fast offline app shell
   if (url.origin === self.location.origin) {
+    if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+      event.respondWith(
+        fetch(req)
+          .then((res) => {
+            if (res && res.status === 200) {
+              const copy = res.clone();
+              caches.open(APP_CACHE).then((cache) => cache.put(req, copy));
+            }
+            return res;
+          })
+          .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+      );
+      return;
+    }
+
     event.respondWith(
       caches.match(req).then((cached) => {
         if (cached) return cached;
