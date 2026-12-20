@@ -3121,10 +3121,13 @@
           arr[idx] = entry.machine;
         }
       });
-      // 3. Apply additions
+      // 3. Apply additions (upsert if already present in base data.js)
       delta.added.forEach(entry => {
         const arr = getCategoryArrayByKey(entry.category);
-        if (!arr.some(m => m.id === entry.machine.id)) {
+        const existingIdx = arr.findIndex(m => m.id === entry.machine.id);
+        if (existingIdx !== -1) {
+          arr[existingIdx] = entry.machine;
+        } else {
           arr.push(entry.machine);
         }
       });
@@ -3506,9 +3509,12 @@
 
       const delta = getStoredCatalogDelta();
       const addedIdx = delta.added.findIndex(a => a.category === cat && a.machine.id === m.id);
+      const baseArr = cat === 'co2' ? BASE_CO2_DATA : (cat === 'fiber' ? BASE_FIBER_DATA : BASE_CNC_DATA);
+      const inBase = Array.isArray(baseArr) && baseArr.some(b => b.id === m.id);
       if (addedIdx !== -1) {
         delta.added.splice(addedIdx, 1);
-      } else {
+      }
+      if (addedIdx === -1 || inBase) {
         delete delta.edited[`${cat}:${m.id}`];
         if (!delta.deleted.some(d => d.category === cat && d.id === m.id)) {
           delta.deleted.push({ category: cat, id: m.id });

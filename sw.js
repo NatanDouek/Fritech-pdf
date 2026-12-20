@@ -1,4 +1,4 @@
-const APP_CACHE = 'fritech-pdf-app-v2-9';
+const APP_CACHE = 'fritech-pdf-app-v2-10';
 const IMG_CACHE = 'fritech-pdf-images-v1';
 
 const PRECACHE_URLS = [
@@ -19,6 +19,8 @@ const PRECACHE_URLS = [
   './assets/stepcraft-m1000.jpg',
   './assets/stepcraft-m1400.jpg',
   './assets/Laguna Smartshop.jpg',
+  './assets/sn-3020-fiber.jpg',
+  './assets/lxshow-lx1390m.jpg',
   './assets/fonts/fonts.css',
   './assets/fonts/font-1.woff2',
   './assets/fonts/font-2.woff2',
