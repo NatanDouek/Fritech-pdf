@@ -1,4 +1,4 @@
-const APP_CACHE = 'fritech-pdf-app-v2-10';
+const APP_CACHE = 'fritech-pdf-app-v2-11';
 const IMG_CACHE = 'fritech-pdf-images-v1';
 
 const PRECACHE_URLS = [

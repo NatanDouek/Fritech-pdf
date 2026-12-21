@@ -777,6 +777,215 @@
       background: #fff;
     }
 
+    /* PER-LINE DISCOUNT CONTROLS & PDF PRICE CELLS */
+    .line-discount-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .disc-input-inline {
+      width: 46px;
+      padding: 2px 4px;
+      border: 1px solid #c1c7d0;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+      color: #172b4d;
+    }
+
+    .disc-input-inline.has-disc {
+      border-color: #ff8f73;
+      background: #fff5f2;
+      color: #bf2600;
+    }
+
+    .disc-unit {
+      font-size: 11px;
+      color: #5e6c84;
+      font-weight: 700;
+    }
+
+    .btn-free-pill {
+      padding: 2px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      border: 1px solid #c1c7d0;
+      background: #f4f5f7;
+      color: #42526e;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .btn-free-pill:hover {
+      background: #ebecf0;
+      border-color: #97a0af;
+    }
+
+    .btn-free-pill.active {
+      background: #e3fcef;
+      color: #006644;
+      border-color: #57d9a3;
+    }
+
+    .cfg-tile-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(9, 30, 66, 0.12);
+    }
+
+    .cfg-tile-disc {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      color: #5e6c84;
+      font-weight: 700;
+    }
+
+    .cfg-tile-disc input {
+      width: 38px;
+      padding: 1px 3px;
+      border: 1px solid #c1c7d0;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+      color: #172b4d;
+    }
+
+    .cfg-tile-disc input.has-disc {
+      border-color: #ff8f73;
+      background: #fff5f2;
+      color: #bf2600;
+    }
+
+    .line-discounts-toggle-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid #c1d3ee;
+      background: #f4f7fb;
+      color: #0052cc;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+    }
+
+    .line-discounts-toggle-btn:hover {
+      background: #e6effc;
+    }
+
+    .line-discounts-toggle-btn.has-active {
+      background: #fff5f2;
+      border-color: #ff8f73;
+      color: #bf2600;
+    }
+
+    .line-discounts-box {
+      margin-top: 8px;
+      background: #f8fafc;
+      border: 1px solid #d0d8e8;
+      border-radius: 7px;
+      padding: 9px 10px;
+    }
+
+    .line-discounts-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 5px 0;
+      border-bottom: 1px solid #ebecf0;
+      font-size: 12px;
+    }
+
+    .line-discounts-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .line-discounts-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .line-discounts-title {
+      font-weight: 700;
+      color: #172b4d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .line-discounts-sub {
+      font-size: 11px;
+      color: #5e6c84;
+    }
+
+    .ds-price-discounted {
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 5px;
+      direction: rtl;
+      white-space: nowrap;
+    }
+
+    .ds-price-orig {
+      text-decoration: line-through;
+      color: #8993a4;
+      font-size: 11.5px;
+      font-weight: 600;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .ds-price-final {
+      color: #0052cc;
+      font-weight: 800;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .ds-price-free {
+      color: #00875a;
+      font-weight: 800;
+    }
+
+    .ds-price-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #bf2600;
+      background: #ffebe6;
+      padding: 0 4px;
+      border-radius: 3px;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .ds-price-badge.is-free {
+      color: #006644;
+      background: #e3fcef;
+    }
+
     /* BADGES SECTION IN DATASHEET */
     .ds-badges-area {
       display: flex;
@@ -1440,12 +1649,21 @@
             <!-- Populated via JS -->
           </select>
         </div>
-        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; background: #f4f5f7; padding: 6px 10px; border-radius: 6px; border: 1px solid #dfe1e6;">
-          <label for="catalogMachineQty" style="margin: 0; font-size: 12.5px; font-weight: 600;">כמות מכונות:</label>
-          <div class="qty-stepper">
-            <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(-1)" title="הפחת כמות">-</button>
-            <input type="number" id="catalogMachineQty" class="qty-input-inline" min="1" value="1" oninput="setCatalogMachineQty(this.value)">
-            <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(1)" title="הוסף כמות">+</button>
+        <div class="form-group" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; background: #f4f5f7; padding: 6px 10px; border-radius: 6px; border: 1px solid #dfe1e6;">
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <label for="catalogMachineQty" style="margin: 0; font-size: 12.5px; font-weight: 600;">כמות מכונות:</label>
+            <div class="qty-stepper">
+              <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(-1)" title="הפחת כמות">-</button>
+              <input type="number" id="catalogMachineQty" class="qty-input-inline" min="1" value="1" oninput="setCatalogMachineQty(this.value)">
+              <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(1)" title="הוסף כמות">+</button>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 5px;">
+            <label for="catalogMachineDiscount" style="margin: 0; font-size: 12px; font-weight: 600; color: #5e6c84;">הנחה למכונה:</label>
+            <div class="line-discount-ctrl">
+              <input type="number" id="catalogMachineDiscount" class="disc-input-inline" min="0" max="100" step="1" value="0" oninput="setCatalogMachineDiscount(this.value, 'inline')">
+              <span class="disc-unit">%</span>
+            </div>
           </div>
         </div>
         <!-- Dynamic Machine Variations / Options (e.g. 4th axis) -->
@@ -1537,14 +1755,22 @@
         </div>
 
         <div class="form-group">
-          <label for="discountPercent">הנחה באחוזים:</label>
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; gap: 6px; flex-wrap: wrap;">
+            <label for="discountPercent" style="margin: 0;">הנחה כללית (%):</label>
+            <button type="button" id="btnToggleLineDiscounts" class="line-discounts-toggle-btn" onclick="toggleLineDiscountsPanel()">
+              🎯 הנחה לשורות ספציפיות
+            </button>
+          </div>
           <div style="display: flex; align-items: center; gap: 8px;">
             <input type="number" id="discountPercent" class="form-control" min="0" max="100" value="0" step="1" style="width: 90px;" oninput="applyDiscount()">
             <span style="font-size: 13px; color: #5e6c84;">%</span>
+            <span style="font-size: 11px; color: #6b778c;">(על כלל ההצעה)</span>
+          </div>
+          <div id="lineDiscountsPanel" class="line-discounts-box" style="display: none;">
+            <!-- Populated dynamically with active priced lines -->
           </div>
         </div>
 
-        <div class="form-group">
         <div class="form-group">
           <label for="finalPrice">מחיר מוצע ללקוח (ללא מע"מ):</label>
           <input type="text" id="finalPrice" class="form-control" placeholder="מחיר סופי ללקוח" oninput="onFinalPriceInput()">
@@ -2028,16 +2254,72 @@
       tableId: 'table_tslot',
       addons: ['addon_probe', 'addon_software'],
       assemblyId: 'asm_assembled_M',
-      qtys: {}
+      qtys: {},
+      discounts: {}
     };
 
     let catalogMachineQty = 1;
+    let catalogMachineDiscount = 0;
     let selectedCatalogOptionQtys = {};
+    let selectedCatalogOptionDiscounts = {};
+    let isLineDiscountsPanelOpen = false;
+
+    function clampDiscountPct(val) {
+      const num = parseFloat(val);
+      if (isNaN(num) || num <= 0) return 0;
+      if (num >= 100) return 100;
+      return Math.round(num * 100) / 100;
+    }
+
+    function calcDiscountedLineTotal(gross, discountPct) {
+      const g = Math.max(0, parseFloat(gross) || 0);
+      const pct = clampDiscountPct(discountPct);
+      if (g === 0 || pct <= 0) return Math.round(g);
+      if (pct >= 100) return 0;
+      return Math.round(g * (1 - pct / 100));
+    }
+
+    function formatSidebarLinePriceHtml(gross, pct, isBase = false, qtySuffix = '', zeroText = 'כלול') {
+      const g = Math.max(0, parseFloat(gross) || 0);
+      if (g <= 0) return zeroText;
+      const cPct = clampDiscountPct(pct);
+      const prefix = isBase ? '₪' : '+₪';
+      if (cPct <= 0) {
+        return `${prefix}${Math.round(g).toLocaleString('he-IL')}${qtySuffix}`;
+      }
+      const net = calcDiscountedLineTotal(g, cPct);
+      if (cPct >= 100) {
+        return `<span style="text-decoration:line-through;color:#8993a4;font-weight:500;margin-left:4px;">₪${Math.round(g).toLocaleString('he-IL')}</span><span style="color:#00875a;font-weight:800;">ללא עלות (-100%)</span>`;
+      }
+      return `<span style="text-decoration:line-through;color:#8993a4;font-weight:500;margin-left:4px;">₪${Math.round(g).toLocaleString('he-IL')}</span><span>${prefix}${net.toLocaleString('he-IL')}</span> <span style="color:#bf2600;font-size:0.9em;">(-${cPct}%)</span>${qtySuffix}`;
+    }
+
+    function formatDatasheetLinePriceHtml(unitPrice, qty, pct, isBase = false, zeroLabel = 'כלול') {
+      const gross = (parseFloat(unitPrice) || 0) * Math.max(1, parseInt(qty, 10) || 1);
+      if (gross <= 0) return escapeHtml(zeroLabel);
+      const cPct = clampDiscountPct(pct);
+      const prefix = isBase ? '₪ ' : '+ ₪ ';
+      if (cPct <= 0) {
+        return escapeHtml(prefix + Math.round(gross).toLocaleString('he-IL'));
+      }
+      const net = calcDiscountedLineTotal(gross, cPct);
+      if (cPct >= 100) {
+        return `<div class="ds-price-discounted"><span class="ds-price-orig">₪ ${Math.round(gross).toLocaleString('he-IL')}</span><span class="ds-price-free">ללא עלות</span><span class="ds-price-badge is-free">-100%</span></div>`;
+      }
+      return `<div class="ds-price-discounted"><span class="ds-price-orig">₪ ${Math.round(gross).toLocaleString('he-IL')}</span><span class="ds-price-final">${escapeHtml(prefix + net.toLocaleString('he-IL'))}</span><span class="ds-price-badge">-${cPct}%</span></div>`;
+    }
 
     function resetCatalogMachineQty() {
       catalogMachineQty = 1;
+      catalogMachineDiscount = 0;
+      selectedCatalogOptionDiscounts = {};
       const qtyEl = document.getElementById('catalogMachineQty');
       if (qtyEl) qtyEl.value = '1';
+      const discEl = document.getElementById('catalogMachineDiscount');
+      if (discEl) {
+        discEl.value = '0';
+        discEl.classList.remove('has-disc');
+      }
     }
 
     function setCatalogMachineQty(val) {
@@ -2054,58 +2336,133 @@
       setCatalogMachineQty(catalogMachineQty + delta);
     }
 
+    function setCatalogMachineDiscount(val, source) {
+      catalogMachineDiscount = clampDiscountPct(val);
+      const discEl = document.getElementById('catalogMachineDiscount');
+      if (discEl) {
+        if (source !== 'inline') discEl.value = String(catalogMachineDiscount);
+        discEl.classList.toggle('has-disc', catalogMachineDiscount > 0);
+      }
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      updatePreview();
+    }
+
     function getCatalogOptionQty(optId) {
       return Math.max(1, parseInt(selectedCatalogOptionQtys[optId], 10) || 1);
+    }
+
+    function getCatalogOptionDiscount(optId) {
+      return clampDiscountPct(selectedCatalogOptionDiscounts[optId] || 0);
+    }
+
+    function refreshCatalogOptionInlineDisplay(optId, source) {
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
+      if (!opt) return;
+      const qty = getCatalogOptionQty(optId);
+      const disc = getCatalogOptionDiscount(optId);
+      const totalEl = document.getElementById('optTotal_' + optId);
+      if (totalEl) {
+        totalEl.innerHTML = opt.price > 0
+          ? formatSidebarLinePriceHtml(opt.price * qty, disc, false, '', 'כלול')
+          : 'כלול';
+      }
+      const discInput = document.getElementById('optDisc_' + optId);
+      if (discInput) {
+        if (source !== 'inline') discInput.value = String(disc);
+        discInput.classList.toggle('has-disc', disc > 0);
+      }
+      const freeBtn = document.getElementById('optFreeBtn_' + optId);
+      if (freeBtn) {
+        freeBtn.classList.toggle('active', disc >= 100);
+      }
     }
 
     function setCatalogOptionQty(optId, val) {
       const qty = Math.max(1, parseInt(val, 10) || 1);
       selectedCatalogOptionQtys[optId] = qty;
-      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
-      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
-      const totalEl = document.getElementById('optTotal_' + optId);
-      if (totalEl && opt) {
-        totalEl.textContent = opt.price > 0 ? `+₪${(opt.price * qty).toLocaleString("he-IL")}` : "כלול";
-      }
+      refreshCatalogOptionInlineDisplay(optId, 'inline');
       recalcPricesWithExtras();
       updatePreview();
+    }
+
+    function setCatalogOptionDiscount(optId, val, source) {
+      selectedCatalogOptionDiscounts[optId] = clampDiscountPct(val);
+      refreshCatalogOptionInlineDisplay(optId, source);
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      updatePreview();
+    }
+
+    function toggleCatalogOptionFree(optId) {
+      const next = getCatalogOptionDiscount(optId) >= 100 ? 0 : 100;
+      setCatalogOptionDiscount(optId, next, 'button');
     }
 
     function getStepcraftItemQty(itemId) {
       return Math.max(1, parseInt((cfgState.qtys && cfgState.qtys[itemId]) || 1, 10) || 1);
     }
 
+    function getStepcraftItemDiscount(itemId) {
+      return clampDiscountPct((cfgState.discounts && cfgState.discounts[itemId]) || 0);
+    }
+
+    function refreshStepcraftTileDisplay(itemId, source) {
+      const tile = document.querySelector(`.cfg-tile[data-item-id="${itemId}"]`);
+      if (!tile) return;
+      const allItems = [
+        ...(STEPCRAFT_DATA.models[cfgState.series] || []),
+        ...STEPCRAFT_DATA.spindles,
+        ...STEPCRAFT_DATA.tools,
+        ...STEPCRAFT_DATA.tables,
+        ...STEPCRAFT_DATA.addons,
+        ...STEPCRAFT_DATA.assembly
+      ];
+      const found = allItems.find(x => x.id === itemId);
+      if (!found) return;
+      const isBase = found.series !== undefined;
+      const unit = (cfgState.modelId === 'm1400' && found.id === 'table_tslot')
+        ? 0
+        : getStepcraftItemEffectivePrice(found, cfgState.modelId);
+      const qty = getStepcraftItemQty(itemId);
+      const disc = getStepcraftItemDiscount(itemId);
+      const lineGross = unit * qty;
+      const priceEl = tile.querySelector('.cfg-tile-price');
+      if (priceEl) {
+        priceEl.innerHTML = unit === 0
+          ? (isBase ? '' : 'כלול')
+          : formatSidebarLinePriceHtml(lineGross, disc, isBase, '', 'כלול');
+      }
+      const discInput = tile.querySelector('.cfg-tile-disc input');
+      if (discInput) {
+        if (source !== 'inline') discInput.value = String(disc);
+        discInput.classList.toggle('has-disc', disc > 0);
+      }
+      const freeBtn = tile.querySelector('.btn-free-pill');
+      if (freeBtn) {
+        freeBtn.classList.toggle('active', disc >= 100);
+      }
+    }
+
     function setStepcraftItemQty(itemId, val) {
       if (!cfgState.qtys) cfgState.qtys = {};
       const qty = Math.max(1, parseInt(val, 10) || 1);
       cfgState.qtys[itemId] = qty;
-      const tile = document.querySelector(`.cfg-tile[data-item-id="${itemId}"]`);
-      if (tile) {
-        const priceEl = tile.querySelector('.cfg-tile-price');
-        if (priceEl) {
-          const allItems = [
-            ...(STEPCRAFT_DATA.models[cfgState.series] || []),
-            ...STEPCRAFT_DATA.spindles,
-            ...STEPCRAFT_DATA.tools,
-            ...STEPCRAFT_DATA.tables,
-            ...STEPCRAFT_DATA.addons,
-            ...STEPCRAFT_DATA.assembly
-          ];
-          const found = allItems.find(x => x.id === itemId);
-          if (found) {
-            const isBase = found.series !== undefined;
-            const unit = (cfgState.modelId === 'm1400' && found.id === 'table_tslot')
-              ? 0
-              : getStepcraftItemEffectivePrice(found, cfgState.modelId);
-            const linePrice = unit * qty;
-            priceEl.textContent = unit === 0
-              ? (isBase ? '' : 'כלול')
-              : (isBase ? '₪' + linePrice.toLocaleString() : '+₪' + linePrice.toLocaleString());
-          }
-        }
-      }
+      refreshStepcraftTileDisplay(itemId, 'inline');
       setStepcraftPrice();
       updatePreview();
+    }
+
+    function setStepcraftItemDiscount(itemId, val, source) {
+      if (!cfgState.discounts) cfgState.discounts = {};
+      cfgState.discounts[itemId] = clampDiscountPct(val);
+      refreshStepcraftTileDisplay(itemId, source);
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      updatePreview();
+    }
+
+    function toggleStepcraftItemFree(itemId) {
+      const next = getStepcraftItemDiscount(itemId) >= 100 ? 0 : 100;
+      setStepcraftItemDiscount(itemId, next, 'button');
     }
 
     // Date init
@@ -2152,6 +2509,7 @@
         const selectEl = document.getElementById('machineSelect');
         if (selectEl && currentFilteredList.length > 0) selectEl.value = String(selectedCatalogIndex);
         renderCatalogVariations(currentFilteredList[selectedCatalogIndex]);
+        recalcPricesWithExtras();
       } else {
         renderStepcraftGrids();
         setStepcraftPrice();
@@ -2253,6 +2611,7 @@
         content.innerHTML = "";
         selectedCatalogOptions = [];
         selectedCatalogOptionQtys = {};
+        selectedCatalogOptionDiscounts = {};
         return;
       }
 
@@ -2262,24 +2621,35 @@
       machine.options.forEach(opt => {
         const isChecked = selectedCatalogOptions.includes(opt.id);
         const qty = getCatalogOptionQty(opt.id);
+        const disc = getCatalogOptionDiscount(opt.id);
         const lineTotal = (opt.price || 0) * qty;
         const priceStr = opt.price > 0 ? ` (בתוספת של ₪${opt.price.toLocaleString("he-IL")})` : "";
-        const qtyControl = isChecked ? `
-          <span onclick="event.stopPropagation()" style="display: inline-flex; align-items: center; gap: 3px; margin-right: 6px;">
-            <span style="font-size: 11px; color: #5e6c84;">×</span>
-            <input type="number" class="qty-input-inline" style="width: 42px; padding: 1px 3px; font-size: 11px;" min="1" value="${qty}" oninput="setCatalogOptionQty('${opt.id}', this.value)">
-          </span>` : "";
-        const displayTotal = opt.price > 0 ? `+₪${lineTotal.toLocaleString("he-IL")}` : "כלול";
+        const displayTotal = opt.price > 0
+          ? formatSidebarLinePriceHtml(lineTotal, isChecked ? disc : 0, false, '', 'כלול')
+          : "כלול";
+        const controlsRow = (isChecked && opt.price > 0) ? `
+          <div onclick="event.stopPropagation()" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #c1d3ee; width: 100%; cursor: default;">
+            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #42526e; font-weight: 600;">
+              כמות:
+              <input type="number" class="qty-input-inline" style="width: 44px; padding: 1px 3px; font-size: 11px;" min="1" value="${qty}" oninput="setCatalogOptionQty('${opt.id}', this.value)">
+            </span>
+            <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #42526e; font-weight: 600;">
+              הנחה:
+              <input type="number" id="optDisc_${opt.id}" class="disc-input-inline ${disc > 0 ? 'has-disc' : ''}" style="width: 46px; padding: 1px 3px; font-size: 11px;" min="0" max="100" step="1" value="${disc}" oninput="setCatalogOptionDiscount('${opt.id}', this.value, 'inline')">
+              <span class="disc-unit">%</span>
+              <button type="button" id="optFreeBtn_${opt.id}" class="btn-free-pill ${disc >= 100 ? 'active' : ''}" onclick="toggleCatalogOptionFree('${opt.id}')" title="100% הנחה (ללא עלות)">100%</button>
+            </span>
+          </div>` : "";
         html += `
-          <li class="${isChecked ? "selected" : ""}" onclick="toggleCatalogOption('${opt.id}', event)">
-            <input type="checkbox" id="opt_${opt.id}" ${isChecked ? 'checked="checked"' : ""} onclick="event.stopPropagation(); toggleCatalogOption('${opt.id}')">
-            <label for="opt_${opt.id}">
-              <span>${escapeHtml(opt.label)}${priceStr}</span>
-              <span style="display: inline-flex; align-items: center; gap: 4px;">
-                ${qtyControl}
-                <span id="optTotal_${opt.id}" style="font-size: 11.5px; color: var(--primary); font-weight: 700;">${displayTotal}</span>
-              </span>
-            </label>
+          <li class="${isChecked ? "selected" : ""}" style="flex-direction: column; align-items: stretch;" onclick="toggleCatalogOption('${opt.id}', event)">
+            <div style="display: flex; align-items: center; gap: 8px; width: 100%;">
+              <input type="checkbox" id="opt_${opt.id}" ${isChecked ? 'checked="checked"' : ""} onclick="event.stopPropagation(); toggleCatalogOption('${opt.id}')">
+              <label for="opt_${opt.id}">
+                <span>${escapeHtml(opt.label)}${priceStr}</span>
+                <span id="optTotal_${opt.id}" style="font-size: 11.5px; color: var(--primary); font-weight: 700; white-space: nowrap;">${displayTotal}</span>
+              </label>
+            </div>
+            ${controlsRow}
           </li>
         `;
       });
@@ -2342,10 +2712,16 @@
         const isSelected = isMulti ? selectedIds.includes(item.id) : selectedIds === item.id;
         const isBase = item.series !== undefined;
         const qty = isSelected ? getStepcraftItemQty(item.id) : 1;
+        const disc = isSelected ? getStepcraftItemDiscount(item.id) : 0;
         const linePrice = item.price * qty;
-        const priceLabel = item.price === 0 ? (isBase ? '' : 'כלול') : (isBase ? '₪' + linePrice.toLocaleString() : '+₪' + linePrice.toLocaleString());
-        const qtyControl = (isSelected && (item.price > 0 || isBase))
-          ? `<span class="cfg-tile-qty" onclick="event.stopPropagation()">×<input type="number" min="1" value="${qty}" oninput="setStepcraftItemQty('${item.id}', this.value)"></span>`
+        const priceLabel = item.price === 0
+          ? (isBase ? '' : 'כלול')
+          : formatSidebarLinePriceHtml(linePrice, disc, isBase, '', 'כלול');
+        const controlsBar = (isSelected && (item.price > 0 || isBase))
+          ? `<div class="cfg-tile-controls" onclick="event.stopPropagation()">
+              <span class="cfg-tile-qty" title="כמות">×<input type="number" min="1" value="${qty}" oninput="setStepcraftItemQty('${item.id}', this.value)"></span>
+              ${item.price > 0 ? `<span class="cfg-tile-disc" title="הנחה לשורה זו">-<input type="number" min="0" max="100" step="1" class="${disc > 0 ? 'has-disc' : ''}" value="${disc}" oninput="setStepcraftItemDiscount('${item.id}', this.value, 'inline')">%<button type="button" class="btn-free-pill ${disc >= 100 ? 'active' : ''}" style="padding: 1px 4px; font-size: 9.5px;" onclick="toggleStepcraftItemFree('${item.id}')" title="100% הנחה">100%</button></span>` : ''}
+            </div>`
           : '';
         return `<div class="cfg-tile ${isSelected ? 'selected' : ''}" data-item-id="${item.id}" onclick="${onSelect}('${item.id}')">
           <div class="cfg-tile-top">
@@ -2355,11 +2731,9 @@
           <div class="cfg-tile-desc">${item.desc}</div>
           <div class="cfg-tile-bottom">
             <span class="cfg-tile-price">${priceLabel}</span>
-            <span style="display: inline-flex; align-items: center; gap: 6px;">
-              ${qtyControl}
-              <span class="cfg-tile-indicator ${isMulti ? 'cfg-checkbox-indicator' : ''}"></span>
-            </span>
+            <span class="cfg-tile-indicator ${isMulti ? 'cfg-checkbox-indicator' : ''}"></span>
           </div>
+          ${controlsBar}
         </div>`;
       }).join('');
     }
@@ -2480,15 +2854,8 @@
       return total;
     }
 
-    function setStepcraftPrice() {
-      const stepcraftTotal = calculateStepcraftTotal();
-      const extrasTotal = calculateManualExtrasTotal();
-      const total = stepcraftTotal + extrasTotal;
-      const formatted = total.toLocaleString('he-IL');
-      document.getElementById('customPrice').value = formatted;
-      const pct = parseInt(document.getElementById('discountPercent').value) || 0;
-      const final = Math.round(total * (1 - pct / 100));
-      document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+    function setStepcraftPrice(opts) {
+      recalcPricesWithExtras(opts);
     }
 
     /* MANUAL EXTRAS MANAGEMENT */
@@ -2501,7 +2868,8 @@
         label: 'תוספת ושדרוג',
         desc: '',
         price: 0,
-        qty: 1
+        qty: 1,
+        discount: 0
       });
       renderManualExtrasUI();
       recalcPricesWithExtras();
@@ -2515,27 +2883,53 @@
       updatePreview();
     }
 
-    function updateManualExtra(id, field, value) {
+    function refreshManualExtraInlineDisplay(item, source) {
+      if (!item) return;
+      const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+      const unit = parseFloat(item.price) || 0;
+      const disc = clampDiscountPct(item.discount || 0);
+      const lineTotal = unit * qty;
+      const totalEl = document.getElementById('extraTotal_' + item.id);
+      if (totalEl) {
+        const qtyNote = (qty > 1 && unit > 0) ? ` (${qty}×)` : '';
+        totalEl.innerHTML = unit > 0
+          ? formatSidebarLinePriceHtml(lineTotal, disc, false, qtyNote, 'ללא עלות')
+          : 'ללא עלות';
+      }
+      const discInput = document.getElementById('extraDisc_' + item.id);
+      if (discInput) {
+        if (source !== 'inline') discInput.value = String(disc);
+        discInput.classList.toggle('has-disc', disc > 0);
+      }
+      const freeBtn = document.getElementById('extraFreeBtn_' + item.id);
+      if (freeBtn) {
+        freeBtn.classList.toggle('active', disc >= 100 && unit > 0);
+      }
+    }
+
+    function updateManualExtra(id, field, value, source) {
       const item = manualExtras.find(e => e.id === id);
       if (item) {
         if (field === 'price') {
           item.price = parseFloat(value.toString().replace(/[^0-9.]/g, '')) || 0;
         } else if (field === 'qty') {
           item.qty = Math.max(1, parseInt(value, 10) || 1);
+        } else if (field === 'discount') {
+          item.discount = clampDiscountPct(value);
         } else {
           item[field] = value;
         }
-        const totalEl = document.getElementById('extraTotal_' + id);
-        if (totalEl) {
-          const qty = Math.max(1, parseInt(item.qty, 10) || 1);
-          const lineTotal = (parseFloat(item.price) || 0) * qty;
-          totalEl.textContent = item.price > 0
-            ? (qty > 1 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') + ' (' + qty + '×)' : '+ ₪ ' + lineTotal.toLocaleString('he-IL'))
-            : 'ללא עלות';
-        }
+        refreshManualExtraInlineDisplay(item, source || 'inline');
       }
-      recalcPricesWithExtras();
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
       updatePreview();
+    }
+
+    function toggleManualExtraFree(id) {
+      const item = manualExtras.find(e => e.id === id);
+      if (!item) return;
+      const next = clampDiscountPct(item.discount || 0) >= 100 ? 0 : 100;
+      updateManualExtra(id, 'discount', next, 'button');
     }
 
     function calculateManualExtrasTotal() {
@@ -2553,25 +2947,34 @@
         container.innerHTML = '<div style="font-size: 12px; color: #8993a4; text-align: center; padding: 10px; border: 1px dashed #dfe1e6; border-radius: 4px;">אין תוספות מותאמות כרגע. לחץ על "+ הוסף שורה" כדי להוסיף.</div>';
         return;
       }
-      container.innerHTML = manualExtras.map((item, idx) => {
+      container.innerHTML = manualExtras.map((item) => {
         const qty = Math.max(1, parseInt(item.qty, 10) || 1);
-        const lineTotal = (parseFloat(item.price) || 0) * qty;
-        const totalLabel = item.price > 0
-          ? (qty > 1 ? `+ ₪ ${lineTotal.toLocaleString('he-IL')} (${qty}×)` : `+ ₪ ${lineTotal.toLocaleString('he-IL')}`)
+        const unit = parseFloat(item.price) || 0;
+        const disc = clampDiscountPct(item.discount || 0);
+        const lineTotal = unit * qty;
+        const qtyNote = (qty > 1 && unit > 0) ? ` (${qty}×)` : '';
+        const totalLabel = unit > 0
+          ? formatSidebarLinePriceHtml(lineTotal, disc, false, qtyNote, 'ללא עלות')
           : 'ללא עלות';
         return `
         <div style="background: #fafbfc; border: 1px solid #dfe1e6; border-radius: 6px; padding: 8px; position: relative;">
           <div style="display: flex; gap: 6px; margin-bottom: 6px; align-items: center;">
-            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; width: 40%; font-weight: 600;" value="${escapeHtml(item.label)}" placeholder="כותרת (למשל: ציר רביעי)" oninput="updateManualExtra('${item.id}', 'label', this.value)">
-            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; flex: 1;" value="${escapeHtml(item.desc)}" placeholder="תיאור מפורט" oninput="updateManualExtra('${item.id}', 'desc', this.value)">
+            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; width: 40%; font-weight: 600;" value="${escapeHtml(item.label)}" placeholder="כותרת (למשל: ציר רביעי)" oninput="updateManualExtra('${item.id}', 'label', this.value, 'inline')">
+            <input type="text" class="form-control" style="font-size: 11.5px; padding: 4px 6px; flex: 1;" value="${escapeHtml(item.desc)}" placeholder="תיאור מפורט" oninput="updateManualExtra('${item.id}', 'desc', this.value, 'inline')">
             <button type="button" onclick="removeManualExtra('${item.id}')" style="background: #ffebe6; color: #de350b; border: 1px solid #ffbdad; border-radius: 4px; padding: 3px 7px; cursor: pointer; font-size: 12px; font-weight: bold;" title="מחק שורה">✕</button>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
             <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">מחיר (₪):</label>
-            <input type="number" class="form-control" style="font-size: 12px; padding: 3px 6px; width: 95px; text-align: left; direction: ltr;" value="${item.price || ''}" placeholder="0" oninput="updateManualExtra('${item.id}', 'price', this.value)">
+            <input type="number" class="form-control" style="font-size: 12px; padding: 3px 6px; width: 84px; text-align: left; direction: ltr;" value="${item.price || ''}" placeholder="0" oninput="updateManualExtra('${item.id}', 'price', this.value, 'inline')">
             <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">כמות:</label>
-            <input type="number" class="form-control" min="1" style="font-size: 12px; padding: 3px 6px; width: 58px; text-align: center; direction: ltr;" value="${qty}" oninput="updateManualExtra('${item.id}', 'qty', this.value)">
-            <span id="extraTotal_${item.id}" style="font-size: 11px; color: #0052cc; font-weight: 600;">${totalLabel}</span>
+            <input type="number" class="form-control" min="1" style="font-size: 12px; padding: 3px 5px; width: 50px; text-align: center; direction: ltr;" value="${qty}" oninput="updateManualExtra('${item.id}', 'qty', this.value, 'inline')">
+            <label style="font-size: 11px; color: #5e6c84; margin: 0; white-space: nowrap;">הנחה:</label>
+            <span class="line-discount-ctrl">
+              <input type="number" id="extraDisc_${item.id}" class="disc-input-inline ${disc > 0 ? 'has-disc' : ''}" min="0" max="100" step="1" style="width: 46px;" value="${disc}" oninput="updateManualExtra('${item.id}', 'discount', this.value, 'inline')">
+              <span class="disc-unit">%</span>
+              <button type="button" id="extraFreeBtn_${item.id}" class="btn-free-pill ${disc >= 100 && unit > 0 ? 'active' : ''}" onclick="toggleManualExtraFree('${item.id}')" title="100% הנחה (ללא עלות)">100%</button>
+            </span>
+            <span id="extraTotal_${item.id}" style="font-size: 11px; color: #0052cc; font-weight: 600; margin-right: auto;">${totalLabel}</span>
           </div>
         </div>
       `;
@@ -2583,33 +2986,230 @@
       return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function recalcPricesWithExtras() {
-      const extrasTotal = calculateManualExtrasTotal();
-      if (currentAppMode === 'stepcraft') {
-        setStepcraftPrice();
-      } else {
+    function getActivePricedLines() {
+      const lines = [];
+      const pushLine = (kind, id, categoryLabel, title, unitPrice, qty, discountPct) => {
+        const unit = parseFloat(unitPrice) || 0;
+        const q = Math.max(1, parseInt(qty, 10) || 1);
+        const gross = Math.round(unit * q);
+        if (gross <= 0) return;
+        const pct = clampDiscountPct(discountPct);
+        const net = calcDiscountedLineTotal(gross, pct);
+        lines.push({
+          kind,
+          id,
+          categoryLabel,
+          title,
+          unitPrice: unit,
+          qty: q,
+          gross,
+          discountPct: pct,
+          net
+        });
+      };
+
+      if (currentAppMode !== 'stepcraft') {
         const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
-        const basePrice = (m && m.defaultPrice) ? m.defaultPrice : 0;
-        const machineTotal = basePrice * catalogMachineQty;
+        if (m && m.defaultPrice > 0) {
+          pushLine('catalog_machine', 'machine', 'מכונה', m.title, m.defaultPrice, catalogMachineQty, catalogMachineDiscount);
+        }
         const optList = getSelectedCatalogOptionData();
-        const optPrice = Array.isArray(optList)
-          ? optList.reduce((sum, o) => sum + (o.price || 0) * getCatalogOptionQty(o.id), 0)
-          : ((optList && optList.price) || 0);
-        const total = machineTotal + optPrice + extrasTotal;
-        if (total > 0) {
-          document.getElementById('customPrice').value = total.toLocaleString('he-IL');
-          const pct = parseInt(document.getElementById('discountPercent').value) || 0;
-          const final = Math.round(total * (1 - pct / 100));
-          document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
-        } else if (basePrice === 0 && optPrice === 0 && extrasTotal === 0) {
-          document.getElementById('customPrice').value = '';
-          document.getElementById('finalPrice').value = '';
+        const optArray = Array.isArray(optList) ? optList : (optList ? [optList] : []);
+        optArray.forEach(opt => {
+          pushLine('catalog_option', opt.id, 'תוספת דגם', opt.name || opt.label, opt.price || 0, getCatalogOptionQty(opt.id), getCatalogOptionDiscount(opt.id));
+        });
+      } else {
+        const modelList = STEPCRAFT_DATA.models[cfgState.series];
+        const curModel = modelList.find(m => m.id === cfgState.modelId) || modelList[0];
+        const spindle = STEPCRAFT_DATA.spindles.find(s => s.id === cfgState.spindleId) || STEPCRAFT_DATA.spindles[0];
+        const table = STEPCRAFT_DATA.tables.find(t => t.id === cfgState.tableId) || STEPCRAFT_DATA.tables[0];
+        const assembly = STEPCRAFT_DATA.assembly.find(a => a.id === cfgState.assemblyId) || STEPCRAFT_DATA.assembly[0];
+        const selectedTools = STEPCRAFT_DATA.tools.filter(t => cfgState.tools.includes(t.id) && isStepcraftItemCompatible(t, cfgState.series, curModel.id));
+        const selectedAddons = STEPCRAFT_DATA.addons.filter(a => cfgState.addons.includes(a.id) && isStepcraftItemCompatible(a, cfgState.series, curModel.id));
+
+        pushLine('stepcraft', curModel.id, 'שלדה', curModel.name, curModel.price, getStepcraftItemQty(curModel.id), getStepcraftItemDiscount(curModel.id));
+        pushLine('stepcraft', spindle.id, 'ספינדל', spindle.name, spindle.price, getStepcraftItemQty(spindle.id), getStepcraftItemDiscount(spindle.id));
+        selectedTools.forEach(t => {
+          pushLine('stepcraft', t.id, 'ראש עבודה', t.name, getStepcraftItemEffectivePrice(t, curModel.id), getStepcraftItemQty(t.id), getStepcraftItemDiscount(t.id));
+        });
+        const tablePrice = (curModel.id === 'm1400' && table.id === 'table_tslot') ? 0 : getStepcraftItemEffectivePrice(table, curModel.id);
+        pushLine('stepcraft', table.id, 'משטח עבודה', table.name, tablePrice, getStepcraftItemQty(table.id), getStepcraftItemDiscount(table.id));
+        selectedAddons.forEach(a => {
+          pushLine('stepcraft', a.id, 'שדרוג', a.name, getStepcraftItemEffectivePrice(a, curModel.id), getStepcraftItemQty(a.id), getStepcraftItemDiscount(a.id));
+        });
+        pushLine('stepcraft', assembly.id, 'הרכבה ואספקה', assembly.name, assembly.price, getStepcraftItemQty(assembly.id), getStepcraftItemDiscount(assembly.id));
+      }
+
+      manualExtras.forEach(extra => {
+        pushLine('manual_extra', extra.id, 'תוספת מותאמת', extra.label || 'תוספת ושדרוג', extra.price || 0, extra.qty || 1, extra.discount || 0);
+      });
+
+      return lines;
+    }
+
+    function getQuoteTotals() {
+      const lines = getActivePricedLines();
+      const grossTotal = lines.reduce((sum, l) => sum + l.gross, 0);
+      const afterLineDiscounts = lines.reduce((sum, l) => sum + l.net, 0);
+      const activeDiscountLinesCount = lines.filter(l => l.gross > 0 && l.discountPct > 0).length;
+      return {
+        lines,
+        grossTotal,
+        afterLineDiscounts,
+        hasLineDiscounts: activeDiscountLinesCount > 0,
+        activeDiscountLinesCount
+      };
+    }
+
+    function toggleLineDiscountsPanel() {
+      isLineDiscountsPanelOpen = !isLineDiscountsPanelOpen;
+      const panel = document.getElementById('lineDiscountsPanel');
+      if (panel) {
+        panel.style.display = isLineDiscountsPanelOpen ? 'block' : 'none';
+      }
+      if (isLineDiscountsPanelOpen) {
+        renderLineDiscountsPanel();
+      }
+      updateLineDiscountsToggleButton();
+    }
+
+    function updateLineDiscountsToggleButton() {
+      const btn = document.getElementById('btnToggleLineDiscounts');
+      if (!btn) return;
+      const { activeDiscountLinesCount } = getQuoteTotals();
+      btn.classList.toggle('has-active', activeDiscountLinesCount > 0);
+      const countBadge = activeDiscountLinesCount > 0 ? ` (${activeDiscountLinesCount})` : '';
+      const arrow = isLineDiscountsPanelOpen ? '▴' : '▾';
+      btn.textContent = `🎯 הנחה לשורות ספציפיות${countBadge} ${arrow}`;
+    }
+
+    function formatLineDiscountSubText(line) {
+      const qtyPart = line.qty > 1 ? `${line.qty}× · ` : '';
+      if (line.discountPct <= 0) {
+        return `${qtyPart}₪ ${line.gross.toLocaleString('he-IL')}`;
+      }
+      if (line.discountPct >= 100) {
+        return `${qtyPart}₪ ${line.gross.toLocaleString('he-IL')} ← ללא עלות (100%-)`;
+      }
+      return `${qtyPart}₪ ${line.gross.toLocaleString('he-IL')} ← ₪ ${line.net.toLocaleString('he-IL')} (${line.discountPct}%-)`;
+    }
+
+    function onLineDiscountPanelInput(idx, kind, id, val, isFreeToggle) {
+      const currentLines = getActivePricedLines();
+      const target = currentLines[idx];
+      const pct = isFreeToggle
+        ? (target && target.discountPct >= 100 ? 0 : 100)
+        : clampDiscountPct(val);
+      const src = isFreeToggle ? 'button' : 'panel';
+
+      if (kind === 'catalog_machine') {
+        setCatalogMachineDiscount(pct, src);
+      } else if (kind === 'catalog_option') {
+        setCatalogOptionDiscount(id, pct, src);
+      } else if (kind === 'stepcraft') {
+        setStepcraftItemDiscount(id, pct, src);
+      } else if (kind === 'manual_extra') {
+        updateManualExtra(id, 'discount', pct, src);
+      }
+
+      if (!isFreeToggle) {
+        const updatedLines = getActivePricedLines();
+        const updatedLine = updatedLines[idx];
+        if (updatedLine) {
+          const subEl = document.getElementById('ldSub_' + idx);
+          if (subEl) subEl.textContent = formatLineDiscountSubText(updatedLine);
+          const inputEl = document.getElementById('ldInput_' + idx);
+          if (inputEl) inputEl.classList.toggle('has-disc', updatedLine.discountPct > 0);
+          const freeEl = document.getElementById('ldFree_' + idx);
+          if (freeEl) freeEl.classList.toggle('active', updatedLine.discountPct >= 100);
+        }
+        const resetWrap = document.getElementById('ldResetWrap');
+        if (resetWrap) {
+          const anyActive = updatedLines.some(l => l.discountPct > 0);
+          resetWrap.style.display = anyActive ? 'flex' : 'none';
         }
       }
     }
 
+    function resetAllLineDiscounts() {
+      catalogMachineDiscount = 0;
+      selectedCatalogOptionDiscounts = {};
+      if (cfgState.discounts) cfgState.discounts = {};
+      manualExtras.forEach(e => { e.discount = 0; });
+
+      const mDiscEl = document.getElementById('catalogMachineDiscount');
+      if (mDiscEl) {
+        mDiscEl.value = '0';
+        mDiscEl.classList.remove('has-disc');
+      }
+      if (currentAppMode !== 'stepcraft') {
+        const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+        renderCatalogVariations(m);
+      } else {
+        renderStepcraftGrids();
+      }
+      renderManualExtrasUI();
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function renderLineDiscountsPanel() {
+      const panel = document.getElementById('lineDiscountsPanel');
+      if (!panel || !isLineDiscountsPanelOpen) return;
+      const lines = getActivePricedLines();
+      if (lines.length === 0) {
+        panel.innerHTML = '<div style="font-size: 11.5px; color: #6b778c; text-align: center; padding: 4px;">אין כרגע שורות מתומחרות להחלת הנחה.</div>';
+        return;
+      }
+      const anyActive = lines.some(l => l.discountPct > 0);
+      let html = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #dfe1e6;">
+          <span style="font-size: 11.5px; font-weight: 700; color: #091e42;">הגדר אחוז הנחה לכל שורה בנפרד:</span>
+          <span id="ldResetWrap" style="display: ${anyActive ? 'flex' : 'none'};">
+            <button type="button" class="btn-free-pill" style="color: #bf2600; border-color: #ffbdad; background: #ffebe6;" onclick="resetAllLineDiscounts()">איפוס הנחות שורה</button>
+          </span>
+        </div>
+      `;
+      lines.forEach((line, idx) => {
+        const safeId = escapeHtml(String(line.id));
+        html += `
+          <div class="line-discounts-row">
+            <div class="line-discounts-info">
+              <div class="line-discounts-title" title="${escapeHtml(line.categoryLabel + ': ' + line.title)}">
+                <span style="color: #0052cc; font-size: 11px;">[${escapeHtml(line.categoryLabel)}]</span> ${escapeHtml(line.title)}
+              </div>
+              <div class="line-discounts-sub" id="ldSub_${idx}">${escapeHtml(formatLineDiscountSubText(line))}</div>
+            </div>
+            <div class="line-discount-ctrl">
+              <input type="number" id="ldInput_${idx}" class="disc-input-inline ${line.discountPct > 0 ? 'has-disc' : ''}" min="0" max="100" step="1" value="${line.discountPct}" oninput="onLineDiscountPanelInput(${idx}, '${line.kind}', '${safeId}', this.value, false)">
+              <span class="disc-unit">%</span>
+              <button type="button" id="ldFree_${idx}" class="btn-free-pill ${line.discountPct >= 100 ? 'active' : ''}" onclick="onLineDiscountPanelInput(${idx}, '${line.kind}', '${safeId}', 100, true)" title="100% הנחה לשורה זו">100%</button>
+            </div>
+          </div>
+        `;
+      });
+      panel.innerHTML = html;
+    }
+
+    function recalcPricesWithExtras(opts) {
+      const { grossTotal, afterLineDiscounts } = getQuoteTotals();
+      const globalPct = clampDiscountPct(document.getElementById('discountPercent')?.value || 0);
+      if (grossTotal > 0) {
+        document.getElementById('customPrice').value = Math.round(grossTotal).toLocaleString('he-IL');
+        const final = calcDiscountedLineTotal(afterLineDiscounts, globalPct);
+        document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+      } else {
+        document.getElementById('customPrice').value = '';
+        document.getElementById('finalPrice').value = '';
+      }
+      updateLineDiscountsToggleButton();
+      if (!opts || !opts.skipPanelRender) {
+        renderLineDiscountsPanel();
+      }
+    }
+
     function formatCurrency(val) {
-      if (!val) return '';
+      if (val === null || val === undefined || val === '') return '';
       const cleaned = val.toString().replace(/[^0-9.]/g, '');
       if (!cleaned) return val;
       const num = parseFloat(cleaned);
@@ -2622,12 +3222,17 @@
     }
 
     function applyDiscount() {
-      const baseStr = document.getElementById('customPrice').value.trim();
-      const base = parseFloat(baseStr.replace(/[^0-9.]/g, '')) || 0;
-      const pct = parseInt(document.getElementById('discountPercent').value) || 0;
-      if (base > 0) {
-        const final = Math.round(base * (1 - pct / 100));
-        document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+      const { grossTotal } = getQuoteTotals();
+      if (grossTotal > 0) {
+        recalcPricesWithExtras();
+      } else {
+        const baseStr = document.getElementById('customPrice').value.trim();
+        const base = parseFloat(baseStr.replace(/[^0-9.]/g, '')) || 0;
+        const pct = clampDiscountPct(document.getElementById('discountPercent').value);
+        if (base > 0) {
+          const final = calcDiscountedLineTotal(base, pct);
+          document.getElementById('finalPrice').value = final.toLocaleString('he-IL');
+        }
       }
       updatePreview();
     }
@@ -2650,23 +3255,8 @@
     }
 
     function setDefaultPrice(machine) {
-      const extrasTotal = calculateManualExtrasTotal();
-      const basePrice = (machine && machine.defaultPrice) ? machine.defaultPrice : 0;
-      const machineTotal = basePrice * catalogMachineQty;
-      const optList = getSelectedCatalogOptionData();
-      const optPrice = Array.isArray(optList)
-        ? optList.reduce((sum, o) => sum + (o.price || 0) * getCatalogOptionQty(o.id), 0)
-        : ((optList && optList.price) || 0);
-      const total = machineTotal + optPrice + extrasTotal;
-      if (total > 0) {
-        document.getElementById('customPrice').value = total.toLocaleString('he-IL');
-        document.getElementById('discountPercent').value = '0';
-        document.getElementById('finalPrice').value = total.toLocaleString('he-IL');
-      } else {
-        document.getElementById('customPrice').value = '';
-        document.getElementById('discountPercent').value = '0';
-        document.getElementById('finalPrice').value = '';
-      }
+      document.getElementById('discountPercent').value = '0';
+      recalcPricesWithExtras();
     }
 
     function formatPhoneNumber(phone) {
@@ -2704,20 +3294,23 @@
       // Price Formatting with NIS ₪ and commas + Discount display + VAT calculation
       const rawListPrice = document.getElementById("customPrice").value.trim();
       const rawFinalPrice = document.getElementById("finalPrice").value.trim();
-      const discountPct = parseInt(document.getElementById("discountPercent").value) || 0;
+      const discountPct = clampDiscountPct(document.getElementById("discountPercent").value);
+      const { hasLineDiscounts } = getQuoteTotals();
       const vatInput = document.getElementById("vatPercent");
       const vatPct = vatInput ? (parseFloat(vatInput.value) || 0) : 18;
       const priceArea = document.getElementById("pPriceArea");
       const totalWithVatInput = document.getElementById("totalWithVat");
       let specsFinalPriceHtml = "";
       
-      if (rawFinalPrice || rawListPrice) {
-        const displayPrice = rawFinalPrice || rawListPrice;
+      if (rawFinalPrice !== "" || rawListPrice !== "") {
+        const displayPrice = rawFinalPrice !== "" ? rawFinalPrice : rawListPrice;
         const numVal = parseFloat(displayPrice.replace(/[^0-9.]/g, "")) || 0;
+        const listVal = rawListPrice ? (parseFloat(rawListPrice.replace(/[^0-9.]/g, "")) || 0) : 0;
+        const hasValidPrice = numVal > 0 || (listVal > 0 && rawFinalPrice !== "");
         const totalAfterVat = Math.round(numVal * (1 + vatPct / 100));
         
         if (totalWithVatInput) {
-          totalWithVatInput.value = numVal > 0 ? ("₪ " + totalAfterVat.toLocaleString("he-IL")) : "";
+          totalWithVatInput.value = hasValidPrice ? ("₪ " + totalAfterVat.toLocaleString("he-IL")) : "";
         }
 
         const formattedFinal = formatCurrency(displayPrice);
@@ -2725,7 +3318,12 @@
         const vatLabel = vatPct > 0 ? ` + ${vatPct}% מע״מ` : " (ללא מע״מ)";
         
         let priceHtml = "";
-        if (discountPct > 0 && rawListPrice) {
+        if (hasLineDiscounts && rawListPrice && listVal > numVal) {
+          const formattedList = formatCurrency(rawListPrice);
+          const savedAmount = Math.round(listVal - numVal);
+          priceHtml += `<span style="text-decoration: line-through; color: #999; font-size: 0.82em; margin-left: 6px;">${formattedList}</span>`;
+          priceHtml += `<span>מחיר: <strong>${formattedFinal}</strong> <span style="font-size: 0.88em; color: #d93535; font-weight: 600;">(-₪ ${savedAmount.toLocaleString("he-IL")})</span></span>`;
+        } else if (discountPct > 0 && rawListPrice) {
           const formattedList = formatCurrency(rawListPrice);
           priceHtml += `<span style="text-decoration: line-through; color: #999; font-size: 0.82em; margin-left: 6px;">${formattedList}</span>`;
           priceHtml += `<span>מחיר: <strong>${formattedFinal}</strong> <span style="font-size: 0.88em; color: #d93535; font-weight: 600;">(-${discountPct}%)</span></span>`;
@@ -2733,7 +3331,7 @@
           priceHtml += `<span>מחיר: <strong>${formattedFinal}</strong></span>`;
         }
         priceHtml += `<span style="font-size: 0.85em; color: #5e6c84; margin-right: 4px;">${vatLabel}</span>`;
-        if (vatPct > 0 && numVal > 0) {
+        if (vatPct > 0 && hasValidPrice) {
           priceHtml += `<span style="margin-right: 8px; padding-right: 8px; border-right: 1.5px solid #dfe1e6; color: #091e42; font-weight: 800;">סה״כ כולל מע״מ: ${formattedAfterVat}</span>`;
         }
         
@@ -2811,13 +3409,13 @@
         // Machine base price row at the bottom of tech specs, before upgrades
         const machineUnitPrice = (m && m.defaultPrice) ? m.defaultPrice : 0;
         if (machineUnitPrice > 0) {
-          const machineLineTotal = machineUnitPrice * catalogMachineQty;
           const qtyDetail = catalogMachineQty > 1
             ? ` (×${catalogMachineQty} · ₪ ${machineUnitPrice.toLocaleString('he-IL')} ליח')`
             : '';
+          const machinePriceHtml = formatDatasheetLinePriceHtml(machineUnitPrice, catalogMachineQty, catalogMachineDiscount, true, '');
           const trMachinePrice = document.createElement('tr');
           trMachinePrice.className = 'machine-price-row';
-          trMachinePrice.innerHTML = `<td class="label-col">מחיר המכונה</td><td class="value-col">${escapeHtml(m.title)}${escapeHtml(qtyDetail)}</td><td class="price-col">₪ ${machineLineTotal.toLocaleString('he-IL')}</td>`;
+          trMachinePrice.innerHTML = `<td class="label-col">מחיר המכונה</td><td class="value-col">${escapeHtml(m.title)}${escapeHtml(qtyDetail)}</td><td class="price-col">${machinePriceHtml}</td>`;
           tableBody.appendChild(trMachinePrice);
         }
 
@@ -2828,12 +3426,12 @@
           const tr = document.createElement('tr');
           const qty = getCatalogOptionQty(optItem.id);
           const unitPrice = optItem.price || 0;
-          const lineTotal = unitPrice * qty;
-          const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+          const optDisc = getCatalogOptionDiscount(optItem.id);
+          const priceHtml = formatDatasheetLinePriceHtml(unitPrice, qty, optDisc, false, 'כלול');
           const qtyBadge = qty > 1 ? ` (×${qty})` : '';
           const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
           const descText = [optItem.desc || '', unitNote].filter(Boolean).join('').trim();
-          tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(optItem.name || optItem.label)}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceLabel}</td>`;
+          tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(optItem.name || optItem.label)}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceHtml}</td>`;
           tableBody.appendChild(tr);
         });
 
@@ -2843,12 +3441,12 @@
             const tr = document.createElement('tr');
             const qty = Math.max(1, parseInt(extra.qty, 10) || 1);
             const unitPrice = parseFloat(extra.price) || 0;
-            const lineTotal = unitPrice * qty;
-            const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+            const extraDisc = clampDiscountPct(extra.discount || 0);
+            const priceHtml = formatDatasheetLinePriceHtml(unitPrice, qty, extraDisc, false, 'כלול');
             const qtyBadge = qty > 1 ? ` (×${qty})` : '';
             const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
             const descText = [extra.desc || '', unitNote].filter(Boolean).join('').trim();
-            tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(extra.label || 'שדרוג / תוספת')}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceLabel}</td>`;
+            tr.innerHTML = `<td class="label-col" style="color: #0052cc; font-weight: bold;">⭐ ${escapeHtml(extra.label || 'שדרוג / תוספת')}${escapeHtml(qtyBadge)}</td><td class="value-col">${escapeHtml(descText)}</td><td class="price-col">${priceHtml}</td>`;
             tableBody.appendChild(tr);
           });
         }
@@ -2894,7 +3492,7 @@
         items.push({
           label: 'שלדת בסיס ומבנה מכני' + (modelQty > 1 ? ` (×${modelQty})` : ''),
           val: `${curModel.name} (שטח נטו: ${curModel.area}, מהלך Z: ${curModel.zTravel})${modelQty > 1 ? ` [₪ ${curModel.price.toLocaleString('he-IL')} ליח']` : ''}`,
-          price: '₪ ' + (curModel.price * modelQty).toLocaleString('he-IL')
+          priceHtml: formatDatasheetLinePriceHtml(curModel.price, modelQty, getStepcraftItemDiscount(curModel.id), true, '')
         });
 
         // 2. Spindle
@@ -2906,7 +3504,7 @@
             ? `${spindle.name} - ${spindleDesc}`
             : spindle.name + (spindle.price === 0 ? ' (ללא כרסום)' : ' (מהירות מבוקרת עד 25,000 סל"ד)'))
             + (spindleQty > 1 && spindle.price > 0 ? ` [₪ ${spindle.price.toLocaleString('he-IL')} ליח']` : ''),
-          price: spindle.price === 0 ? 'כלול' : '+ ₪ ' + (spindle.price * spindleQty).toLocaleString('he-IL')
+          priceHtml: formatDatasheetLinePriceHtml(spindle.price, spindleQty, getStepcraftItemDiscount(spindle.id), false, 'כלול')
         });
 
         // 3. Multi-tool heads (each on its own line)
@@ -2917,7 +3515,7 @@
             items.push({
               label: (tIdx === 0 ? 'ראש עבודה מתחלף' : 'ראש עבודה נוסף') + (toolQty > 1 ? ` (×${toolQty})` : ''),
               val: formatWithDesc(tool.name, tool.desc) + (toolQty > 1 && toolPrice > 0 ? ` [₪ ${toolPrice.toLocaleString('he-IL')} ליח']` : ''),
-              price: toolPrice === 0 ? 'כלול' : '+ ₪ ' + (toolPrice * toolQty).toLocaleString('he-IL')
+              priceHtml: formatDatasheetLinePriceHtml(toolPrice, toolQty, getStepcraftItemDiscount(tool.id), false, 'כלול')
             });
           });
         }
@@ -2929,7 +3527,7 @@
         items.push({
           label: 'משטח עבודה וקיבוע' + (tableQty > 1 ? ` (×${tableQty})` : ''),
           val: formatWithDesc(table.name, table.desc, isTslotIncluded ? ' (כלול ב-Ultimate)' : '') + (tableQty > 1 && tableEffectivePrice > 0 ? ` [₪ ${tableEffectivePrice.toLocaleString('he-IL')} ליח']` : ''),
-          price: tableEffectivePrice === 0 ? 'כלול' : '+ ₪ ' + (tableEffectivePrice * tableQty).toLocaleString('he-IL')
+          priceHtml: formatDatasheetLinePriceHtml(tableEffectivePrice, tableQty, getStepcraftItemDiscount(table.id), false, 'כלול')
         });
 
         // 5. Addons (each on its own line)
@@ -2940,7 +3538,7 @@
             items.push({
               label: 'שדרוג מערכת' + (addonQty > 1 ? ` (×${addonQty})` : ''),
               val: formatWithDesc(addon.name, addon.desc) + (addonQty > 1 && addonPrice > 0 ? ` [₪ ${addonPrice.toLocaleString('he-IL')} ליח']` : ''),
-              price: addonPrice === 0 ? 'כלול' : '+ ₪ ' + (addonPrice * addonQty).toLocaleString('he-IL')
+              priceHtml: formatDatasheetLinePriceHtml(addonPrice, addonQty, getStepcraftItemDiscount(addon.id), false, 'כלול')
             });
           });
         }
@@ -2950,7 +3548,7 @@
         items.push({
           label: 'שירות ואספקה' + (asmQty > 1 ? ` (×${asmQty})` : ''),
           val: formatWithDesc(assembly.name, assembly.desc) + (asmQty > 1 && assembly.price > 0 ? ` [₪ ${assembly.price.toLocaleString('he-IL')} ליח']` : ''),
-          price: assembly.price === 0 ? 'כלול (קיט)' : '+ ₪ ' + (assembly.price * asmQty).toLocaleString('he-IL')
+          priceHtml: formatDatasheetLinePriceHtml(assembly.price, asmQty, getStepcraftItemDiscount(assembly.id), false, 'כלול (קיט)')
         });
 
         // 7. Manual Extras
@@ -2958,13 +3556,12 @@
           manualExtras.forEach(extra => {
             const qty = Math.max(1, parseInt(extra.qty, 10) || 1);
             const unitPrice = parseFloat(extra.price) || 0;
-            const lineTotal = unitPrice * qty;
-            const priceLabel = unitPrice > 0 ? '+ ₪ ' + lineTotal.toLocaleString('he-IL') : 'כלול';
+            const extraDisc = clampDiscountPct(extra.discount || 0);
             const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
             items.push({
               label: '⭐ ' + (extra.label || 'שדרוג מיוחד') + (qty > 1 ? ` (×${qty})` : ''),
               val: [(extra.desc || ''), unitNote].filter(Boolean).join('').trim(),
-              price: priceLabel
+              priceHtml: formatDatasheetLinePriceHtml(unitPrice, qty, extraDisc, false, 'כלול')
             });
           });
         }
@@ -2972,7 +3569,7 @@
         // Render rows
         items.forEach(it => {
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td class="label-col">${escapeHtml(it.label)}</td><td class="value-col">${escapeHtml(it.val)}</td><td class="price-col">${escapeHtml(it.price)}</td>`;
+          tr.innerHTML = `<td class="label-col">${escapeHtml(it.label)}</td><td class="value-col">${escapeHtml(it.val)}</td><td class="price-col">${it.priceHtml}</td>`;
           tableBody.appendChild(tr);
         });
 
