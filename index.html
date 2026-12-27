@@ -797,10 +797,24 @@
       color: #172b4d;
     }
 
-    .disc-input-inline.has-disc {
+    .disc-input-inline.has-disc,
+    .price-input-inline.has-disc {
       border-color: #ff8f73;
       background: #fff5f2;
       color: #bf2600;
+    }
+
+    .price-input-inline {
+      width: 68px;
+      padding: 2px 4px;
+      border: 1px solid #c1c7d0;
+      border-radius: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+      background: #fff;
+      color: #172b4d;
     }
 
     .disc-unit {
@@ -865,6 +879,10 @@
       direction: ltr;
       background: #fff;
       color: #172b4d;
+    }
+
+    .cfg-tile-disc input.cfg-tile-price-input {
+      width: 54px;
     }
 
     .cfg-tile-disc input.has-disc {
@@ -1658,11 +1676,14 @@
               <button type="button" class="qty-stepper-btn" onclick="stepCatalogMachineQty(1)" title="הוסף כמות">+</button>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 5px;">
+          <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap;">
             <label for="catalogMachineDiscount" style="margin: 0; font-size: 12px; font-weight: 600; color: #5e6c84;">הנחה למכונה:</label>
             <div class="line-discount-ctrl">
               <input type="number" id="catalogMachineDiscount" class="disc-input-inline" min="0" max="100" step="1" value="0" oninput="setCatalogMachineDiscount(this.value, 'inline')">
               <span class="disc-unit">%</span>
+              <span class="disc-unit" style="margin: 0 2px;">/</span>
+              <span class="disc-unit">₪</span>
+              <input type="number" id="catalogMachinePrice" class="price-input-inline" min="0" step="1" placeholder="מחיר" title="הזן מחיר סופי למכונה לחישוב אחוז הנחה" oninput="setCatalogMachinePrice(this.value)">
             </div>
           </div>
         </div>
@@ -1774,7 +1795,7 @@
         <div class="form-group">
           <label for="finalPrice">מחיר מוצע ללקוח (ללא מע"מ):</label>
           <input type="text" id="finalPrice" class="form-control" placeholder="מחיר סופי ללקוח" oninput="onFinalPriceInput()">
-          <div style="font-size: 11px; color: #6b778c; margin-top: 3px;">ניתן גם לעדכן ידנית.</div>
+          <div style="font-size: 11px; color: #6b778c; margin-top: 3px;">ניתן לעדכן ידנית — הזנת מחיר תחשב אוטומטית את אחוז ההנחה הכללית.</div>
         </div>
         <div class="form-group">
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
@@ -2280,6 +2301,17 @@
       return Math.round(g * (1 - pct / 100));
     }
 
+    function calcDiscountPctFromPrice(gross, targetPrice) {
+      const g = Math.max(0, parseFloat(gross) || 0);
+      if (g <= 0) return 0;
+      const cleaned = String(targetPrice ?? '').replace(/[^0-9.]/g, '');
+      if (cleaned === '') return 0;
+      const target = parseFloat(cleaned);
+      if (isNaN(target) || target >= g) return 0;
+      if (target <= 0) return 100;
+      return clampDiscountPct((1 - target / g) * 100);
+    }
+
     function formatSidebarLinePriceHtml(gross, pct, isBase = false, qtySuffix = '', zeroText = 'כלול') {
       const g = Math.max(0, parseFloat(gross) || 0);
       if (g <= 0) return zeroText;
@@ -2310,6 +2342,17 @@
       return `<div class="ds-price-discounted"><span class="ds-price-orig">₪ ${Math.round(gross).toLocaleString('he-IL')}</span><span class="ds-price-final">${escapeHtml(prefix + net.toLocaleString('he-IL'))}</span><span class="ds-price-badge">-${cPct}%</span></div>`;
     }
 
+    function refreshCatalogMachinePriceDisplay(source) {
+      const priceEl = document.getElementById('catalogMachinePrice');
+      if (!priceEl) return;
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const gross = m && m.defaultPrice > 0 ? Math.round(m.defaultPrice * catalogMachineQty) : 0;
+      if (source !== 'inline_price') {
+        priceEl.value = gross > 0 ? String(calcDiscountedLineTotal(gross, catalogMachineDiscount)) : '';
+      }
+      priceEl.classList.toggle('has-disc', catalogMachineDiscount > 0 && gross > 0);
+    }
+
     function resetCatalogMachineQty() {
       catalogMachineQty = 1;
       catalogMachineDiscount = 0;
@@ -2321,6 +2364,7 @@
         discEl.value = '0';
         discEl.classList.remove('has-disc');
       }
+      refreshCatalogMachinePriceDisplay('reset');
     }
 
     function setCatalogMachineQty(val) {
@@ -2344,8 +2388,16 @@
         if (source !== 'inline') discEl.value = String(catalogMachineDiscount);
         discEl.classList.toggle('has-disc', catalogMachineDiscount > 0);
       }
-      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      refreshCatalogMachinePriceDisplay(source);
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' || source === 'panel_price', skipMachinePriceSync: source === 'inline_price' });
       updatePreview();
+    }
+
+    function setCatalogMachinePrice(val) {
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const gross = m && m.defaultPrice > 0 ? Math.round(m.defaultPrice * catalogMachineQty) : 0;
+      const pct = calcDiscountPctFromPrice(gross, val);
+      setCatalogMachineDiscount(pct, 'inline_price');
     }
 
     function getCatalogOptionQty(optId) {
@@ -2373,6 +2425,13 @@
         if (source !== 'inline') discInput.value = String(disc);
         discInput.classList.toggle('has-disc', disc > 0);
       }
+      const priceInput = document.getElementById('optPrice_' + optId);
+      if (priceInput) {
+        if (source !== 'inline_price') {
+          priceInput.value = opt.price > 0 ? String(calcDiscountedLineTotal(opt.price * qty, disc)) : '';
+        }
+        priceInput.classList.toggle('has-disc', disc > 0);
+      }
       const freeBtn = document.getElementById('optFreeBtn_' + optId);
       if (freeBtn) {
         freeBtn.classList.toggle('active', disc >= 100);
@@ -2390,8 +2449,17 @@
     function setCatalogOptionDiscount(optId, val, source) {
       selectedCatalogOptionDiscounts[optId] = clampDiscountPct(val);
       refreshCatalogOptionInlineDisplay(optId, source);
-      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' || source === 'panel_price' });
       updatePreview();
+    }
+
+    function setCatalogOptionPrice(optId, val) {
+      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
+      if (!opt) return;
+      const gross = (opt.price || 0) * getCatalogOptionQty(optId);
+      const pct = calcDiscountPctFromPrice(gross, val);
+      setCatalogOptionDiscount(optId, pct, 'inline_price');
     }
 
     function toggleCatalogOptionFree(optId) {
@@ -2433,10 +2501,17 @@
           ? (isBase ? '' : 'כלול')
           : formatSidebarLinePriceHtml(lineGross, disc, isBase, '', 'כלול');
       }
-      const discInput = tile.querySelector('.cfg-tile-disc input');
+      const discInput = tile.querySelector('.cfg-tile-disc input:not(.cfg-tile-price-input)');
       if (discInput) {
         if (source !== 'inline') discInput.value = String(disc);
         discInput.classList.toggle('has-disc', disc > 0);
+      }
+      const priceInput = tile.querySelector('.cfg-tile-price-input');
+      if (priceInput) {
+        if (source !== 'inline_price') {
+          priceInput.value = unit > 0 ? String(calcDiscountedLineTotal(lineGross, disc)) : '';
+        }
+        priceInput.classList.toggle('has-disc', disc > 0);
       }
       const freeBtn = tile.querySelector('.btn-free-pill');
       if (freeBtn) {
@@ -2457,8 +2532,27 @@
       if (!cfgState.discounts) cfgState.discounts = {};
       cfgState.discounts[itemId] = clampDiscountPct(val);
       refreshStepcraftTileDisplay(itemId, source);
-      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' || source === 'panel_price' });
       updatePreview();
+    }
+
+    function setStepcraftItemPrice(itemId, val) {
+      const allItems = [
+        ...(STEPCRAFT_DATA.models[cfgState.series] || []),
+        ...STEPCRAFT_DATA.spindles,
+        ...STEPCRAFT_DATA.tools,
+        ...STEPCRAFT_DATA.tables,
+        ...STEPCRAFT_DATA.addons,
+        ...STEPCRAFT_DATA.assembly
+      ];
+      const found = allItems.find(x => x.id === itemId);
+      if (!found) return;
+      const unit = (cfgState.modelId === 'm1400' && found.id === 'table_tslot')
+        ? 0
+        : getStepcraftItemEffectivePrice(found, cfgState.modelId);
+      const gross = unit * getStepcraftItemQty(itemId);
+      const pct = calcDiscountPctFromPrice(gross, val);
+      setStepcraftItemDiscount(itemId, pct, 'inline_price');
     }
 
     function toggleStepcraftItemFree(itemId) {
@@ -2638,6 +2732,8 @@
               הנחה:
               <input type="number" id="optDisc_${opt.id}" class="disc-input-inline ${disc > 0 ? 'has-disc' : ''}" style="width: 46px; padding: 1px 3px; font-size: 11px;" min="0" max="100" step="1" value="${disc}" oninput="setCatalogOptionDiscount('${opt.id}', this.value, 'inline')">
               <span class="disc-unit">%</span>
+              <span class="disc-unit">₪</span>
+              <input type="number" id="optPrice_${opt.id}" class="price-input-inline ${disc > 0 ? 'has-disc' : ''}" style="width: 62px; padding: 1px 3px; font-size: 11px;" min="0" step="1" value="${calcDiscountedLineTotal(lineTotal, disc)}" title="הזן מחיר סופי לשורה לחישוב אחוז הנחה" oninput="setCatalogOptionPrice('${opt.id}', this.value)">
               <button type="button" id="optFreeBtn_${opt.id}" class="btn-free-pill ${disc >= 100 ? 'active' : ''}" onclick="toggleCatalogOptionFree('${opt.id}')" title="100% הנחה (ללא עלות)">100%</button>
             </span>
           </div>` : "";
@@ -2721,7 +2817,7 @@
         const controlsBar = (isSelected && (item.price > 0 || isBase))
           ? `<div class="cfg-tile-controls" onclick="event.stopPropagation()">
               <span class="cfg-tile-qty" title="כמות">×<input type="number" min="1" value="${qty}" oninput="setStepcraftItemQty('${item.id}', this.value)"></span>
-              ${item.price > 0 ? `<span class="cfg-tile-disc" title="הנחה לשורה זו">-<input type="number" min="0" max="100" step="1" class="${disc > 0 ? 'has-disc' : ''}" value="${disc}" oninput="setStepcraftItemDiscount('${item.id}', this.value, 'inline')">%<button type="button" class="btn-free-pill ${disc >= 100 ? 'active' : ''}" style="padding: 1px 4px; font-size: 9.5px;" onclick="toggleStepcraftItemFree('${item.id}')" title="100% הנחה">100%</button></span>` : ''}
+              ${item.price > 0 ? `<span class="cfg-tile-disc" title="הנחה או מחיר סופי לשורה זו">-<input type="number" min="0" max="100" step="1" class="${disc > 0 ? 'has-disc' : ''}" value="${disc}" oninput="setStepcraftItemDiscount('${item.id}', this.value, 'inline')">% ₪<input type="number" min="0" step="1" class="cfg-tile-price-input ${disc > 0 ? 'has-disc' : ''}" value="${calcDiscountedLineTotal(linePrice, disc)}" title="הזן מחיר סופי לשורה לחישוב אחוז הנחה" oninput="setStepcraftItemPrice('${item.id}', this.value)"><button type="button" class="btn-free-pill ${disc >= 100 ? 'active' : ''}" style="padding: 1px 4px; font-size: 9.5px;" onclick="toggleStepcraftItemFree('${item.id}')" title="100% הנחה">100%</button></span>` : ''}
             </div>`
           : '';
         return `<div class="cfg-tile ${isSelected ? 'selected' : ''}" data-item-id="${item.id}" onclick="${onSelect}('${item.id}')">
@@ -2902,6 +2998,13 @@
         if (source !== 'inline') discInput.value = String(disc);
         discInput.classList.toggle('has-disc', disc > 0);
       }
+      const finalPriceInput = document.getElementById('extraFinalPrice_' + item.id);
+      if (finalPriceInput) {
+        if (source !== 'inline_price') {
+          finalPriceInput.value = unit > 0 ? String(calcDiscountedLineTotal(lineTotal, disc)) : '';
+        }
+        finalPriceInput.classList.toggle('has-disc', disc > 0 && unit > 0);
+      }
       const freeBtn = document.getElementById('extraFreeBtn_' + item.id);
       if (freeBtn) {
         freeBtn.classList.toggle('active', disc >= 100 && unit > 0);
@@ -2922,8 +3025,17 @@
         }
         refreshManualExtraInlineDisplay(item, source || 'inline');
       }
-      recalcPricesWithExtras({ skipPanelRender: source === 'panel' });
+      recalcPricesWithExtras({ skipPanelRender: source === 'panel' || source === 'panel_price' });
       updatePreview();
+    }
+
+    function setManualExtraFinalPrice(id, val) {
+      const item = manualExtras.find(e => e.id === id);
+      if (!item) return;
+      const qty = Math.max(1, parseInt(item.qty, 10) || 1);
+      const gross = (parseFloat(item.price) || 0) * qty;
+      const pct = calcDiscountPctFromPrice(gross, val);
+      updateManualExtra(id, 'discount', pct, 'inline_price');
     }
 
     function toggleManualExtraFree(id) {
@@ -2973,6 +3085,8 @@
             <span class="line-discount-ctrl">
               <input type="number" id="extraDisc_${item.id}" class="disc-input-inline ${disc > 0 ? 'has-disc' : ''}" min="0" max="100" step="1" style="width: 46px;" value="${disc}" oninput="updateManualExtra('${item.id}', 'discount', this.value, 'inline')">
               <span class="disc-unit">%</span>
+              <span class="disc-unit">₪</span>
+              <input type="number" id="extraFinalPrice_${item.id}" class="price-input-inline ${disc > 0 && unit > 0 ? 'has-disc' : ''}" min="0" step="1" style="width: 64px;" value="${unit > 0 ? calcDiscountedLineTotal(lineTotal, disc) : ''}" placeholder="מחיר" title="הזן מחיר סופי לשורה לחישוב אחוז הנחה" oninput="setManualExtraFinalPrice('${item.id}', this.value)">
               <button type="button" id="extraFreeBtn_${item.id}" class="btn-free-pill ${disc >= 100 && unit > 0 ? 'active' : ''}" onclick="toggleManualExtraFree('${item.id}')" title="100% הנחה (ללא עלות)">100%</button>
             </span>
             <span id="extraTotal_${item.id}" style="font-size: 11px; color: #0052cc; font-weight: 600; margin-right: auto;">${totalLabel}</span>
@@ -3095,14 +3209,7 @@
       return `${qtyPart}₪ ${line.gross.toLocaleString('he-IL')} ← ₪ ${line.net.toLocaleString('he-IL')} (${line.discountPct}%-)`;
     }
 
-    function onLineDiscountPanelInput(idx, kind, id, val, isFreeToggle) {
-      const currentLines = getActivePricedLines();
-      const target = currentLines[idx];
-      const pct = isFreeToggle
-        ? (target && target.discountPct >= 100 ? 0 : 100)
-        : clampDiscountPct(val);
-      const src = isFreeToggle ? 'button' : 'panel';
-
+    function applyLineDiscountByKind(kind, id, pct, src) {
       if (kind === 'catalog_machine') {
         setCatalogMachineDiscount(pct, src);
       } else if (kind === 'catalog_option') {
@@ -3112,24 +3219,56 @@
       } else if (kind === 'manual_extra') {
         updateManualExtra(id, 'discount', pct, src);
       }
+    }
+
+    function updateLineDiscountPanelRowUi(idx, updatedLine, allLines, skipPriceInput) {
+      if (updatedLine) {
+        const subEl = document.getElementById('ldSub_' + idx);
+        if (subEl) subEl.textContent = formatLineDiscountSubText(updatedLine);
+        const inputEl = document.getElementById('ldInput_' + idx);
+        if (inputEl) {
+          if (skipPriceInput) inputEl.value = String(updatedLine.discountPct);
+          inputEl.classList.toggle('has-disc', updatedLine.discountPct > 0);
+        }
+        const priceEl = document.getElementById('ldPrice_' + idx);
+        if (priceEl) {
+          if (!skipPriceInput) priceEl.value = String(updatedLine.net);
+          priceEl.classList.toggle('has-disc', updatedLine.discountPct > 0);
+        }
+        const freeEl = document.getElementById('ldFree_' + idx);
+        if (freeEl) freeEl.classList.toggle('active', updatedLine.discountPct >= 100);
+      }
+      const resetWrap = document.getElementById('ldResetWrap');
+      if (resetWrap) {
+        const anyActive = allLines.some(l => l.discountPct > 0);
+        resetWrap.style.display = anyActive ? 'flex' : 'none';
+      }
+    }
+
+    function onLineDiscountPanelInput(idx, kind, id, val, isFreeToggle) {
+      const currentLines = getActivePricedLines();
+      const target = currentLines[idx];
+      const pct = isFreeToggle
+        ? (target && target.discountPct >= 100 ? 0 : 100)
+        : clampDiscountPct(val);
+      const src = isFreeToggle ? 'button' : 'panel';
+
+      applyLineDiscountByKind(kind, id, pct, src);
 
       if (!isFreeToggle) {
         const updatedLines = getActivePricedLines();
-        const updatedLine = updatedLines[idx];
-        if (updatedLine) {
-          const subEl = document.getElementById('ldSub_' + idx);
-          if (subEl) subEl.textContent = formatLineDiscountSubText(updatedLine);
-          const inputEl = document.getElementById('ldInput_' + idx);
-          if (inputEl) inputEl.classList.toggle('has-disc', updatedLine.discountPct > 0);
-          const freeEl = document.getElementById('ldFree_' + idx);
-          if (freeEl) freeEl.classList.toggle('active', updatedLine.discountPct >= 100);
-        }
-        const resetWrap = document.getElementById('ldResetWrap');
-        if (resetWrap) {
-          const anyActive = updatedLines.some(l => l.discountPct > 0);
-          resetWrap.style.display = anyActive ? 'flex' : 'none';
-        }
+        updateLineDiscountPanelRowUi(idx, updatedLines[idx], updatedLines, false);
       }
+    }
+
+    function onLinePricePanelInput(idx, kind, id, val) {
+      const currentLines = getActivePricedLines();
+      const target = currentLines[idx];
+      if (!target) return;
+      const pct = calcDiscountPctFromPrice(target.gross, val);
+      applyLineDiscountByKind(kind, id, pct, 'panel_price');
+      const updatedLines = getActivePricedLines();
+      updateLineDiscountPanelRowUi(idx, updatedLines[idx], updatedLines, true);
     }
 
     function resetAllLineDiscounts() {
@@ -3165,7 +3304,7 @@
       const anyActive = lines.some(l => l.discountPct > 0);
       let html = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; padding-bottom: 5px; border-bottom: 1px solid #dfe1e6;">
-          <span style="font-size: 11.5px; font-weight: 700; color: #091e42;">הגדר אחוז הנחה לכל שורה בנפרד:</span>
+          <span style="font-size: 11.5px; font-weight: 700; color: #091e42;">הגדר הנחה (%) או מחיר סופי (₪) לכל שורה:</span>
           <span id="ldResetWrap" style="display: ${anyActive ? 'flex' : 'none'};">
             <button type="button" class="btn-free-pill" style="color: #bf2600; border-color: #ffbdad; background: #ffebe6;" onclick="resetAllLineDiscounts()">איפוס הנחות שורה</button>
           </span>
@@ -3184,6 +3323,8 @@
             <div class="line-discount-ctrl">
               <input type="number" id="ldInput_${idx}" class="disc-input-inline ${line.discountPct > 0 ? 'has-disc' : ''}" min="0" max="100" step="1" value="${line.discountPct}" oninput="onLineDiscountPanelInput(${idx}, '${line.kind}', '${safeId}', this.value, false)">
               <span class="disc-unit">%</span>
+              <span class="disc-unit">₪</span>
+              <input type="number" id="ldPrice_${idx}" class="price-input-inline ${line.discountPct > 0 ? 'has-disc' : ''}" min="0" step="1" value="${line.net}" title="הזן מחיר סופי לשורה לחישוב אחוז הנחה" oninput="onLinePricePanelInput(${idx}, '${line.kind}', '${safeId}', this.value)">
               <button type="button" id="ldFree_${idx}" class="btn-free-pill ${line.discountPct >= 100 ? 'active' : ''}" onclick="onLineDiscountPanelInput(${idx}, '${line.kind}', '${safeId}', 100, true)" title="100% הנחה לשורה זו">100%</button>
             </div>
           </div>
@@ -3204,6 +3345,9 @@
         document.getElementById('finalPrice').value = '';
       }
       updateLineDiscountsToggleButton();
+      if (!opts || !opts.skipMachinePriceSync) {
+        refreshCatalogMachinePriceDisplay();
+      }
       if (!opts || !opts.skipPanelRender) {
         renderLineDiscountsPanel();
       }
@@ -3239,7 +3383,17 @@
     }
 
     function onFinalPriceInput() {
-      // When user edits final price manually, clear discount (do not recalculate)
+      const { grossTotal, afterLineDiscounts } = getQuoteTotals();
+      const baseStr = document.getElementById('customPrice').value.trim();
+      const base = grossTotal > 0
+        ? afterLineDiscounts
+        : (parseFloat(baseStr.replace(/[^0-9.]/g, '')) || 0);
+      const finalVal = document.getElementById('finalPrice').value.trim();
+      const pct = calcDiscountPctFromPrice(base, finalVal);
+      const discEl = document.getElementById('discountPercent');
+      if (discEl) {
+        discEl.value = String(pct);
+      }
       updatePreview();
     }
 
