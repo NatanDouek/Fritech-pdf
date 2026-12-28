@@ -1188,6 +1188,104 @@
       border-color: var(--primary);
       background: #ebf2fa;
     }
+    .variation-scope-btn {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid #cfd7e3;
+      background: #f4f5f7;
+      color: #42526e;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .variation-scope-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: #eef4ff;
+    }
+    .variation-scope-btn.is-global {
+      background: #e6f0ff;
+      border-color: #7ab0ff;
+      color: #0052cc;
+    }
+    .variation-scope-btn.is-families {
+      background: #e8f7f5;
+      border-color: #57c5b6;
+      color: #0f6b61;
+    }
+    .variation-scope-panel {
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: #f4f7fb;
+      border: 1px solid #c9d7eb;
+      border-radius: 6px;
+      width: 100%;
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .variation-scope-modes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .variation-scope-mode-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid #c1c7d0;
+      background: #fff;
+      color: #42526e;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .variation-scope-mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .variation-family-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      padding-top: 4px;
+      border-top: 1px dashed #cbd6e6;
+    }
+    .variation-family-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #172b4d;
+      background: #fff;
+      border: 1px solid #cfd7e3;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+    .variation-family-chip input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      margin: 0;
+    }
+    .modal-option-scope-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #dfe1e6;
+      font-size: 11.5px;
+    }
 
         /* PRINT RULES FOR EXACT SINGLE A4 PAGE */
     @page {
@@ -1752,6 +1850,12 @@
             <h3><span class="cfg-step-num">6</span> אופן אספקה, הרכבה וכיול</h3>
           </div>
           <div class="cfg-tiles-grid" id="cfg-assembly-grid"></div>
+        </div>
+
+        <!-- Global / Family Machine Variations / Options -->
+        <div id="stepcraftVariationsBox" class="catalog-variations-box" style="display: none;">
+          <div class="catalog-variations-title">⚙️ תוספות ושדרוגי דגם:</div>
+          <div id="stepcraftVariationsContent"></div>
         </div>
       </div>
 
@@ -2409,8 +2513,8 @@
     }
 
     function refreshCatalogOptionInlineDisplay(optId, source) {
-      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
-      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      const opt = getEffectiveCatalogOptions(m, currentAppMode).find(o => o.id === optId);
       if (!opt) return;
       const qty = getCatalogOptionQty(optId);
       const disc = getCatalogOptionDiscount(optId);
@@ -2454,8 +2558,8 @@
     }
 
     function setCatalogOptionPrice(optId, val) {
-      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
-      const opt = m && m.options ? m.options.find(o => o.id === optId) : null;
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      const opt = getEffectiveCatalogOptions(m, currentAppMode).find(o => o.id === optId);
       if (!opt) return;
       const gross = (opt.price || 0) * getCatalogOptionQty(optId);
       const pct = calcDiscountPctFromPrice(gross, val);
@@ -2607,6 +2711,7 @@
         recalcPricesWithExtras();
       } else {
         renderStepcraftGrids();
+        renderCatalogVariations(null);
         setStepcraftPrice();
       }
       updatePreview();
@@ -2652,6 +2757,10 @@
         renderCatalogVariations(currentM);
         setDefaultPrice(currentM);
       } else {
+        selectedCatalogOptions = [];
+        selectedCatalogOptionQtys = {};
+        selectedCatalogOptionDiscounts = {};
+        renderCatalogVariations(null);
         setStepcraftPrice();
       }
 
@@ -2695,25 +2804,190 @@
 
     // CATALOG MACHINE VARIATIONS / OPTIONS
     let selectedCatalogOptions = [];
+    let expandedVariationScopeId = null;
+
+    function getEffectiveCatalogOptions(machine, category) {
+      const cat = category || currentAppMode;
+      const globalMap = new Map(GLOBAL_VARIATION_OPTIONS.map(o => [o.id, o]));
+      const result = [];
+      if (cat !== 'stepcraft' && machine && Array.isArray(machine.options)) {
+        machine.options.forEach(opt => {
+          if (!globalMap.has(opt.id)) {
+            result.push({ ...opt, scope: 'machine', families: [] });
+          }
+        });
+      }
+      GLOBAL_VARIATION_OPTIONS.forEach(gOpt => {
+        const applies = gOpt.scope === 'global' ||
+          (gOpt.scope === 'families' && Array.isArray(gOpt.families) && gOpt.families.includes(cat));
+        if (applies) {
+          result.push({ ...gOpt });
+        }
+      });
+      return result;
+    }
+
+    function getVariationScopeBadge(opt) {
+      if (opt.scope === 'global') {
+        return { text: '🌐 כל המכונות', cls: 'is-global', title: 'זמין בכל המכונות כולל Stepcraft' };
+      }
+      if (opt.scope === 'families') {
+        const names = MACHINE_FAMILIES
+          .filter(f => Array.isArray(opt.families) && opt.families.includes(f.key))
+          .map(f => f.label);
+        const summary = names.length ? names.join(', ') : 'ללא משפחות';
+        return { text: `🏷️ ${summary}`, cls: 'is-families', title: `זמין למשפחות: ${summary}` };
+      }
+      return { text: '📍 דגם זה', cls: '', title: 'זמין לדגם זה בלבד (לחץ להחלה גלובלית או לפי משפחה)' };
+    }
+
+    function persistMachineToCatalogDelta(cat, machine, delta) {
+      if (!machine || cat === 'stepcraft') return;
+      const addedEntry = delta.added.find(a => a.category === cat && a.machine.id === machine.id);
+      if (addedEntry) {
+        addedEntry.machine = machine;
+      } else {
+        delta.edited[`${cat}:${machine.id}`] = {
+          category: cat,
+          originalId: machine.id,
+          machine
+        };
+      }
+    }
+
+    function toggleVariationScopeEditor(optId) {
+      expandedVariationScopeId = (expandedVariationScopeId === optId) ? null : optId;
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      renderCatalogVariations(m);
+    }
+
+    function setVariationScope(optId, newScope) {
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      const opt = getEffectiveCatalogOptions(m, currentAppMode).find(o => o.id === optId);
+      if (!opt) return;
+
+      const delta = getStoredCatalogDelta();
+      if (newScope === 'machine') {
+        delta.globalOptions = delta.globalOptions.filter(o => o.id !== optId);
+        if (currentAppMode !== 'stepcraft' && m) {
+          if (!Array.isArray(m.options)) m.options = [];
+          if (!m.options.some(o => o.id === optId)) {
+            m.options.push({
+              id: opt.id,
+              label: opt.label,
+              name: opt.name || opt.label,
+              desc: opt.desc || '',
+              price: opt.price || 0
+            });
+          }
+          persistMachineToCatalogDelta(currentAppMode, m, delta);
+        } else {
+          selectedCatalogOptions = selectedCatalogOptions.filter(id => id !== optId);
+          expandedVariationScopeId = null;
+        }
+      } else {
+        const families = newScope === 'global'
+          ? MACHINE_FAMILIES.map(f => f.key)
+          : (opt.scope === 'families' && Array.isArray(opt.families) && opt.families.length > 0
+              ? opt.families.slice()
+              : [currentAppMode]);
+        const entry = {
+          id: opt.id,
+          label: opt.label,
+          name: opt.name || opt.label,
+          desc: opt.desc || '',
+          price: opt.price || 0,
+          scope: newScope,
+          families
+        };
+        const existingIdx = delta.globalOptions.findIndex(o => o.id === optId);
+        if (existingIdx >= 0) {
+          delta.globalOptions[existingIdx] = entry;
+        } else {
+          delta.globalOptions.push(entry);
+        }
+      }
+
+      GLOBAL_VARIATION_OPTIONS = delta.globalOptions.map(o => ({ ...o }));
+      saveStoredCatalogDelta(delta);
+      renderCatalogVariations(m);
+      recalcPricesWithExtras();
+      updatePreview();
+    }
+
+    function toggleVariationFamily(optId, familyKey) {
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      const opt = getEffectiveCatalogOptions(m, currentAppMode).find(o => o.id === optId);
+      if (!opt) return;
+
+      const delta = getStoredCatalogDelta();
+      let existing = delta.globalOptions.find(o => o.id === optId);
+      if (!existing) {
+        existing = {
+          id: opt.id,
+          label: opt.label,
+          name: opt.name || opt.label,
+          desc: opt.desc || '',
+          price: opt.price || 0,
+          scope: 'families',
+          families: [currentAppMode]
+        };
+        delta.globalOptions.push(existing);
+      }
+
+      existing.scope = 'families';
+      const set = new Set(Array.isArray(existing.families) ? existing.families : []);
+      if (set.has(familyKey)) {
+        if (set.size <= 1) {
+          showToast('יש להשאיר לפחות משפחה אחת או להעביר ל"דגם זה בלבד".');
+          renderCatalogVariations(m);
+          return;
+        }
+        set.delete(familyKey);
+      } else {
+        set.add(familyKey);
+      }
+      existing.families = Array.from(set);
+
+      GLOBAL_VARIATION_OPTIONS = delta.globalOptions.map(o => ({ ...o }));
+      saveStoredCatalogDelta(delta);
+
+      if (!existing.families.includes(currentAppMode)) {
+        selectedCatalogOptions = selectedCatalogOptions.filter(id => id !== optId);
+        if (expandedVariationScopeId === optId) expandedVariationScopeId = null;
+      }
+
+      renderCatalogVariations(m);
+      recalcPricesWithExtras();
+      updatePreview();
+    }
 
     function renderCatalogVariations(machine) {
-      const box = document.getElementById("catalogVariationsBox");
-      const content = document.getElementById("catalogVariationsContent");
+      const isStepcraft = currentAppMode === 'stepcraft';
+      const box = document.getElementById(isStepcraft ? "stepcraftVariationsBox" : "catalogVariationsBox");
+      const content = document.getElementById(isStepcraft ? "stepcraftVariationsContent" : "catalogVariationsContent");
+      const otherBox = document.getElementById(isStepcraft ? "catalogVariationsBox" : "stepcraftVariationsBox");
+      if (otherBox) otherBox.style.display = "none";
       if (!box || !content) return;
 
-      if (!machine || !machine.options || machine.options.length === 0) {
+      const effectiveOptions = getEffectiveCatalogOptions(isStepcraft ? null : machine, currentAppMode);
+      if (effectiveOptions.length === 0) {
         box.style.display = "none";
         content.innerHTML = "";
         selectedCatalogOptions = [];
         selectedCatalogOptionQtys = {};
         selectedCatalogOptionDiscounts = {};
+        expandedVariationScopeId = null;
         return;
       }
+
+      const validIds = new Set(effectiveOptions.map(o => o.id));
+      selectedCatalogOptions = selectedCatalogOptions.filter(id => validIds.has(id));
 
       box.style.display = "block";
       let html = '<ul class="variation-radios">';
 
-      machine.options.forEach(opt => {
+      effectiveOptions.forEach(opt => {
         const isChecked = selectedCatalogOptions.includes(opt.id);
         const qty = getCatalogOptionQty(opt.id);
         const disc = getCatalogOptionDiscount(opt.id);
@@ -2722,6 +2996,25 @@
         const displayTotal = opt.price > 0
           ? formatSidebarLinePriceHtml(lineTotal, isChecked ? disc : 0, false, '', 'כלול')
           : "כלול";
+        const scopeBadge = getVariationScopeBadge(opt);
+        const isScopeOpen = expandedVariationScopeId === opt.id;
+        const scopePanel = isScopeOpen ? `
+          <div class="variation-scope-panel" onclick="event.stopPropagation()">
+            <div class="variation-scope-modes">
+              <span style="font-size: 11px; font-weight: 700; color: #42526e;">היקף:</span>
+              <button type="button" class="variation-scope-mode-btn ${opt.scope === 'machine' ? 'active' : ''}" onclick="setVariationScope('${opt.id}', 'machine')">${isStepcraft ? '✕ הסר מ-Stepcraft' : '📍 דגם זה בלבד'}</button>
+              <button type="button" class="variation-scope-mode-btn ${opt.scope === 'global' ? 'active' : ''}" onclick="setVariationScope('${opt.id}', 'global')">🌐 כל המכונות (כולל Stepcraft)</button>
+              <button type="button" class="variation-scope-mode-btn ${opt.scope === 'families' ? 'active' : ''}" onclick="setVariationScope('${opt.id}', 'families')">🏷️ לפי משפחה</button>
+            </div>
+            ${opt.scope === 'families' ? `
+              <div class="variation-family-chips">
+                ${MACHINE_FAMILIES.map(f => {
+                  const famChecked = Array.isArray(opt.families) && opt.families.includes(f.key);
+                  return `<label class="variation-family-chip"><input type="checkbox" ${famChecked ? 'checked="checked"' : ''} onchange="toggleVariationFamily('${opt.id}', '${f.key}')">${escapeHtml(f.label)}</label>`;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>` : "";
         const controlsRow = (isChecked && opt.price > 0) ? `
           <div onclick="event.stopPropagation()" style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 6px; padding-top: 6px; border-top: 1px dashed #c1d3ee; width: 100%; cursor: default;">
             <span style="display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #42526e; font-weight: 600;">
@@ -2743,9 +3036,13 @@
               <input type="checkbox" id="opt_${opt.id}" ${isChecked ? 'checked="checked"' : ""} onclick="event.stopPropagation(); toggleCatalogOption('${opt.id}')">
               <label for="opt_${opt.id}">
                 <span>${escapeHtml(opt.label)}${priceStr}</span>
-                <span id="optTotal_${opt.id}" style="font-size: 11.5px; color: var(--primary); font-weight: 700; white-space: nowrap;">${displayTotal}</span>
+                <span style="display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0;">
+                  <button type="button" class="variation-scope-btn ${scopeBadge.cls}" title="${escapeHtml(scopeBadge.title)}" onclick="event.stopPropagation(); toggleVariationScopeEditor('${opt.id}')">${escapeHtml(scopeBadge.text)}</button>
+                  <span id="optTotal_${opt.id}" style="font-size: 11.5px; color: var(--primary); font-weight: 700; white-space: nowrap;">${displayTotal}</span>
+                </span>
               </label>
             </div>
+            ${scopePanel}
             ${controlsRow}
           </li>
         `;
@@ -2756,23 +3053,24 @@
     }
 
     function toggleCatalogOption(optId, event) {
-      if (event && event.target && event.target.tagName === "INPUT") return;
+      if (event && event.target && (event.target.tagName === "INPUT" || event.target.tagName === "BUTTON" || event.target.closest('.variation-scope-panel'))) return;
       const idx = selectedCatalogOptions.indexOf(optId);
       if (idx >= 0) {
         selectedCatalogOptions.splice(idx, 1);
       } else {
         selectedCatalogOptions.push(optId);
       }
-      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
       renderCatalogVariations(m);
       recalcPricesWithExtras();
       updatePreview();
     }
 
     function getSelectedCatalogOptionData() {
-      const m = currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0];
-      if (!m || !m.options || selectedCatalogOptions.length === 0) return [];
-      return m.options.filter(opt => selectedCatalogOptions.includes(opt.id));
+      if (selectedCatalogOptions.length === 0) return [];
+      const m = currentAppMode === 'stepcraft' ? null : (currentFilteredList[selectedCatalogIndex] || getActiveCategoryList()[0]);
+      const opts = getEffectiveCatalogOptions(m, currentAppMode);
+      return opts.filter(opt => selectedCatalogOptions.includes(opt.id));
     }
 
     function onMachineChange() {
@@ -3153,6 +3451,10 @@
           pushLine('stepcraft', a.id, 'שדרוג', a.name, getStepcraftItemEffectivePrice(a, curModel.id), getStepcraftItemQty(a.id), getStepcraftItemDiscount(a.id));
         });
         pushLine('stepcraft', assembly.id, 'הרכבה ואספקה', assembly.name, assembly.price, getStepcraftItemQty(assembly.id), getStepcraftItemDiscount(assembly.id));
+        const scOptList = getSelectedCatalogOptionData();
+        scOptList.forEach(opt => {
+          pushLine('catalog_option', opt.id, 'תוספת דגם', opt.name || opt.label, opt.price || 0, getCatalogOptionQty(opt.id), getCatalogOptionDiscount(opt.id));
+        });
       }
 
       manualExtras.forEach(extra => {
@@ -3706,6 +4008,20 @@
           priceHtml: formatDatasheetLinePriceHtml(assembly.price, asmQty, getStepcraftItemDiscount(assembly.id), false, 'כלול (קיט)')
         });
 
+        // 6.5 Global / Family Variations
+        const selectedScOpts = getSelectedCatalogOptionData();
+        selectedScOpts.forEach(optItem => {
+          const qty = getCatalogOptionQty(optItem.id);
+          const unitPrice = optItem.price || 0;
+          const optDisc = getCatalogOptionDiscount(optItem.id);
+          const unitNote = (qty > 1 && unitPrice > 0) ? ` [₪ ${unitPrice.toLocaleString('he-IL')} ליח']` : '';
+          items.push({
+            label: '⭐ ' + (optItem.name || optItem.label) + (qty > 1 ? ` (×${qty})` : ''),
+            val: [(optItem.desc || ''), unitNote].filter(Boolean).join('').trim(),
+            priceHtml: formatDatasheetLinePriceHtml(unitPrice, qty, optDisc, false, 'כלול')
+          });
+        });
+
         // 7. Manual Extras
         if (manualExtras.length) {
           manualExtras.forEach(extra => {
@@ -3822,6 +4138,14 @@
       options: []
     };
 
+    let GLOBAL_VARIATION_OPTIONS = [];
+    const MACHINE_FAMILIES = [
+      { key: 'cnc', label: 'CNC' },
+      { key: 'co2', label: 'לייזר CO₂' },
+      { key: 'fiber', label: 'לייזר פייבר' },
+      { key: 'stepcraft', label: 'Stepcraft' }
+    ];
+
     function getCategoryArrayByKey(cat) {
       if (cat === 'co2') return CO2_LASER_DATA;
       if (cat === 'fiber') return FIBER_LASER_DATA;
@@ -3831,14 +4155,15 @@
     function getStoredCatalogDelta() {
       try {
         const parsed = FritechDataStore.loadCatalogDelta();
-        if (!parsed) return { added: [], edited: {}, deleted: [] };
+        if (!parsed) return { added: [], edited: {}, deleted: [], globalOptions: [] };
         return {
           added: Array.isArray(parsed.added) ? parsed.added : [],
           edited: parsed.edited && typeof parsed.edited === 'object' ? parsed.edited : {},
-          deleted: Array.isArray(parsed.deleted) ? parsed.deleted : []
+          deleted: Array.isArray(parsed.deleted) ? parsed.deleted : [],
+          globalOptions: Array.isArray(parsed.globalOptions) ? parsed.globalOptions : []
         };
       } catch (e) {
-        return { added: [], edited: {}, deleted: [] };
+        return { added: [], edited: {}, deleted: [], globalOptions: [] };
       }
     }
 
@@ -3849,7 +4174,7 @@
 
     function updateUnsavedBadge(delta) {
       const d = delta || getStoredCatalogDelta();
-      const hasChanges = d.added.length > 0 || Object.keys(d.edited).length > 0 || d.deleted.length > 0;
+      const hasChanges = d.added.length > 0 || Object.keys(d.edited).length > 0 || d.deleted.length > 0 || (d.globalOptions && d.globalOptions.length > 0);
       const badge = document.getElementById('unsavedDataBadge');
       if (badge) badge.style.display = hasChanges ? 'inline-block' : 'none';
       const resetBtn = document.getElementById('mmBtnResetLocal');
@@ -3858,6 +4183,15 @@
 
     function loadCustomCatalogChanges() {
       const delta = getStoredCatalogDelta();
+      GLOBAL_VARIATION_OPTIONS = delta.globalOptions.map(o => ({
+        id: o.id,
+        label: o.label || o.name || '',
+        name: o.name || o.label || '',
+        desc: o.desc || '',
+        price: parseFloat(o.price) || 0,
+        scope: o.scope === 'families' ? 'families' : 'global',
+        families: Array.isArray(o.families) ? o.families.slice() : []
+      }));
       // 1. Apply deletions
       delta.deleted.forEach(item => {
         const arr = getCategoryArrayByKey(item.category);
@@ -3924,18 +4258,22 @@
           openMachineModal('add');
           return;
         }
+        const effectiveOpts = getEffectiveCatalogOptions(m, defaultCat);
         modalEditState = {
           mode: 'edit',
           originalCategory: defaultCat,
           originalId: m.id,
+          originalGlobalIds: effectiveOpts.filter(o => o.scope !== 'machine').map(o => o.id),
           specs: Array.isArray(m.specs) ? m.specs.map(s => ({ label: s.label || '', value: s.value || '' })) : [],
-          options: Array.isArray(m.options) ? m.options.map(o => ({
+          options: effectiveOpts.map(o => ({
             id: o.id || '',
             label: o.label || '',
             name: o.name || '',
             desc: o.desc || '',
-            price: o.price || 0
-          })) : []
+            price: o.price || 0,
+            scope: o.scope || 'machine',
+            families: Array.isArray(o.families) ? o.families.slice() : []
+          }))
         };
         titleEl.textContent = `✏️ עריכת מכונה: ${m.id}`;
         copyBtn.style.display = 'inline-flex';
@@ -4093,14 +4431,57 @@
         const price = parseFloat(card.querySelector('.opt-price-input').value) || 0;
         const desc = card.querySelector('.opt-desc-input').value.trim();
         const existingId = card.getAttribute('data-opt-id') || '';
+        const scope = card.getAttribute('data-opt-scope') || 'machine';
+        const familiesAttr = card.getAttribute('data-opt-families') || '';
+        const families = familiesAttr ? familiesAttr.split(',').filter(Boolean) : [];
         return {
           id: existingId || ('opt_' + (i + 1) + '_' + Date.now().toString().slice(-4)),
           label,
           name: name || label,
           desc,
-          price
+          price,
+          scope,
+          families
         };
       });
+    }
+
+    function setModalOptionScope(idx, newScope) {
+      syncOptionsFromDom();
+      const opt = modalEditState.options[idx];
+      if (!opt) return;
+      opt.scope = newScope;
+      if (newScope === 'global') {
+        opt.families = MACHINE_FAMILIES.map(f => f.key);
+      } else if (newScope === 'families') {
+        if (!Array.isArray(opt.families) || opt.families.length === 0) {
+          const cat = document.getElementById('mmCategory')?.value || currentAppMode || 'cnc';
+          opt.families = [cat === 'stepcraft' ? 'stepcraft' : cat];
+        }
+      } else {
+        opt.families = [];
+      }
+      renderModalOptions();
+    }
+
+    function toggleModalOptionFamily(idx, familyKey) {
+      syncOptionsFromDom();
+      const opt = modalEditState.options[idx];
+      if (!opt) return;
+      const set = new Set(Array.isArray(opt.families) ? opt.families : []);
+      if (set.has(familyKey)) {
+        if (set.size <= 1) {
+          showToast('יש לבחור לפחות משפחה אחת או להעביר ל"דגם זה בלבד".');
+          renderModalOptions();
+          return;
+        }
+        set.delete(familyKey);
+      } else {
+        set.add(familyKey);
+      }
+      opt.scope = 'families';
+      opt.families = Array.from(set);
+      renderModalOptions();
     }
 
     function renderModalOptions() {
@@ -4109,8 +4490,11 @@
         container.innerHTML = '<div style="font-size: 12px; color: #6b778c;">אין תוספות או שדרוגים מוגדרים לדגם זה.</div>';
         return;
       }
-      container.innerHTML = modalEditState.options.map((o, idx) => `
-        <div class="option-editor-card" data-opt-id="${escapeHtml(o.id)}">
+      container.innerHTML = modalEditState.options.map((o, idx) => {
+        const scope = o.scope || 'machine';
+        const families = Array.isArray(o.families) ? o.families : [];
+        return `
+        <div class="option-editor-card" data-opt-id="${escapeHtml(o.id)}" data-opt-scope="${escapeHtml(scope)}" data-opt-families="${escapeHtml(families.join(','))}">
           <div class="option-editor-grid">
             <input type="text" class="form-control opt-label-input" style="font-size: 12px; padding: 5px 8px;" value="${escapeHtml(o.label)}" placeholder="שם קצר (למשל: ציר רביעי)">
             <input type="text" class="form-control opt-name-input" style="font-size: 12px; padding: 5px 8px;" value="${escapeHtml(o.name)}" placeholder="שם מלא במפרט (אופציונלי)">
@@ -4118,8 +4502,19 @@
             <button type="button" class="btn-sm btn-sm-danger" style="padding: 4px 8px;" onclick="removeModalOptionRow(${idx})" title="מחק שדרוג">✕</button>
           </div>
           <input type="text" class="form-control opt-desc-input" style="font-size: 11.5px; padding: 4px 8px;" value="${escapeHtml(o.desc)}" placeholder="תיאור התוספת בטבלת המפרט (אופציונלי)">
+          <div class="modal-option-scope-row">
+            <span style="font-weight: 700; color: #42526e;">היקף:</span>
+            <button type="button" class="variation-scope-mode-btn ${scope === 'machine' ? 'active' : ''}" onclick="setModalOptionScope(${idx}, 'machine')">📍 דגם זה בלבד</button>
+            <button type="button" class="variation-scope-mode-btn ${scope === 'global' ? 'active' : ''}" onclick="setModalOptionScope(${idx}, 'global')">🌐 כל המכונות (כולל Stepcraft)</button>
+            <button type="button" class="variation-scope-mode-btn ${scope === 'families' ? 'active' : ''}" onclick="setModalOptionScope(${idx}, 'families')">🏷️ משפחות מכונות</button>
+            ${scope === 'families' ? MACHINE_FAMILIES.map(f => {
+              const checked = families.includes(f.key);
+              return `<label class="variation-family-chip"><input type="checkbox" ${checked ? 'checked="checked"' : ''} onchange="toggleModalOptionFamily(${idx}, '${f.key}')">${escapeHtml(f.label)}</label>`;
+            }).join('') : ''}
+          </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function addModalOptionRow() {
@@ -4129,7 +4524,9 @@
         label: '',
         name: '',
         desc: '',
-        price: 0
+        price: 0,
+        scope: 'machine',
+        families: []
       });
       renderModalOptions();
     }
@@ -4170,14 +4567,26 @@
         .map(s => ({ label: s.label.trim(), value: s.value.trim() }))
         .filter(s => s.label && s.value);
 
-      const options = modalEditState.options
-        .filter(o => o.label || o.name)
+      const validModalOpts = modalEditState.options.filter(o => o.label || o.name);
+      const options = validModalOpts
+        .filter(o => (o.scope || 'machine') === 'machine')
         .map(o => ({
           id: o.id,
           label: o.label || o.name,
           name: o.name || o.label,
           desc: o.desc || '',
           price: o.price || 0
+        }));
+      const globalOptions = validModalOpts
+        .filter(o => o.scope === 'global' || o.scope === 'families')
+        .map(o => ({
+          id: o.id,
+          label: o.label || o.name,
+          name: o.name || o.label,
+          desc: o.desc || '',
+          price: o.price || 0,
+          scope: o.scope,
+          families: o.scope === 'global' ? MACHINE_FAMILIES.map(f => f.key) : (Array.isArray(o.families) ? o.families.slice() : [])
         }));
 
       const machine = {
@@ -4193,15 +4602,31 @@
         specs
       };
 
-      return { cat, machine };
+      return { cat, machine, globalOptions };
     }
 
     function saveMachineFromModal(asDuplicate) {
       const built = buildMachineFromModal(asDuplicate);
       if (!built) return;
-      const { cat, machine } = built;
+      const { cat, machine, globalOptions } = built;
       const arr = getCategoryArrayByKey(cat);
       const delta = getStoredCatalogDelta();
+
+      // Sync global/family options from modal
+      const origGlobals = Array.isArray(modalEditState.originalGlobalIds) ? modalEditState.originalGlobalIds : [];
+      const keptGlobalIds = new Set(globalOptions.map(g => g.id));
+      if (!asDuplicate) {
+        delta.globalOptions = delta.globalOptions.filter(g => !origGlobals.includes(g.id) || keptGlobalIds.has(g.id));
+      }
+      globalOptions.forEach(g => {
+        const idx = delta.globalOptions.findIndex(existing => existing.id === g.id);
+        if (idx >= 0) {
+          delta.globalOptions[idx] = g;
+        } else {
+          delta.globalOptions.push(g);
+        }
+      });
+      GLOBAL_VARIATION_OPTIONS = delta.globalOptions.map(o => ({ ...o }));
 
       const isCreatingNew = modalEditState.mode === 'add' || asDuplicate;
       if (isCreatingNew) {
