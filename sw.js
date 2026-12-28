@@ -1,4 +1,4 @@
-const APP_CACHE = 'fritech-pdf-app-v2-13';
+const APP_CACHE = 'fritech-pdf-app-v2-14';
 const IMG_CACHE = 'fritech-pdf-images-v1';
 
 const PRECACHE_URLS = [
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   './assets/sn-3020-fiber.jpg',
   './assets/lxshow-lx1390m.jpg',
   './assets/xtool-p2s.webp',
+  './assets/hl-5040.jpg',
   './assets/fonts/fonts.css',
   './assets/fonts/font-1.woff2',
   './assets/fonts/font-2.woff2',
