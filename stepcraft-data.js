@@ -16,7 +16,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.03 מ\"מ",
         "dims": "737X558X646 מ\"מ",
-        "weight": "29 ק\"ג"
+        "weight": "29 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "m700",
@@ -32,7 +35,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.03 מ\"מ",
         "dims": "937X688X646 מ\"מ",
-        "weight": "36 ק\"ג"
+        "weight": "36 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "m1000",
@@ -48,7 +54,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.03 מ\"מ",
         "dims": "1237X888X646 מ\"מ",
-        "weight": "45 ק\"ג"
+        "weight": "45 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "m1400",
@@ -64,7 +73,11 @@ const STEPCRAFT_DATA = {
         "speed": "8,000mm/min",
         "accuracy": "0.02 מ\"מ",
         "dims": "1637X1188X646 מ\"מ",
-        "weight": "65 ק\"ג"
+        "weight": "65 ק\"ג",
+        "badges": [
+          "ברגי HIWIN + מנועי סרוו סגורים",
+          "כרסום וחיתוך CNC מדויק"
+        ]
       }
     ],
     "D": [
@@ -82,7 +95,10 @@ const STEPCRAFT_DATA = {
         "speed": "3,000mm/min",
         "accuracy": "0.04 מ\"מ",
         "dims": "430X345X410 מ\"מ",
-        "weight": "13 ק\"ג"
+        "weight": "13 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "d420",
@@ -98,7 +114,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.04 מ\"מ",
         "dims": "552X440X510 מ\"מ",
-        "weight": "16.5 ק\"ג"
+        "weight": "16.5 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "d600",
@@ -114,7 +133,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.05 מ\"מ",
         "dims": "737X558X510 מ\"מ",
-        "weight": "20 ק\"ג"
+        "weight": "20 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       },
       {
         "id": "d840",
@@ -130,7 +152,10 @@ const STEPCRAFT_DATA = {
         "speed": "6,000mm/min",
         "accuracy": "0.05 מ\"מ",
         "dims": "977X738X510 מ\"מ",
-        "weight": "24 ק\"ג"
+        "weight": "24 ק\"ג",
+        "badges": [
+          "כרסום וחיתוך CNC מדויק"
+        ]
       }
     ]
   },

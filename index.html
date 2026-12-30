@@ -1033,6 +1033,42 @@
       font-weight: 900;
     }
 
+    .sc-model-badges-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+      min-height: 26px;
+    }
+
+    .sc-badge-edit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e6effc;
+      color: #091e42;
+      border: 1px solid #b3d4ff;
+      border-radius: 14px;
+      padding: 3px 8px 3px 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .sc-badge-edit-chip button {
+      background: transparent;
+      border: none;
+      color: #5e6c84;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
+      padding: 0 2px;
+      font-weight: 700;
+    }
+
+    .sc-badge-edit-chip button:hover {
+      color: #de350b;
+    }
+
     /* NOTES BOX */
     .ds-box {
       background: #f4f5f7;
@@ -2326,9 +2362,17 @@
                   <input type="text" id="scItemDims" class="form-control" placeholder='937X688X646 מ"מ'>
                 </div>
               </div>
-              <div class="form-group" style="margin-bottom: 0; max-width: 180px;">
+              <div class="form-group" style="margin-bottom: 10px; max-width: 180px;">
                 <label for="scItemWeight">משקל:</label>
                 <input type="text" id="scItemWeight" class="form-control" placeholder='36 ק"ג'>
+              </div>
+              <div class="form-group" style="margin-bottom: 0; border-top: 1px dashed #dfe1e6; padding-top: 8px;">
+                <label for="scModelBadgeInput">🏷️ תגיות יכולת למכונה במפרט (Badges) — ניתן להוסיף כמה תגיות:</label>
+                <div style="display: flex; gap: 6px;">
+                  <input type="text" id="scModelBadgeInput" class="form-control" placeholder="למשל: ברגי HIWIN + מנועי סרוו סגורים" onkeydown="if(event.key==='Enter'){event.preventDefault();addStepcraftModelBadge();}">
+                  <button type="button" class="btn-sm btn-sm-primary" style="white-space: nowrap;" onclick="addStepcraftModelBadge()">+ הוסף תגית</button>
+                </div>
+                <div id="scModelBadgesList" class="sc-model-badges-list"></div>
               </div>
             </div>
 
@@ -4052,12 +4096,11 @@
 
         // Badges for Active capabilities
         const badges = [];
-        if (curModel.id === 'm1400') badges.push('ברגי HIWIN + מנועי סרוו סגורים');
-        if (spindle.id !== 'spindle_none') badges.push('כרסום וחיתוך CNC מדויק');
+        getStepcraftModelBadges(curModel).forEach(b => badges.push(b));
         if (spindle.badge) badges.push(spindle.badge);
-        selectedTools.forEach(t => badges.push(t.badge));
+        selectedTools.forEach(t => { if (t.badge) badges.push(t.badge); });
         if (table.badge) badges.push(table.badge);
-        selectedAddons.forEach(a => badges.push(a.badge));
+        selectedAddons.forEach(a => { if (a.badge) badges.push(a.badge); });
         if (assembly.badge) badges.push(assembly.badge);
 
         badges.forEach(b => {
@@ -4770,8 +4813,52 @@
     const STEPCRAFT_STORAGE_KEY = 'fritech_custom_stepcraft_v1';
     let scEditorState = {
       group: 'models.M',
-      selectedId: null
+      selectedId: null,
+      modelBadges: []
     };
+
+    function getStepcraftModelBadges(model) {
+      if (!model) return [];
+      if (Array.isArray(model.badges)) {
+        return model.badges.map(b => String(b || '').trim()).filter(Boolean);
+      }
+      const baseModels = [...(BASE_STEPCRAFT_DATA.models.M || []), ...(BASE_STEPCRAFT_DATA.models.D || [])];
+      const baseMatch = baseModels.find(m => m.id === model.id);
+      if (baseMatch && Array.isArray(baseMatch.badges)) {
+        return baseMatch.badges.map(b => String(b || '').trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function renderStepcraftModelBadgesEditor() {
+      const container = document.getElementById('scModelBadgesList');
+      if (!container) return;
+      if (!scEditorState.modelBadges.length) {
+        container.innerHTML = '<span style="font-size: 11.5px; color: #6b778c;">אין תגיות מוגדרות למכונה זו.</span>';
+        return;
+      }
+      container.innerHTML = scEditorState.modelBadges.map((badge, idx) =>
+        `<span class="sc-badge-edit-chip"><span>${escapeHtml(badge)}</span><button type="button" onclick="removeStepcraftModelBadge(${idx})" title="הסר תגית" aria-label="הסר תגית">×</button></span>`
+      ).join('');
+    }
+
+    function addStepcraftModelBadge() {
+      const input = document.getElementById('scModelBadgeInput');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      if (!scEditorState.modelBadges.includes(val)) {
+        scEditorState.modelBadges.push(val);
+      }
+      input.value = '';
+      input.focus();
+      renderStepcraftModelBadgesEditor();
+    }
+
+    function removeStepcraftModelBadge(idx) {
+      scEditorState.modelBadges.splice(idx, 1);
+      renderStepcraftModelBadgesEditor();
+    }
 
     function getStepcraftGroupArray(groupKey) {
       if (groupKey === 'models.M') return STEPCRAFT_DATA.models.M;
@@ -4938,6 +5025,9 @@
         document.getElementById('scItemAccuracy').value = item.accuracy || '';
         document.getElementById('scItemDims').value = item.dims || '';
         document.getElementById('scItemWeight').value = item.weight || '';
+        scEditorState.modelBadges = getStepcraftModelBadges(item);
+        document.getElementById('scModelBadgeInput').value = '';
+        renderStepcraftModelBadgesEditor();
       }
     }
 
@@ -4969,6 +5059,9 @@
       document.getElementById('scItemAccuracy').value = '';
       document.getElementById('scItemDims').value = '';
       document.getElementById('scItemWeight').value = '';
+      scEditorState.modelBadges = [];
+      document.getElementById('scModelBadgeInput').value = '';
+      renderStepcraftModelBadgesEditor();
     }
 
     function handleStepcraftImageUpload(input) {
@@ -5025,6 +5118,14 @@
 
       let itemObj;
       if (isModel) {
+        const pendingBadgeInput = document.getElementById('scModelBadgeInput');
+        if (pendingBadgeInput && pendingBadgeInput.value.trim()) {
+          const pendingVal = pendingBadgeInput.value.trim();
+          if (!scEditorState.modelBadges.includes(pendingVal)) {
+            scEditorState.modelBadges.push(pendingVal);
+          }
+          pendingBadgeInput.value = '';
+        }
         itemObj = {
           id,
           name,
@@ -5039,7 +5140,8 @@
           speed: document.getElementById('scItemSpeed').value.trim(),
           accuracy: document.getElementById('scItemAccuracy').value.trim(),
           dims: document.getElementById('scItemDims').value.trim(),
-          weight: document.getElementById('scItemWeight').value.trim()
+          weight: document.getElementById('scItemWeight').value.trim(),
+          badges: scEditorState.modelBadges.map(b => String(b || '').trim()).filter(Boolean)
         };
       } else {
         const badge = document.getElementById('scItemBadge').value.trim();
