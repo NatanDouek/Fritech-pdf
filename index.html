@@ -343,6 +343,7 @@
       line-height: 1.35;
       margin-bottom: 6px;
       flex-grow: 1;
+      white-space: pre-line;
     }
 
     .cfg-tile-bottom {
@@ -3909,7 +3910,6 @@
         }
       } else {
         // STEPCRAFT MODE - ITEMIZED CONFIGURATION WITH SEPARATE PRICE FOR EACH ADDITION
-        fullDescBox.style.display = 'none';
         badgesSection.style.display = 'block';
         const modelList = STEPCRAFT_DATA.models[cfgState.series];
         const curModel = modelList.find(m => m.id === cfgState.modelId) || modelList[0];
@@ -3924,11 +3924,12 @@
         imgEl.src = curModel.img;
 
         const modelDesc = (curModel.desc || '').trim();
+        shortDescEl.style.display = 'none';
         if (modelDesc) {
-          shortDescEl.textContent = modelDesc;
-          shortDescEl.style.display = 'block';
+          fullDescText.textContent = modelDesc;
+          fullDescBox.style.display = 'block';
         } else {
-          shortDescEl.style.display = 'none';
+          fullDescBox.style.display = 'none';
         }
 
         // Highlights
